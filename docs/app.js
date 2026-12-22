@@ -143,6 +143,7 @@ function card(job) {
   }
   const actions = el("div", "", "actions");
   if (safe(job.url)) actions.append(anchor("Apply", job.url, "main"));
+  if (safe(job.second ?? "")) actions.append(anchor("Open at Greenhouse", job.second, "plain"));
   actions.append(
     button(now === "applied" ? "Applied" : "Mark as applied", () => mark(job, "applied"), now === "applied"),
     button(now === "hidden" ? "Hidden" : "Hide", () => mark(job, "hidden"), now === "hidden"),

@@ -45,6 +45,13 @@ def shown(run):
     return sorted(out, key=lambda x: rank(x[1]) + (x[0],))
 
 
+def second(rec):
+    """Greenhouse shows every job itself too. Some companies link to an own site that is broken or slow."""
+    if rec["s"] != "gh" or "greenhouse.io/" in (rec["u"] or ""):
+        return ""
+    return f"https://job-boards.greenhouse.io/embed/job_app?for={rec['b']}&token={rec['id']}"
+
+
 def entry(run, k, rec):
     gaps, good = letter.notes({**rec, "d": "", "also": None}, run.applied_to(rec))
     ai, link, has, miss = rec.get("ai"), letter.link(rec), rec.get("has") or [], rec.get("miss") or []
@@ -54,6 +61,7 @@ def entry(run, k, rec):
             "verdict": rec["v"], "score": rec["match"], "skills": rec.get("own") or [],
             "known": [len(has), len(has) + len(miss)], "missing": sorted(miss, key=lambda s: (-run.p["df"][s], s))[:6], "like": line(f"{role}, {firm}", 130) if like >= 0.5 else "",
             "applied": rec["applied"], "more": [[line(name, 60), url] for name, url in rec["more"] if url.startswith("https://")][:8], "risen": rec["risen"], "open": rec["risen"] <= (run.run.get("first_done") or ""), "gaps": gaps, "notes": good, "command": letter.command(rec),
+            "second": second(rec) if second(rec) != link else "",
             "url": link if link.startswith("https://") else "", "ai": {"fit": ai["fit"], "summary": line(ai["summary"], 300), "gaps": [line(w, 80) for w, _ in ai["gaps"]]} if ai else None}
 
 

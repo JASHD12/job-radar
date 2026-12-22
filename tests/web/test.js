@@ -44,7 +44,8 @@ async function main(b) {
   ok("nearest application", flat(await jobs.filter({hasText: /Backend Engineer/}).first().innerText()).includes("Close to your application: Backend Engineer, Oak Example"));
   ok("html in a title stays text", await p.locator("#jobs img").count() === 0 && await p.locator("h3", {hasText: "<img src=x"}).count() > 0);
   ok("javascript link is no link", await p.locator('#jobs a[href^="javascript"]').count() === 0 && await p.locator("#jobs a.main").count() === 68);
-  const city = p.locator("#jobs a:not(.main)"); ok("second city has its own link", await city.count() === 1 && await city.innerText() === "Pune, India" && await city.getAttribute("href") === "https://example.com/70");
+  const second = p.locator("#jobs a", {hasText: "Open at Greenhouse"}); ok("second way to a posting", await second.count() === 1 && await second.getAttribute("href") === "https://job-boards.greenhouse.io/embed/job_app?for=x&token=id2");
+  const city = p.locator("#jobs p a"); ok("second city has its own link", await city.count() === 1 && await city.innerText() === "Pune, India" && await city.getAttribute("href") === "https://example.com/70");
   const dates = () => jobs.evaluateAll(x => x.map(e => e.querySelector(".meta").textContent.match(/(posted|found) (\d+) Dec/)).map(m => +m[2])), falls = d => d.every((x, i) => !i || x <= d[i - 1]);
   const mixed = await dates(); await p.click("#sort >> text=Newest first"); const sorted = await dates();
   ok("newest first", !falls(mixed) && falls(sorted) && sorted[0] === 22 && await p.locator("#jobs h2").count() === 0 && (await p.innerText("#count")) === "69 jobs, newest posting first");

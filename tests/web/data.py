@@ -32,7 +32,7 @@ class Run:
 for i in range(70):
     verdict, place = ["good fit", "gap", "unsure"][i % 3], i % 4 % 3
     Run.jobs[f"as/x/{i}"] = {
-        "s": "as", "b": "x", "id": f"id{i}", "t": TITLES[i % 6] + (f" {i}" if i > 5 else ""), "c": FIRMS[i % 5], "w": ["DE", "IN", "EU"][place], "where": ["Berlin, Germany", "Bengaluru, India", "Remote, Europe"][place],
+        "s": "gh" if i == 2 else "as", "b": "x", "id": f"id{i}", "t": TITLES[i % 6] + (f" {i}" if i > 5 else ""), "c": FIRMS[i % 5], "w": ["DE", "IN", "EU"][place], "where": ["Berlin, Germany", "Bengaluru, India", "Remote, Europe"][place],
         "d": f"2026-12-{18 - i % 6}" if i != 5 else "", "u": f"https://example.com/{i}" if i != 4 else "javascript:alert(1)", "first": stamp() if i < 10 else "2026-12-22T08:00:00Z", "v": verdict, "score": 90 - i % 50, "applied": i == 6,
         "why": {"gap": ["6+ years"], "unsure": ["test or security role"]}.get(verdict, []), "own": ["Python", "Kafka"], "has": ["Kafka", "Python"], "miss": ["Elm", "Scala"] if i % 2 else [],
         "ai": {"fit": "strong", "summary": "Made-up sentence: strong backend overlap.", "reasons": [], "gaps": [("Scala", "x")]} if i % 7 == 0 else None}
@@ -43,7 +43,7 @@ text = page.text(Run(), ["Sales Engineer · Acorn Example · Germany"], ["gh/acm
 (out / "list.page").write_bytes(v.page_seal(text.encode(), page.BLOCK))
 old = json.loads(text)                                           # the list as it was before December 23, 2026: the page must open it too
 for j in old["jobs"]:
-    for name in ("known", "missing", "like", "applied", "more", "risen", "open"):
+    for name in ("known", "missing", "like", "applied", "more", "risen", "open", "second"):
         del j[name]
 (out / "old.page").write_bytes(v.page_seal(json.dumps(old).encode(), page.BLOCK))
 (out / "silent.page").write_bytes(v.page_seal(json.dumps({**json.loads(text), "ai_silent": True}).encode(), page.BLOCK))

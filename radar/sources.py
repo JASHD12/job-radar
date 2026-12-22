@@ -1,44 +1,58 @@
-"""Readers for the open job systems. Greenhouse gh, Ashby as, Lever lv, SmartRecruiters sr."""
+"""Readers for the open job systems. Greenhouse gh, Ashby as, Lever lv, SmartRecruiters sr. The others are in sites.py."""
 import collections, gzip, json, re, threading, time, urllib.error, urllib.request
+from urllib.parse import urlsplit
 from . import core
 from .core import clean, place, strings, title_out, vague
 
 Job = collections.namedtuple("Job", "system board id company title where country date url text kind", defaults=[""])
 Board = collections.namedtuple("Board", "system token name group home")
 NOT_FULL = re.compile(r"(?i)\b(intern(?:ship)?|contract(?:or)?|part[\s_-]?time|temporary|freelance\w*|apprentic\w*|working student)\b")   # for Job.kind
-SPACING = {"gh": 0.13, "as": 0.2, "lv": 1.0, "sr": 0.17}         # seconds between two calls to one host
+SPACING = {"gh": 0.13, "as": 0.2, "lv": 1.0, "sr": 0.17, "pe": 0.4, "xf": 1.0, "rc": 1.0, "wk": 1.0, "le": 1.0, "wd": 1.0, "or": 1.0, "ef": 1.5, "am": 3.0, "ap": 1.0}        # seconds between two calls to one host
+ONE_HOST = {"gh", "as", "lv", "sr", "le", "pe", "wk"}                              # all companies of these systems share one host
 PAGE = 100                                                       # SmartRecruiters
 _lock, _next, paused = threading.Lock(), collections.defaultdict(float), {}
+strict = None                                                    # the mode doctor puts sites.allowed here
+
+
+class Refused(Exception):
+    """robots.txt does not allow this address."""
 
 
 class Paused(Exception):
-    """This job system asked for a break (429)."""
+    """This host asked for a break (429)."""
 
 
-def call(system, url, etag=None):
-    """-> (answer, etag). The answer is None when nothing changed since that etag."""
-    if system in paused:
+def call(system, url, etag=None, body=None, raw=False):
+    """-> (answer, etag). The answer is None when nothing changed since that etag. body: data to post. raw: bytes instead of JSON."""
+    if strict and system in {**sites.FILES, **sites.PAGES} and not strict(url):
+        raise Refused
+    host = system if system in ONE_HOST else urlsplit(url).netloc
+    if host in paused:
         raise Paused
     with _lock:
-        wait = max(0.0, _next[system] - time.time())
-        _next[system] = max(_next[system], time.time()) + SPACING[system]
+        wait = max(0.0, _next[host] - time.time())
+        _next[host] = max(_next[host], time.time()) + SPACING.get(system, 1.0)
     time.sleep(wait)
-    ask = urllib.request.Request(url, headers={"User-Agent": "job-board-check/1.0", "Accept-Encoding": "gzip", **({"If-None-Match": etag} if etag else {})})
+    ask = urllib.request.Request(url, headers={"User-Agent": "job-board-check/1.0", "Accept-Encoding": "gzip", **({"If-None-Match": etag} if etag else {}), **({"Content-Type": "application/json"} if body else {})},
+                                 data=json.dumps(body).encode() if body else None)
     try:
-        with urllib.request.urlopen(ask, timeout=20) as r:
-            raw = r.read()
-            return json.loads(gzip.decompress(raw) if r.headers.get("Content-Encoding") == "gzip" else raw), r.headers.get("ETag")
+        with urllib.request.urlopen(ask, timeout=20 if system in ONE_HOST else 40) as r:
+            got = r.read()
+            got = gzip.decompress(got) if r.headers.get("Content-Encoding") == "gzip" else got
+            return got if raw else json.loads(got), r.headers.get("ETag")
     except urllib.error.HTTPError as e:
         if e.code == 304:
             return None, etag
         if e.code == 429:
-            paused[system] = e.headers.get("Retry-After") or ""
+            paused[host] = e.headers.get("Retry-After") or ""
             raise Paused from None
         raise
 
 
 # ---- one list address per board, SmartRecruiters has two ----
 def addresses(system, b):
+    if system in sites.FILES:
+        return sites.addresses(system, b)
     return {"gh": [f"https://boards-api.greenhouse.io/v1/boards/{b}/jobs"], "as": [f"https://api.ashbyhq.com/posting-api/job-board/{b}"],
             "lv": [f"https://api.lever.co/v0/postings/{b}?mode=json"],
             "sr": [f"https://api.smartrecruiters.com/v1/companies/{b}/postings?country={c}&limit={PAGE}" for c in ("de", "in")]}[system]
@@ -85,6 +99,8 @@ def smartrecruiters(b, data, land):
 def full_text(j):
     if j.text is not None:
         return clean(j.text)
+    if j.system in sites.PAGES:
+        return clean(sites.full_text(j))
     if j.system == "gh":
         return clean(call("gh", f"https://boards-api.greenhouse.io/v1/boards/{j.board}/jobs/{j.id}")[0].get("content"))
     parts = (call("sr", f"https://api.smartrecruiters.com/v1/companies/{j.board}/postings/{j.id}")[0].get("jobAd") or {}).get("sections") or {}
@@ -97,14 +113,22 @@ def companies(path):
     return [Board(x[0], t.partition("=")[0], t.partition("=")[2].replace("_", " "), x[1], x[2]) for x in lines if x for t in x[3:]]
 
 
-def listing(board, etags, known):
+def listing(board, etags, known, stop=float("inf")):
     """-> (jobs, new etags, complete?) or None when nothing changed. `complete` = really all open jobs of the board."""
-    urls = addresses(board.system, board.token)
-    got = [call(board.system, u, etags.get(u)) for u in urls]
+    if board.system in sites.PAGES:
+        got = [sites.turn(get, known, stop) for get in sites.PAGES[board.system](board.token)]
+        jobs = {}
+        for j in (j for found, _ in got for j in found):
+            jobs.setdefault(j.id, j)
+        return list(jobs.values()), {"no tag": ""}, all(whole for _, whole in got)          # without any tag the next reading would take all pages again
+    urls, raw = addresses(board.system, board.token), {"raw": True} if board.system in sites.XML else {}
+    got = [call(board.system, u, etags.get(u), **raw) for u in urls]
     if all(data is None for data, _ in got):
         return None
-    got = [x if x[0] is not None else call(board.system, u) for u, x in zip(urls, got)]
+    got = [x if x[0] is not None else call(board.system, u, **raw) for u, x in zip(urls, got)]
     new = {u: tag for u, (_, tag) in zip(urls, got) if tag}
+    if board.system in sites.FILES:
+        return list(sites.FILES[board.system](board.token, *(data for data, _ in got))), new or {"no tag": ""}, True
     if board.system != "sr":
         jobs = list({"gh": greenhouse, "as": ashby, "lv": lever}[board.system](board.token, got[0][0]))
         return jobs, new, True
@@ -136,7 +160,7 @@ def read_board(p, board, etags, known, since="", again=(), stop=float("inf")):
     """Read one board. Runs in a thread, so it judges titles but no ad texts. since: older jobs are only noted as seen (first reading)."""
     r = Reading(board)
     try:
-        got = listing(board, {} if again else etags, known if etags and not again else ())      # without ETags all pages: only then closed jobs are noticed
+        got = listing(board, {} if again else etags, known if etags and not again else (), stop)      # without ETags all pages: only then closed jobs are noticed
         if got is None:
             r.state = "unchanged"
             return r
@@ -170,6 +194,8 @@ def read_board(p, board, etags, known, since="", again=(), stop=float("inf")):
             except Exception:                                    # one broken ad never stops the board
                 r.late.add(j.id)
                 r.failed[j.id] = (j._replace(text=None), spot, title, firm)
+    except sites.Cut:
+        r.state = "cut"
     except Paused:
         r.state, r.error = "error", "429"
     except urllib.error.HTTPError as e:
@@ -177,3 +203,6 @@ def read_board(p, board, etags, known, since="", again=(), stop=float("inf")):
     except Exception as e:                                       # one broken board never stops the others
         r.state, r.error = "error", type(e).__name__
     return r
+
+
+from . import sites  # noqa: E402  at the end: sites.py needs call() and Job

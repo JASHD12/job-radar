@@ -1,9 +1,9 @@
 # Job Radar
 
-Reads the official job lists of more than 300 companies every 15 minutes, compares every new job with a private skills file (the "kit") and shows the good matches on a website that opens only with a password.
+Reads the official job lists of more than 450 companies every 15 to 20 minutes, slower ones every hour or two, compares every new job with a private skills file (the "kit") and shows the good matches on a website that opens only with a password.
 
 - Places: Germany and India, startups only in Germany, plus remote jobs open to Europe.
-- Sources: the public job lists of Greenhouse, Ashby, Lever and SmartRecruiters. The companies are in `data/companies.txt`.
+- Sources: the public job lists of Greenhouse, Ashby, Lever, SmartRecruiters and the systems in `radar/sites.py`, plus the open lists of some company sites. The companies are in `data/companies.txt`.
 - This repository is public, the personal part is not: kit, matches and job texts are encrypted with the password `RADAR_KEY`. Results appear only on the locked website and, if you want, by e-mail.
 
 ## Branches
@@ -48,7 +48,7 @@ All websites of one GitHub account share the storage of the browser. Do not publ
 |---|---|
 |`normal`|One search. This is what the timer starts|
 |`setup`|Creates the memory for this password; sends a test mail if mail is set up|
-|`doctor`|Tests all company addresses, result in `doctor.tsv` on branch `state`|
+|`doctor`|Tests all company addresses that the last search did not read, for the systems in `radar/sites.py` also their robots.txt, a text and a link. Result in `doctor.tsv` on branch `state`|
 |`first`|First reading: one ranked list of open jobs instead of a flood|
 |`dry-run`|Mails what the last eight days would have given, changes nothing (needs e-mail)|
 |`accept-kit`|Uses a kit that was held back|

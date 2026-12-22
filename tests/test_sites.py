@@ -1,0 +1,177 @@
+"""Every reader of sites.py with a made-up answer. No network."""
+import json, time
+import pytest
+from radar import core, page, sites, sources
+from test_all import AD, folder
+
+DAY = lambda n: sites.before(n)
+
+
+@pytest.fixture
+def web(monkeypatch):
+    """answer(url, body) -> what the site sends. Notes every call."""
+    calls = []
+
+    def use(answer):
+        def call(system, url, etag=None, body=None, raw=False):
+            calls.append(url)
+            return answer(url, body), None
+        monkeypatch.setattr(sources, "call", call)
+        return calls
+    return use
+
+
+def read(system, token, known=(), etags=None, group="major", home="-"):
+    jobs, tags, whole = sources.listing(sources.Board(system, token, "X", group, home), etags or {}, known)
+    return jobs, tags, whole
+
+
+def spot(j, home="-"):
+    return core.place(j.where, j.country, home)
+
+
+def test_personio(web, folder):
+    position = lambda i, name, text, **more: f"<position><id>{i}</id><office>{more.get('office', 'Berlin')}</office><additionalOffices><office>München</office></additionalOffices><name>{name}</name><jobDescriptions>" + (
+        f"<jobDescription><name>Your profile</name><value><![CDATA[<li>{text}</li>]]></value></jobDescription>" if text else "") + f"</jobDescriptions><employmentType>{more.get('kind', 'permanent')}</employmentType><schedule>{more.get('hours', 'full-time')}</schedule><createdAt>2026-12-20T10:00:00+00:00</createdAt></position>"
+    files = {"en": position(1, "Backend Engineer", "3+ years of Python") + position(2, "Entwickler", "") + position(3, "Backend Engineer", "x", kind="working_student") + position(4, "Backend Engineer", "x", hours="part-time"),
+             "de": position(1, "Backend Entwickler", "3+ Jahre Python") + position(2, "Softwareentwickler", "Du kannst Python")}
+    web(lambda url, _: f"<workzag-jobs>{files[url[-2:]]}</workzag-jobs>".encode())
+    jobs, tags, whole = read("pe", "acorn")
+    a, b, student, part = jobs
+    assert whole and tags == {"no tag": ""} and spot(a) == "DE" and a.date == "2026-12-20" and (a.title, a.url) == ("Backend Engineer", "https://acorn.jobs.personio.de/job/1?language=en")
+    assert "Your profile\n" in sources.full_text(a) and "3+ years of Python" in sources.full_text(a) and "München" in a.where
+    assert b.title == "Softwareentwickler" and b.url.endswith("language=de") and "Du kannst Python" in b.text        # exists only in German
+    r = sources.read_board(core.profile(core.read_kit(folder)), sources.Board("pe", "acorn", "Acorn", "startup", "DE"), {}, set())
+    assert {j.id: why for j, _, _, _, why, _ in r.new} == {"1": None, "2": None, "3": "contract", "4": "contract"}
+
+
+def test_feeds(web):
+    item = lambda title, place, i: f"<item><title>{title} ({place})</title><description>&lt;p&gt;Wir bauen &amp;amp; testen&lt;/p&gt;</description><link>https://example.com/{i}</link><g:id>{i}</g:id><g:location>{place}</g:location></item>"
+    files = {
+        sites.FEEDS["bmw"]: '<rss xmlns:g="http://base.google.com/ns/1.0"><channel><title>x</title>' + item("Software Engineer (w/m/x)", "München, BY, DE, 80809", 1) + item("Engineer", "Indianapolis, IN, US, 46201", 2) + item("Engineer", "Pune, MH, IN", 3) + item("Engineer", "Oldenburg", 4) + "</channel></rss>",
+        sites.FEEDS["google"]: "<jobs><job><jobid>7</jobid><title>Software Engineer, T&amp;amp;I</title><url>https://example.com/7</url><published>2026-12-04T16:37:55.733Z</published><jobtype>FULL_TIME</jobtype><description>&lt;h3&gt;Minimum qualifications:&lt;/h3&gt;</description>"
+                               "<locations><location><city>Warsaw</city><country>Poland</country></location><location><city>Munich</city><country>Germany</country></location></locations></job></jobs>",
+        sites.FEEDS["servicenow"]: "<source><job><title><![CDATA[Engineer]]></title><date>Tue, 22 Dec 2026 18:54:13 GMT</date><requisitionid>JBR1</requisitionid><url>https://example.com/8</url><city>Hyderabad</city><country>India</country><description>x</description></job></source>",
+        sites.FEEDS["iqm"]: '<rss xmlns:tt="https://teamtailor.com/locations"><channel><item><title>Engineer</title><description>x</description><pubDate>Thu, 03 Dec 2026 11:29:59 +0200</pubDate><link>https://example.com/9</link><guid isPermaLink="false">9-a</guid>'
+                            "<tt:locations><tt:location><tt:name>HQ</tt:name><tt:city>Munich</tt:city><tt:country>Germany</tt:country></tt:location></tt:locations></item></channel></rss>"}
+    web(lambda url, _: files[url].encode())
+    a, b, c = read("xf", "bmw")[0]                               # the job in Indiana is gone
+    assert [(j.id, spot(j)) for j in (a, b, c)] == [("1", "DE"), ("3", "IN"), ("4", "DE")] and a.title == "Software Engineer (w/m/x)" and "Wir bauen & testen" in sources.full_text(a)
+    g, = read("xf", "google")[0]
+    assert (g.title, g.date, spot(g), g.id) == ("Software Engineer, T&I", "2026-12-04", "DE", "7") and core.musts(sources.full_text(g) + "\n5+ years") is not None
+    s, = read("xf", "servicenow")[0]
+    t, = read("xf", "iqm")[0]
+    assert (s.id, s.date, spot(s)) == ("JBR1", "2026-12-22", "IN") and (t.id, t.date, spot(t)) == ("9-a", "2026-12-03", "DE")
+
+
+def test_small_systems(web):
+    answers = {
+        "recruitee": {"offers": [{"id": 5, "title": "Engineer", "description": "<p>We</p>", "requirements": "<li>Python</li>", "careers_url": "https://example.com/5", "created_at": "2026-12-01 10:00:00 UTC", "locations": [{"city": "Karlsruhe", "country_code": "DE"}], "employment_type_code": "fulltime_permanent"}]},
+        "workable": {"jobs": [{"shortcode": "AB1", "title": "Engineer", "url": "https://example.com/6", "published_on": "2026-12-02", "description": "x", "city": "Munich", "country": "Germany", "employment_type": "Full-time"}]},
+        "lever": [{"id": "u-1", "text": "Engineer", "hostedUrl": "https://example.com/7", "createdAt": 1797897600000, "categories": {"location": "Berlin"}, "description": "x"}]}
+    web(lambda url, _: next(v for k, v in answers.items() if k in url))
+    for system, i, date in ("rc", "5", "2026-12-01"), ("wk", "AB1", "2026-12-02"), ("le", "u-1", "2026-12-22"):
+        j, = read(system, "x")[0]
+        assert (j.system, j.id, j.date, spot(j)) == (system, i, date, "DE") and j.text
+
+
+def test_amazon(web):
+    row = lambda i, land: {"id_icims": i, "title": "Software Engineer", "job_path": f"/en/jobs/{i}", "posted_date": "December  2, 2026", "city": "Berlin", "country_code": land, "description": "We", "basic_qualifications": "- 3+ years<br/>- Python", "preferred_qualifications": "Kafka",
+                           "is_intern": i == 11, "locations": [json.dumps({"city": c, "normalizedCountryCode": l}) for c, l in (("Seattle", "USA"), ("Berlin", "DEU"))] if i == 10 else []}
+    web(lambda url, _: {"hits": 2, "jobs": [row(10, "DEU"), row(11, "DEU")]} if "DEU" in url else {"hits": 0, "jobs": []})
+    (a, b), tags, whole = read("am", "amazon")
+    assert whole and a.where.startswith("Berlin, Germany ; ") and spot(a) == "DE" and a.date == "2026-12-02" and a.url == "https://www.amazon.jobs/en/jobs/10" and b.kind == "intern"
+    assert "Basic qualifications\n- 3+ years" in sources.full_text(a) and "3+ years" in core.musts(sources.full_text(a)) and "Kafka" not in core.musts(sources.full_text(a))
+
+
+def test_oracle(web):
+    row = lambda i, land: {"Id": str(i), "Title": "Engineer", "PostedDate": "2026-12-01", "PrimaryLocation": {"IN": "Bengaluru, India", "NL": "Amsterdam, Netherlands"}[land], "PrimaryLocationCountry": land, "secondaryLocations": []}
+
+    def answer(url, _):
+        if "Details" in url:
+            return {"items": [{"ExternalDescriptionStr": "<p>We</p>", "ExternalQualificationsStr": "<li>Java</li>"}]}
+        if "facetsList" in url:
+            return {"items": [{"locationsFacet": [{"Name": "India", "Id": 77}, {"Name": "Japan", "Id": 78}] if "oraclecloud.com/hcmRestApi" in url and "eeho" in url else []}]}
+        start = int(url.partition("offset=")[2].partition(",")[0])
+        return {"items": [{"TotalJobsCount": 250, "requisitionList": [row(i, "IN" if "Facet=77" in url or i % 2 else "NL") for i in range(start, min(250, start + 200))]}]}
+    calls = web(answer)
+    jobs, _, whole = read("or", "oracle")
+    assert whole and len(jobs) == 250 and {spot(j) for j in jobs} == {"IN"} and "Facet=77" in calls[-1]
+    assert "Qualifications" in sources.full_text(jobs[0]) and "Java" in sources.full_text(jobs[0])
+    assert [spot(j) for j in read("or", "uber")[0][:2]] == [None, "IN"] and "LocationsFacet" not in calls[-1]
+
+
+def test_eightfold(web):
+    row = lambda i: {"id": i, "name": "Engineer", "locations": ["Bangalore BTP (India)"], "standardizedLocations": ["Bengaluru, KA, IN"], "postedTs": 1797897600 - i * 86400}
+    web(lambda url, _: {"data": {"jobDescription": "<p>Java</p>"}} if "details" in url else {"data": {"count": 25, "positions": [row(i) for i in range(int(url.partition("start=")[2].partition("&")[0]), 25)][:10]}})
+    jobs, _, whole = read("ef", "infineon-in")
+    assert whole and len(jobs) == 25 and spot(jobs[0]) == "IN" and jobs[0].date == "2026-12-22" and "Java" in sources.full_text(jobs[0])
+
+
+def test_workday(web):
+    posting = lambda i, land: {"title": "Engineer", "externalPath": f"/job/{land}/Engineer_JR{land}{i}", "locationsText": "2 Locations" if i else "Berlin", "postedOn": ["Posted Today", "Posted Yesterday", "Posted 5 Days Ago", "Posted 30+ Days Ago"][min(i, 3)]}
+    asked = []
+
+    def answer(url, body):
+        if body is None:
+            return {"jobPostingInfo": {"jobDescription": "<p>Java</p>"}}
+        asked.append(body["appliedFacets"])
+        if not body["appliedFacets"]:
+            return {"total": 2000, "jobPostings": [], "facets": [{"facetParameter": "main", "values": [{"facetParameter": "land", "descriptor": "Country", "values": [{"descriptor": "Germany", "id": "g"}, {"descriptor": "India", "id": "i"}]}]}]}
+        land, start = body["appliedFacets"]["land"][0], body["offset"]
+        n = {"g": 45, "i": 1}[land]
+        return {"total": 0 if start else n, "jobPostings": [posting(i, land) for i in range(start, min(n, start + 20))] or [{"bulletFields": ["x"]}]}
+    calls = web(answer)
+    jobs, _, whole = read("wd", "nvidia")
+    assert whole and len(jobs) == 46 and [j.date for j in jobs[:4]] == [DAY(0), DAY(1), DAY(5), DAY(31)] and {spot(j) for j in jobs[:45]} == {"DE"} and jobs[1].where == "Germany (2 Locations)" and spot(jobs[45]) == "DE"
+    assert "Java" in sources.full_text(jobs[0]) and calls[-1] == "https://nvidia.wd5.myworkdayjobs.com/wday/cxs/nvidia/NVIDIAExternalCareerSite/job/g/Engineer_JRg0"
+    assert not read("wd", "nvidia", known={"JRg19"}, etags={"no tag": ""})[2]                                    # stops at a known job
+
+
+def test_apple(web):
+    row = lambda i: {"id": i, "postingTitle": "Engineer", "postDateInGMT": "2026-12-21T00:00:00Z", "transformedPostingTitle": "engineer", "locations": [{"name": "Munich", "countryName": "Germany"}]}
+    detail = json.dumps(json.dumps({"loaderData": {"jobDetails": {"jobsData": {"jobSummary": "We \u201cbuild\u201d", "description": "You", "minimumQualifications": "Swift", "preferredQualifications": "Metal"}}}}))
+
+    def answer(url, body):
+        if body is None:
+            return f"<script>window.__staticRouterHydrationData = JSON.parse({detail});</script>".encode()
+        de = body["filters"]["locations"] == ["postLocation-DEUC"]
+        return {"res": {"totalRecords": 2 if de else 0, "searchResults": [row("200-1"), row("PIPE-2")] if de else []}}
+    web(answer)
+    (j,), _, whole = read("ap", "apple")
+    text = sources.full_text(j)
+    assert whole and (j.id, spot(j), j.url) == ("200-1", "DE", "https://jobs.apple.com/en-in/details/200-1/engineer") and "“build”" in text and "Swift" in core.musts(text) and "Metal" not in core.musts(text)
+
+
+def test_pages_stop_at_the_right_place():
+    J = lambda i, date: sources.Job("wd", "x", str(i), "", "", "", "", date, "", None)
+    rows = [J(i, DAY(i // 10)) for i in range(100)]
+    get = lambda start: (rows[start:start + 20], len(rows[start:start + 20]), 100)
+    turn = lambda known, stop=float("inf"): [len(x) if isinstance(x, list) else x for x in sites.turn(get, known, stop)]
+    assert turn(()) == [100, True] and turn({"19"}) == [20, False] and turn({"zzz"}) == [60, False]              # nothing known: stops where the jobs are older than three days
+    with pytest.raises(sites.Cut):
+        turn((), time.time() - 1)
+
+
+def test_no_time_left_is_no_error(web, folder):
+    web(lambda url, _: {"hits": 0, "jobs": []})
+    r = sources.read_board(core.profile(core.read_kit(folder)), sources.Board("am", "amazon", "Amazon", "major", "-"), {}, set(), stop=0)
+    assert (r.state, r.error) == ("cut", "")
+
+
+def test_robots(monkeypatch):
+    texts = {"https://a.example/robots.txt": b"User-agent: *\nDisallow: /jobs/results?page=\nDisallow: /private/*.xml$\nAllow: /private/open.xml\n\nUser-agent: other\nDisallow: /\n", "https://b.example/robots.txt": b"User-agent: x\nUser-agent: *\nDisallow: /"}
+    monkeypatch.setattr(sources, "call", lambda system, url, etag=None, body=None, raw=False: (texts[url], None))
+    monkeypatch.setattr(sites, "_rules", {})
+    assert [sites.allowed("https://a.example" + x) for x in ("/jobs", "/jobs/results?page=2", "/private/a.xml", "/private/a.xml?x=1", "/private/open.xml")] == [True, False, False, True, True]
+    assert not sites.allowed("https://b.example/jobs")
+    monkeypatch.undo()
+    monkeypatch.setattr(sources, "strict", lambda url: False)
+    with pytest.raises(sources.Refused):
+        sources.call("xf", "https://a.example/feed.xml")
+
+
+def test_second_link():
+    job = {"s": "gh", "b": "acorn", "id": "12", "u": "https://acorn.example/jobs/12"}
+    assert page.second(job) == "https://job-boards.greenhouse.io/embed/job_app?for=acorn&token=12"
+    assert page.second({**job, "u": "https://job-boards.eu.greenhouse.io/acorn/jobs/12"}) == page.second({**job, "s": "as"}) == ""

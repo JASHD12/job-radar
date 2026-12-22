@@ -1,0 +1,297 @@
+"""Readers for more job systems and for company sites with an open list. sources.py uses them.
+XML or JSON in one file: Personio pe, feeds xf, Recruitee rc, Workable wk, Lever in Europe le. In pages: Workday wd, Oracle or, Eightfold ef, Amazon am, Apple ap."""
+import datetime, email.utils, json, re, time, xml.etree.ElementTree as ET
+from urllib.parse import urlsplit
+from . import core, sources
+
+LANDS = {"de": "Germany", "in": "India"}
+FEEDS = {"google": "https://www.google.com/about/careers/applications/jobs/feed.xml", "servicenow": "https://careers.servicenow.com/jobs/xml/?rss=true",
+         "nutanix": "https://careers.nutanix.com/en/jobs/xml/?rss=true",
+         **{t: f"https://{t}.teamtailor.com/jobs.rss" for t in ("teamviewer", "iqm")},
+         **{t: f"https://{host}/googlefeed.xml" for t, host in {"bmw": "jobs.bmwgroup.com", "volkswagen": "jobs.volkswagen-group.com", "zf": "jobs.zf.com", "rohde-schwarz": "job.rohde-schwarz.com",
+            "adesso": "jobs.adesso-group.com", "gft": "jobs.gft.com", "1und1": "career.1and1.org", "hensoldt": "jobs.hensoldt.net", "schaeffler": "jobs.schaeffler.com",
+            "adidas": "jobs.adidas-group.com", "dlr": "jobs.dlr.de"}.items()}}
+WORKDAY = dict(x.split("=") for x in """nvidia=nvidia.wd5/NVIDIAExternalCareerSite adobe=adobe.wd5/external_experienced salesforce=salesforce.wd12/External_Career_Site intel=intel.wd1/External
+    paypal=paypal.wd1/jobs visa=visa.wd5/Visa mastercard=mastercard.wd1/CorporateCareers workday=workday.wd5/Workday broadcom=broadcom.wd1/External_Career walmart=walmart.wd504/WalmartExternal
+    samsung=sec.wd3/Samsung_Careers expedia=expedia.wd108/search ebay=ebay.wd5/apply wellsfargo=wf.wd1/WellsFargoJobs deutschebank=db.wd3/DBWebsite statestreet=statestreet.wd1/Global
+    vanguard=vanguard.wd5/vanguard_external cohesity=cohesity.wd5/Cohesity_Careers paloalto=paloaltonetworks.wd5/panwexternalcareers crowdstrike=crowdstrike.wd5/crowdstrikecareers
+    sprinklr=sprinklr.wd1/careers postman=postman.wd108/careers browserstack=browserstack.wd3/External jiostar=jiostar.wd102/JioStar redhat=redhat.wd5/Jobs zalando=zalando.wd3/ZalandoSiteWD
+    datev=datev.wd3/Datev_Careers healthineers=onehealthineers.wd3/SHSJB mbti=mercedesbenztechinnovation.wd3/MBTI_JOBPORTAL zeiss=zeissgroup.wd3/External airbus=ag.wd3/Airbus suse=suse.wd3/Jobsatsuse""".split())
+ORACLE = {"oracle": ("eeho.fa.us2.oraclecloud.com", "CX_45001"), "uber": ("iaziqy.fa.ocs.oraclecloud.com", "UberCareers"),
+          "amex": ("egug.fa.us2.oraclecloud.com", "CX_1"), "dell": ("enterpriseplatform.dell.com", "CX_1001")}
+EIGHTFOLD = {"infineon": ("jobs.infineon.com", "infineon.com"), "morganstanley": ("morganstanley.eightfold.ai", "morganstanley.com")}
+AMAZON = "https://www.amazon.jobs"
+APPLE = "https://jobs.apple.com"
+
+
+class Cut(Exception):
+    """The time of this search is over. The next search reads the list first."""
+
+
+def day(value):
+    """Any date of a feed -> 2026-12-22, or "" """
+    value = str(value or "").strip()
+    if re.match(r"\d{4}-\d\d-\d\d", value):
+        return value[:10]
+    try:
+        return email.utils.parsedate_to_datetime(value).strftime("%Y-%m-%d")
+    except (TypeError, ValueError):
+        return ""
+
+
+def before(days):
+    return str(datetime.datetime.now(datetime.timezone.utc).date() - datetime.timedelta(days=days))
+
+
+def spots(pairs, land=""):
+    """[(place, country)] -> "Berlin, Germany ; Pune, India", places in the country that was asked for first: the page shows the first one."""
+    out = [", ".join(dict.fromkeys(x for x in (city, LANDS.get(str(c).lower()[:2] if len(str(c)) in (2, 3) else "", c)) if x)) for city, c in pairs]
+    return " ; ".join(sorted(dict.fromkeys(x for x in out if x), key=lambda x: LANDS.get(land, "-") not in x))
+
+
+# ---- the whole list in one file ----
+def addresses(system, b):
+    return {"pe": [f"https://{b}.jobs.personio.de/xml?language={x}" for x in ("en", "de")], "xf": [FEEDS.get(b)], "rc": [f"https://{b}.recruitee.com/api/offers/"],
+            "wk": [f"https://apply.workable.com/api/v1/widget/accounts/{b}?details=true"], "le": [f"https://api.eu.lever.co/v0/postings/{b}?mode=json"]}[system]
+
+
+def personio(b, english, german):
+    """An ad that exists only in German has no text in the English file."""
+    texts = lambda x: "\n".join(f"{d.findtext('name') or ''}\n{d.findtext('value') or ''}" for d in x.iterfind("jobDescriptions/jobDescription")).strip()
+    other = {x.findtext("id"): x for x in ET.fromstring(german).iterfind("position")}
+    for x in ET.fromstring(english).iterfind("position"):
+        i = x.findtext("id") or ""
+        lang = "en" if texts(x) or i not in other else "de"
+        ad = x if lang == "en" else other[i]
+        where = [x.findtext("office") or ""] + [o.text or "" for o in x.iterfind("additionalOffices/office")]
+        kind = " ".join([x.findtext("employmentType") or "", "part-time" if x.findtext("schedule") == "part-time" else ""]).replace("_", " ")
+        yield sources.Job("pe", b, i, b, ad.findtext("name") or "", " ; ".join(where), "", day(x.findtext("createdAt")), f"https://{b}.jobs.personio.de/job/{i}?language={lang}", texts(ad), kind)
+
+
+def feed(b, raw):
+    """Feeds that companies write for job search engines. Their fields have nearly the same names everywhere."""
+    local = lambda e: e.tag.rpartition("}")[2].lower()
+    root = ET.fromstring(raw)
+    for item in next((x for x in ([e for e in root.iter() if local(e) == name] for name in ("item", "entry", "job")) if x), list(root)):
+        t = {local(e): (e.text or "").strip() for e in item}
+        get = lambda *names: next((t[n] for n in names if t.get(n)), "")
+        title, land = core.html.unescape(get("title")), ""
+        places = [{local(e): e.text or "" for e in x} for x in item.iter() if local(x) == "location" and len(x)]
+        if places:
+            where = spots([(x.get("city") or x.get("name"), x.get("country")) for x in places])
+        elif t.get("location"):                                  # SuccessFactors: "München, BY, DE, 80809", and the same again behind the title
+            parts = [x.strip() for x in t["location"].split(",")]
+            code = next((x for x in reversed(parts[1:]) if re.fullmatch("[A-Z]{2}", x)), "").lower()
+            if code and code not in LANDS:
+                continue
+            title, land, where = title.removesuffix(f"({t['location']})").strip(), code, f"{parts[0]}, {LANDS[code]}" if code else t["location"]
+        else:
+            where = spots([(get("city"), get("country"))])
+        yield sources.Job("xf", b, get("jobid", "id", "requisitionid", "guid"), b, title, where, land, day(get("published", "date", "pubdate")), get("url", "link"), get("description"), get("jobtype"))
+
+
+def recruitee(b, data):
+    for j in data["offers"]:
+        where = spots([(x.get("city"), x.get("country_code") or x.get("country")) for x in j.get("locations") or []] or [(j.get("city"), j.get("country"))])
+        yield sources.Job("rc", b, str(j["id"]), b, j["title"], where, "", day(j.get("published_at") or j.get("created_at")), j["careers_url"],
+                          f"{j.get('description') or ''}\n<h3>Requirements</h3>\n{j.get('requirements') or ''}", (j.get("employment_type_code") or "").replace("_", " "))
+
+
+def workable(b, data):
+    for j in data["jobs"]:
+        where = spots([(x.get("city"), x.get("countryCode") or x.get("country")) for x in j.get("locations") or []] or [(j.get("city"), j.get("country"))])
+        yield sources.Job("wk", b, j["shortcode"], b, j["title"], where, "", day(j.get("published_on")), j["url"], j.get("description") or "", j.get("employment_type") or "")
+
+
+def lever(b, data):
+    return (j._replace(system="le") for j in sources.lever(b, data))
+
+
+# ---- lists in pages, the newest job first: get(start) -> jobs, number of rows, number of all rows ----
+def turn(get, known, stop):
+    """-> (jobs, complete?). Goes on until the end, or until a page ends with a known job or an old one."""
+    jobs, start, total = [], 0, 1
+    while start < total:
+        if time.time() > stop:
+            raise Cut
+        page, rows, n = get(start)
+        total = total if start else n                            # Workday gives the number only once
+        jobs, start = jobs + page, start + rows
+        if not rows or known and page and (page[-1].id in known or "" < page[-1].date < before(3)):
+            break
+    return jobs, start >= 0.97 * total                           # Oracle counts a few jobs that it does not show
+
+
+def amazon(b):
+    def one(code, land):
+        def get(start):
+            url = (f"{AMAZON}/en/search.json?normalized_country_code[]={code}&category[]=software-development&category[]=machine-learning-science&category[]=data-science"
+                   f"&base_query=&loc_query=&sort=recent&result_limit=100&offset={start}")
+            data = sources.call("am", url)[0]
+            jobs = []
+            for j in data["jobs"]:
+                every = [json.loads(x) for x in j.get("locations") or [] if isinstance(x, str) and x.startswith("{")]
+                where = spots([(x.get("city") or x.get("normalizedCityName") or str(x.get("normalizedLocation") or "").split(",")[0], x.get("normalizedCountryCode") or x.get("countryIso2a")) for x in every]
+                              or [(j.get("city"), j.get("country_code"))], land)
+                text = f"{j.get('description') or ''}\nBasic qualifications\n{j.get('basic_qualifications') or ''}\nPreferred qualifications\n{j.get('preferred_qualifications') or ''}"
+                jobs.append(sources.Job("am", b, str(j["id_icims"]), b, j["title"], where, land, posted(j.get("posted_date")), AMAZON + j["job_path"], text,
+                                        "intern" if j.get("is_intern") else j.get("job_schedule_type") or ""))
+            return jobs, len(data["jobs"]), data["hits"]
+        return get
+    return [one("DEU", "de"), one("IND", "in")]
+
+
+def posted(text):
+    """December 22, 2026"""
+    try:
+        return datetime.datetime.strptime(" ".join(str(text).split()), "%B %d, %Y").strftime("%Y-%m-%d")
+    except ValueError:
+        return ""
+
+
+def oracle(b):
+    host, site = ORACLE[b]
+    ask = lambda more: sources.call("or", f"https://{host}/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList.secondaryLocations,flexFieldsFacet.values"
+                                          f"&finder=findReqs;siteNumber={site},{more}")[0]["items"][0]
+    lands = lambda j: str(j.get("PrimaryLocationCountry") or "").lower()
+
+    def get(start, facet=""):
+        data = ask(f"limit=200,offset={start},sortBy=POSTING_DATES_DESC{facet}")
+        rows = data.get("requisitionList") or []
+        return [sources.Job("or", b, str(j["Id"]), b, j["Title"], spots([(x, "") for x in [j.get("PrimaryLocation")] + [y.get("Name") for y in j.get("secondaryLocations") or []]]),
+                            lands(j) if lands(j) in LANDS else "", day(j.get("PostedDate")), f"https://{host}/hcmUI/CandidateExperience/en/sites/{site}/job/{j['Id']}", None, "") for j in rows], len(rows), data["TotalJobsCount"]
+    countries = [x["Id"] for x in ask("facetsList=LOCATIONS,limit=1").get("locationsFacet") or [] if x.get("Name") in LANDS.values()]
+    return [lambda start, n=n: get(start, f",selectedLocationsFacet={n}") for n in countries] or [get]            # Uber has no filter for a country: the whole list
+
+
+def eightfold(b):
+    """One board per country, "infineon-de": ten jobs a page and slow, so two countries together take too long."""
+    company, _, land = b.rpartition("-")
+    host, domain = EIGHTFOLD[company]
+
+    def get(start):
+        data = sources.call("ef", f"https://{host}/api/pcsx/search?domain={domain}&query=&location={LANDS[land]}&start={start}&sort_by=timestamp")[0]["data"]
+        jobs = []
+        for j in data["positions"]:
+            lands = {x.rpartition(",")[2].strip().lower() for x in j.get("standardizedLocations") or []}
+            jobs.append(sources.Job("ef", b, str(j["id"]), company, j["name"], spots([(x, "") for x in j.get("locations") or []], land), land if land in lands else "",
+                                    time.strftime("%Y-%m-%d", time.gmtime(j.get("postedTs") or 0)), f"https://{host}/careers/job/{j['id']}", None))
+        return jobs, len(jobs), data["count"]
+    return [get]
+
+
+def workday(b):
+    place, _, site = WORKDAY[b].partition("/")
+    host, api = f"https://{place}.myworkdayjobs.com", f"https://{place}.myworkdayjobs.com/wday/cxs/{place.split('.')[0]}/{site}"
+    ask = lambda start=0, **facets: sources.call("wd", api + "/jobs", body={"appliedFacets": facets, "limit": 20, "offset": start, "searchText": ""})[0]
+
+    def find(x, name, facet=""):
+        """The filter for a country has another name and another number at every company."""
+        if isinstance(x, list):
+            return next((hit for y in x if (hit := find(y, name, facet))), None)
+        facet = x.get("facetParameter") or facet
+        return (facet, x["id"]) if str(x.get("descriptor")).strip() == name and x.get("id") else find(x.get("values") or [], name, facet)
+
+    def one(land, facet, number):
+        def get(start):
+            data, jobs = ask(start, **{facet: [number]}), []
+            if not start and (data.get("total") or 0) >= 2000:
+                raise ValueError("Workday shows only 2000 jobs of a list")
+            for j in data["jobPostings"]:
+                if j.get("title") and j.get("externalPath"):
+                    where, days = j.get("locationsText") or "", re.search(r"(\d+)(\+?) Days? Ago", j.get("postedOn") or "")
+                    where = f"{LANDS[land]} ({where})" if re.match(r"\d+ Locations?$", where) or not where else where
+                    ago = int(days[1]) + bool(days[2]) if days else 1 if "Yesterday" in (j.get("postedOn") or "") else 0
+                    jobs.append(sources.Job("wd", b, re.sub(r"[^\w.-]", "-", j["externalPath"].rpartition("_")[2])[-100:], b, j["title"], where, land, before(ago), f"{host}/{site}{j['externalPath']}", None))
+            return jobs, len(data["jobPostings"]), data.get("total") or 0
+        return get
+    facets = ask().get("facets") or []
+    lists = [one(land, *hit) for land, name in LANDS.items() if (hit := find(facets, name))]
+    if not lists:
+        raise LookupError("no filter for a country")
+    return lists
+
+
+def apple(b):
+    def one(land):
+        def get(start):
+            data = sources.call("ap", APPLE + "/api/v1/search", body={"query": "", "filters": {"locations": [{"de": "postLocation-DEUC", "in": "postLocation-INDC"}[land]]}, "page": start // 20 + 1, "locale": "en-in",
+                                                                     "sort": "newest", "format": {"longDate": "MMMM D, YYYY", "mediumDate": "MMM D, YYYY"}})[0]["res"]
+            return [sources.Job("ap", b, str(j["id"]), b, j["postingTitle"], spots([(x.get("name"), x.get("countryName")) for x in j.get("locations") or []], land), land, day(j.get("postDateInGMT")),
+                                f"{APPLE}/en-in/details/{j['id']}/{j.get('transformedPostingTitle') or 'job'}", None)
+                    for j in data["searchResults"] if not str(j["id"]).startswith("PIPE")], len(data["searchResults"]), data["totalRecords"]
+        return get
+    return [one("de"), one("in")]
+
+
+def posting(x):
+    """The job inside the data of an Apple page."""
+    if isinstance(x, dict) and isinstance(x.get("minimumQualifications"), str):
+        return x
+    return next((hit for y in (x.values() if isinstance(x, dict) else x if isinstance(x, list) else ()) if (hit := posting(y))), None)
+
+
+# ---- the text of one job ----
+def full_text(j):
+    if j.system == "wd":
+        host, _, path = j.url.partition(".myworkdayjobs.com/")
+        site, _, path = path.partition("/")
+        return sources.call("wd", f"{host}.myworkdayjobs.com/wday/cxs/{host[8:].split('.')[0]}/{site}/{path}")[0]["jobPostingInfo"]["jobDescription"]
+    if j.system == "or":
+        host, site = ORACLE[j.board]
+        x = sources.call("or", f'https://{host}/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails?expand=all&onlyData=true&finder=ById;Id="{j.id}",siteNumber={site}')[0]["items"][0]
+        return "\n".join(f"<h3>{name}</h3>\n{x.get(f'External{field}Str') or ''}" for name, field in (("", "Description"), ("Responsibilities", "Responsibilities"), ("Qualifications", "Qualifications")))
+    if j.system == "ef":
+        host, domain = EIGHTFOLD[j.board.rpartition("-")[0]]
+        return sources.call("ef", f"https://{host}/api/pcsx/position_details?position_id={j.id}&domain={domain}&hl=en")[0]["data"]["jobDescription"]
+    page = sources.call("ap", j.url, raw=True)[0].decode("utf-8", "replace")
+    x = posting(json.loads(json.loads(re.search(r'JSON\.parse\(("(?:\\.|[^"\\])*")\)', page)[1])))
+    return "\n".join(f"<h3>{name}</h3>\n{x.get(field) or ''}" for name, field in (("", "jobSummary"), ("", "description"), ("Minimum qualifications", "minimumQualifications"), ("Preferred qualifications", "preferredQualifications")))
+
+
+FILES = {"pe": personio, "xf": feed, "rc": recruitee, "wk": workable, "le": lever}
+PAGES = {"wd": workday, "or": oracle, "ef": eightfold, "am": amazon, "ap": apple}
+XML = {"pe", "xf"}
+
+
+# ---- for the mode doctor ----
+_rules = {}
+
+
+def allowed(url):
+    """What robots.txt says about this address for every client."""
+    u = urlsplit(url)
+    base = f"{u.scheme}://{u.netloc}"
+    if base not in _rules:
+        rules, on, last = [], False, ""
+        try:
+            text = sources.call("", base + "/robots.txt", raw=True)[0].decode("utf-8", "replace")
+        except sources.urllib.error.HTTPError as e:
+            text = "User-agent: *\nDisallow: /" if e.code in (401, 403) else ""
+        for x in text.splitlines():
+            k, _, v = x.split("#")[0].partition(":")
+            k, v = k.strip().lower(), v.strip()
+            if k == "user-agent":
+                on = (on if last == "user-agent" else False) or v == "*"
+            elif k in ("allow", "disallow") and on and v:
+                rules.append((len(v), k == "allow", re.compile(re.escape(v).replace(r"\*", ".*").replace(r"\$", "$"))))
+            last = k
+        _rules[base] = rules
+    path = u.path + ("?" + u.query if u.query else "")
+    return max(((n, a) for n, a, r in _rules[base] if r.match(path)), default=(0, True))[1]
+
+
+def look(b, j):
+    """One job of a new list, closely: is there a text, does its link open and show the title? Only public facts."""
+    out = [f"{b.system}/{b.token}", f"place {core.place(j.where, j.country, b.home)} from {j.where[:40]!r}", f"date {j.date}"]
+    try:
+        out.append(f"text {len(sources.full_text(j))}")
+    except Exception as e:
+        out.append(f"text {type(e).__name__} {getattr(e, 'code', '')}")
+    try:
+        flat = lambda s: re.sub(r"\W+", " ", core.html.unescape(s)).lower()
+        page = sources.call("", j.url, raw=True)[0].decode("utf-8", "replace") if allowed(j.url) else None
+        out.append("link closed to programs" if page is None else f"link opens, title {'seen' if flat(j.title).strip() in flat(page) else 'not in the page source'}")
+    except Exception as e:
+        out.append(f"link {type(e).__name__} {getattr(e, 'code', '')}")
+    return " | ".join(out)

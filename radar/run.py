@@ -200,10 +200,10 @@ class Run:
         groups = collections.defaultdict(list)
         for n in names:
             groups[n[:2]].append(n)
-        pools = [concurrent.futures.ThreadPoolExecutor(8) for _ in groups]
+        pools = [concurrent.futures.ThreadPoolExecutor(1 if system == "ef" else 8) for system in groups]        # Eightfold is slow: one list after the other, or none gets to its end
         try:
             for f in concurrent.futures.as_completed([pool.submit(one, n) for pool, g in zip(pools, groups.values()) for n in g]):
-                if f.result()[1]:
+                if f.result()[1] and f.result()[1][1].state != "cut":          # cut: it counts as not reached and comes first in the next search
                     yield f.result()
         finally:
             for pool in pools:
@@ -218,7 +218,7 @@ class Run:
         if r.state == "error":
             b.update(bad=b.get("bad", 0) + 1, error=r.error, next="")
             b.setdefault("trouble", t)
-            pause = sources.paused.get(name[:2], "")
+            pause = sources.paused.get(name[:2], "") if name[:2] in sources.ONE_HOST else "3600"
             if r.error == "429" and pause.isdigit():
                 b["next"] = stamp(state.now() + datetime.timedelta(seconds=min(int(pause), 6 * 3600)))
             if r.error == "403" and b["bad"] >= 3:
@@ -293,7 +293,7 @@ class Run:
         late = bool(r.late)                                      # keep no new ETag: the next answer would be "not changed" and the job lost
         b.update(bad=0, read=b.get("read") or t, next="" if late else stamp(state.now() + datetime.timedelta(minutes=self.cfg["due_minutes"][name[:2]])))
         if r.state == "ok":
-            unsure = name.startswith("sr/") and r.complete and any(s[1] == "1" for s in seen.values())       # the next reading must be complete too
+            unsure = (name[:2] == "sr" or name[:2] in sources.sites.PAGES) and r.complete and any(s[1] == "1" for s in seen.values())       # the next reading must be complete too
             b["etags"] = {} if late or unsure else r.etags
             if full and not late:
                 b["full"] = t
@@ -600,13 +600,21 @@ def dry_run(run):
 
 def doctor(st, boards):
     """Does every address answer from here? The result is public: only names, numbers and titles that everybody can see."""
+    just_read = {n for n, b in st.read_json("boards.json", {}).items() if b.get("next", "") > stamp() and not b.get("trouble")}
+
     def one(b):
+        if f"{b.system}/{b.token}" in just_read:                 # not twice in 15 minutes
+            return f"{b.system}\t{b.token}\tok\t\tthe last search read it"
         try:
             jobs, _, _ = sources.listing(b, {}, _All())
+            if b.system in {**sources.sites.FILES, **sources.sites.PAGES} and jobs:
+                near = [j for j in jobs if core.place(j.where, j.country, b.home)]
+                looks.append(f"{sources.sites.look(b, (near or jobs)[0])} | {len(near)} of {len(jobs)} near")
             return f"{b.system}\t{b.token}\tok\t{len(jobs)}\t" + " | ".join(mail.line(j.title, 60).replace("\t", " ") for j in jobs[:3])
         except Exception as e:
             return f"{b.system}\t{b.token}\t{type(e).__name__} {getattr(e, 'code', '')}\t0\t"
-    groups = collections.defaultdict(list)
+    sources.strict = sources.sites.allowed
+    groups, looks = collections.defaultdict(list), []
     for b in boards:
         groups[b.system].append(b)
     pools = [concurrent.futures.ThreadPoolExecutor(8) for _ in groups]
@@ -616,6 +624,7 @@ def doctor(st, boards):
     good = sum("\tok\t" in r for r in rows)
     print(f"doctor: {good} of {len(rows)} boards answer")
     print("\n".join(" ".join(r.split("\t")[:3]) for r in rows if "\tok\t" not in r))
+    print("\n".join(sorted(looks)))
 
 
 class _All:
