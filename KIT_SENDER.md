@@ -22,7 +22,7 @@ The next search uses the new kit for everything: it judges the stored jobs of th
 
 - `content/*.yaml` with `meta.company` and `meta.role`: every application. Jobs close to them move up. So send the kit after every new application, too
 - the saved ads `jobs_*.txt`: skills that stand in them count more. And a job with the same text as a saved ad leaves the list "To do" when the kit has an application at that company. So save the whole ad, not a summary
-- `skills_bank.yaml` and `experience_bank.yaml`: which skills are proven, and since when
+- `skills_bank.yaml` and `experience_bank.yaml`: which skills are proven, in which job, and so for how many years. The AI check compares these years with the ad. For that, `companies` of a skill must hold the `id` of a job, or `tools` of the job must name the skill
 
 Rules:
 

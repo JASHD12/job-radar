@@ -6,4 +6,4 @@ first: {days: 30, list: 40, ai: 60}
 mail: {single_per_run: 5, max_age_days: 14, daily_time: "07:30", weekly_day: 0, timezone: Europe/Berlin, daily_min_score: 30, daily_max_jobs: 25, daily_wait_days: 3, same_job_again_days: 30}
 page: {days: 30}
 keep_days: {texts: 30, jobs: 60, ids_of_closed_jobs: 60, alerts: 120}
-ai: {model: claude-haiku-5-5, parallel: 5, calls_per_day: 150}
+ai: {model: claude-haiku-5-5, parallel: 5, calls_per_day: 150, page_per_search: 20, page_per_day: 100}      # page: jobs on the page without a fresh answer; the rest of the day's calls stays for new jobs

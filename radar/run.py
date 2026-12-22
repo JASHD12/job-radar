@@ -332,14 +332,24 @@ class Run:
             out.append(k)
         return out
 
-    def ask(self, keys, seconds):
-        """AI check, several at a time. A job without an answer simply gets none."""
+    def ask(self, keys, seconds, most=None, per_day=None):
+        """AI check, several at a time. A job without an answer simply gets none, an old answer stays until the new one is there.
+        A job that is open in several cities needs one answer. After a failure the next try comes 15 minutes later, then the wait doubles, up to a day."""
         if not self.client:
             return
         from . import ai
         day, n = self.status.get("ai_day") or ["", 0]
         n = n if day == stamp()[:10] else 0
-        keys, stop = [k for k in keys if not self.jobs[k].get("ai")][:max(0, self.cfg["ai"]["calls_per_day"] - n)], time.time() + seconds
+        valid = lambda r: r.get("ai") and r.get("ai_of") == ai.basis(self.p, r)
+        answered, wanted = {self.group(r): r for r in self.jobs.values() if valid(r) and not r.get("gone")}, {}
+        for k in keys:
+            rec, tries = self.jobs[k], self.jobs[k].get("ai_no") or [0, ""]
+            if not valid(rec) and (other := answered.get(self.group(rec))):
+                rec.update(ai=other["ai"], ai_of=ai.basis(self.p, rec))
+            elif not valid(rec) and (not tries[0] or age(tries[1]) >= min(24, 0.2 * 2 ** (tries[0] - 1))):
+                wanted.setdefault(self.group(rec), k)
+        room = max(0, (per_day or self.cfg["ai"]["calls_per_day"]) - n)
+        keys, stop = list(wanted.values())[:room if most is None else min(room, most)], time.time() + seconds
         texts = {k: self.st.read(self.st.text_name(k)) for k in keys}
 
         def one(k):
@@ -349,11 +359,21 @@ class Run:
                 return ai.ask(self.client, self.cfg["ai"]["model"], self.p, self.jobs[k]["t"], texts[k].partition("\n")[2])
             except Exception as e:
                 print("AI check not possible:", type(e).__name__)
+        silent = heard = 0
         with concurrent.futures.ThreadPoolExecutor(self.cfg["ai"]["parallel"]) as pool:
             for k, answer in zip(keys, pool.map(one, keys)):
+                rec = self.jobs[k]
                 if answer:
-                    self.jobs[k]["ai"] = answer
+                    rec.update(ai=answer, ai_of=ai.basis(self.p, rec))
+                    rec.pop("ai_no", None)
                     self.status["ai_good"] = stamp()
+                elif texts[k]:
+                    rec["ai_no"] = [(rec.get("ai_no") or [0])[0] + 1, stamp()]
+                heard, silent = heard + (answer is not None), silent + (answer is None and bool(texts[k]))
+        if heard:
+            self.status.pop("ai_bad", None)
+        elif silent:
+            self.status.setdefault("ai_bad", stamp())
         month = self.status.setdefault("ai_use", {}).setdefault(stamp()[:7], [0, 0, 0])
         month[:] = [month[0] + self.client.calls, month[1] + self.client.read, month[2] + self.client.wrote]
         self.status["ai_day"] = [stamp()[:10], n + self.client.calls]
@@ -502,6 +522,7 @@ def normal(run, accept=False):
         run.ask(keys, run.cfg["seconds"]["ai"])
         for k in keys:
             run.decide(k)
+        run.ask([k for k, r in page.shown(run) if not r["applied"]], run.cfg["seconds"]["ai"], run.cfg["ai"]["page_per_search"], run.cfg["ai"]["page_per_day"])
         print("boards:", dict(counts), "not reached:", len(ready) + len(new) - sum(counts.values()), "paused:", sorted(sources.paused))
         weekday = state.now().weekday() in (1, 2, 3, 4)
         if weekday or age(run.run.get("new_job")) < 48:
@@ -604,12 +625,15 @@ class _All:
 
 
 def ai_test(run):
-    """Asks the AI about the 40 best stored jobs. The answers come by mail, or on the page when no mail is set up."""
+    """Asks the AI about the 40 best jobs of the page. The answers come by mail, or on the page when no mail is set up."""
     if not run.client:
         raise SystemExit("ANTHROPIC_API_KEY is missing")
-    keys = sorted((k for k, r in run.jobs.items() if r.get("v") in ORDER and run.st.read(run.st.text_name(k))), key=lambda k: -run.jobs[k]["score"])[:40]
-    for k in keys:
-        run.jobs[k].pop("ai", None)
+    keys = [k for k, _ in page.shown(run) if run.st.read(run.st.text_name(k))][:40]
+    groups = {run.group(run.jobs[k]) for k in keys}
+    for r in run.jobs.values():
+        if run.group(r) in groups:
+            for x in ("ai", "ai_no"):
+                r.pop(x, None)
     run.ask(keys, 240)
     answers = sum(bool(run.jobs[k].get("ai")) for k in keys)
     run.send_now("ai " + stamp(), f"AI test: {answers} of {len(keys)} answered", letter.many([run.jobs[k] for k in keys], run.applied_to))

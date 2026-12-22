@@ -196,6 +196,7 @@ function draw() {
   $("jobs").replaceChildren(...rows);
   $("more").hidden = hits.length <= limit;
   $("held").hidden = !list.held;
+  $("silent").hidden = !list.ai_silent;
   if (list.held) {
     const a = el("a", "Run the workflow with mode accept-kit");
     a.href = ACTIONS; a.target = "_blank"; a.rel = "noopener noreferrer";

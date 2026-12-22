@@ -10,10 +10,10 @@
 
 ## Tests
 
-About 75 seconds in one go, 30 seconds side by side:
+About 90 seconds in one go, 30 seconds side by side:
 
 ```bash
-for g in whole_life "many_jobs or ai_decides" "broken_text or later_board or website" "test_match" "not (whole_life or many_jobs or ai_decides or broken_text or later_board or website or test_match)"; do python3 -m pytest -q -p no:cacheprovider -k "$g" tests & done; wait
+for g in whole_life "many_jobs or ai_decides" "test_ai.py" "broken_text or later_board or website" "test_match" "not (whole_life or many_jobs or ai_decides or test_ai.py or broken_text or later_board or website or test_match)"; do python3 -m pytest -q -p no:cacheprovider -k "$g" tests & done; wait
 ```
 
 The website, only where Playwright with Chromium is installed:

@@ -86,6 +86,11 @@ def months(text):
     return set(range(m[0], min(m[1] if len(m) > 1 else today, today) + 1)) if m else set()
 
 
+def small(name):
+    """Only letters and digits: the skill says "Acorn GmbH", the job "acorn-gmbh"."""
+    return re.sub(r"[\W_]+", "", str(name or "").lower())
+
+
 def applications(kit):
     """(company, role) of every CV in content/. One damaged CV file never matters."""
     out = []
@@ -152,7 +157,7 @@ def profile(kit, last=None):
     jobs, projects = rows(xp.get("jobs")), rows(xp.get("projects"))
     job_tools, project_tools = ({words(t) for x in g for t in strings(x.get("tools"))} for g in (jobs, projects))
     never = {words(t): str(t) for t in strings(claims.get("never_claim"))}
-    own, proof, aliases = {}, {}, []
+    own, proof, aliases, proven = {}, {}, [], {}
     for skill, v in skills.items():
         v = v if isinstance(v, dict) else {}
         skip = set(never) | {words(a) for a in strings(v.get("ad_only"))} | {()}
@@ -160,6 +165,7 @@ def profile(kit, last=None):
         if phrases:
             name = str(skill) if words(skill) in phrases else " ".join(min(phrases))               # a never-claim name is never shown
             proof[name] = 1.0 if v.get("companies") or phrases & job_tools else 0.7 if phrases & project_tools else 0.45
+            proven[name] = phrases, {small(c) for c in strings(v.get("companies"))}
             own.setdefault(words(name), name)
             aliases += [(t, name) for t in sorted(phrases)]
     for t, name in aliases:                                      # second, so that "rag" means the skill rag and not an alias of llm
@@ -181,7 +187,12 @@ def profile(kit, last=None):
         person = {k: last[k] for k in person}
     worked = {j: months(x.get("date")) for x in jobs for j in [str(x.get("id") or x.get("title"))]}
     intern = set().union(*(months(x.get("internship")) for x in jobs)) if jobs else set()
-    p = {"part": part, "own": own, "proof": proof, "tech": {own[words(t)] for t in tech if words(t) in own}, "tools": tools, "gap": {**{t: n for t, n in never.items() if t not in own}, **tools},
+    since = {}                                                   # skill -> years in the jobs that prove it
+    for name, (phrases, firms) in proven.items():
+        at = [worked[str(x.get("id") or x.get("title"))] for x in jobs if small(x.get("id")) in firms - {""} or phrases & {words(t) for t in strings(x.get("tools"))}]
+        if n := len(set().union(*at) - intern):
+            since[name] = round(n / 12, 2)
+    p = {"part": part, "own": own, "proof": proof, "since": since, "tech": {own[words(t)] for t in tech if words(t) in own}, "tools": tools, "gap": {**{t: n for t, n in never.items() if t not in own}, **tools},
          "never": set(never), "jobs": {j for j, m in worked.items() if m},
          "years": len(set().union(*worked.values(), set()) - intern) / 12, **person,
          "applied": applications(kit) or (last["applied"] if last else [])}

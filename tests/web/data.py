@@ -46,4 +46,5 @@ for j in old["jobs"]:
     for name in ("known", "missing", "like", "applied", "more", "risen", "open"):
         del j[name]
 (out / "old.page").write_bytes(v.page_seal(json.dumps(old).encode(), page.BLOCK))
+(out / "silent.page").write_bytes(v.page_seal(json.dumps({**json.loads(text), "ai_silent": True}).encode(), page.BLOCK))
 (out / "run.json").write_text(json.dumps({"last": stamp()}))

@@ -44,6 +44,8 @@ class Claude:
         from types import SimpleNamespace
         from radar.ai import Answer, Reason
         Claude.calls += 1
+        with open(box.parent / "asked.txt", "a") as f:
+            f.write(k["messages"][0]["content"].partition("<ad>\n")[2].partition("\n")[0] + "\n")
         if world["ai"] == "none":
             raise TypeError
         return SimpleNamespace(stop_reason="end_turn", parsed_output=Answer(fit=world["ai"], summary="Made-up answer.", reasons=[Reason(skill="Python", quote="Experience with Python")], gaps=[]))

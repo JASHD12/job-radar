@@ -196,7 +196,7 @@ def damaged():
 
 
 def slim():
-    fields = "own proof tech tools gap never jobs years german permit master applied n df".split()
+    fields = "own proof since tech tools gap never jobs years german permit master applied n df".split()
     small = r.slim(KIT)
     files, text = r.files(small), r.save(r.profile(small))
     with tempfile.TemporaryDirectory() as top:                     # written and read back like the folder kit/ in the repository

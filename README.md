@@ -21,7 +21,7 @@ Reads the official job lists of more than 300 companies every 15 minutes, compar
 3. **Start.** Actions → scan → Run workflow, mode `setup`. Now the website opens with the password and shows an empty list. Then mode `doctor`: tests every company address.
 4. **Kit.** The agent that looks after the kit follows `KIT_SENDER.md`. The first list needs mode `first`, once.
 5. **Timer.** The first search creates the environment `timer`. Settings → Environments → `timer` → tick "Wait timer", enter 15 minutes → "Save protection rules". Then Actions → timer → Run workflow, once. Every round of this workflow waits there for 15 minutes, then starts the next round and a search. It needs no other service and no token.
-6. **AI check (optional).** Secret `ANTHROPIC_API_KEY`, with a monthly limit in the Claude Console. Try it with mode `ai-test`.
+6. **AI check (optional).** Secret `ANTHROPIC_API_KEY`, with a monthly limit in the Claude Console. Try it with mode `ai-test`. New jobs are checked at once, the other jobs on the page step by step (`ai` in `config.yaml`). A job is checked again only when the kit changes a skill that its ad names, or the years, the German level, the permit or the degree.
 
 7. **E-mail (optional).** With these four secrets every strong match also comes as an e-mail, plus a daily list at 07:30:
 

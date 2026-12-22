@@ -75,6 +75,9 @@ async function late(b) {                                          // a list in t
   await old.p.evaluate(t => localStorage.setItem("job-radar.visit", JSON.stringify(t)), new Date(Date.now() - 48 * HOUR).toISOString()); await old.p.reload();
   await enter(old.p, PW); await old.p.waitForSelector("#jobs .job"); await old.p.waitForSelector("#status.late");
   ok("old list opens", await number(old.p) === 70 && old.errors.length === 0); ok("late search is told", (await old.p.innerText("#status")).startsWith("Last search 5 h ago, the timer does not run."));
+  const silent = await world(b, {}, {"list.page": () => fs.readFileSync(path.join(data, "silent.page"))}); await enter(silent.p, PW); await silent.p.waitForSelector("#jobs .job");
+  ok("notice when Claude is silent", await silent.p.isVisible("#silent") && silent.errors.length === 0); await silent.c.close();
+  ok("no notice without need", await old.p.isHidden("#silent") && await old.p.isHidden("#held"));
   const visits = await old.p.evaluate(() => JSON.parse(localStorage.getItem("job-radar.visits"))); ok("the visit before is kept", Date.now() - new Date(visits[0]) > 47 * HOUR && Date.now() - new Date(visits[1]) < HOUR); await old.c.close();
 }
 (async () => {

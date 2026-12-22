@@ -59,4 +59,5 @@ def entry(run, k, rec):
 
 def text(run, dropped, boards):
     return json.dumps({"jobs": [entry(run, k, r) for k, r in shown(run)], "kit": (run.status.get("since") or "")[:10], "held": run.status.get("held") or "",
-                       "dropped": dropped, "boards": boards, "ai": bool(run.client)}, ensure_ascii=False, sort_keys=True)
+                       "dropped": dropped, "boards": boards, "ai": bool(run.client),
+                       "ai_silent": bool(run.client and run.status.get("ai_bad") and age(run.status["ai_bad"]) > 3)}, ensure_ascii=False, sort_keys=True)
