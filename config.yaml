@@ -1,0 +1,9 @@
+# Fixed in the code, a change here does nothing: places DE, IN, EU (remote and open to Europe), startups only DE and EU, limits of the kit check
+due_minutes: {gh: 15, as: 15, lv: 15, sr: 15}
+seconds: {boards: 90, judge_again: 30, ai: 60}
+first: {days: 30, list: 40, ai: 60}
+mail: {single_per_run: 5, max_age_days: 14, daily_time: "07:30", weekly_day: 0, timezone: Europe/Berlin, daily_min_score: 30, daily_max_jobs: 25, daily_wait_days: 3, same_job_again_days: 30}
+keep_days: {texts: 14, jobs: 60, ids_of_closed_jobs: 60, alerts: 120}
+ai: {model: claude-haiku-5-5, parallel: 5, calls_per_day: 150}
+# Day on which the token inside cron-job.org runs out. Change it when you make a new token; the daily list reminds you 14 days before.
+timer_token_expires: ""

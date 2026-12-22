@@ -1,0 +1,11 @@
+.lib/
+state/
+__pycache__/
+.pytest_cache/
+*.zip
+jobs_*.txt
+skills_bank.yaml*
+experience_bank.yaml*
+vocab.yaml*
+claims_policy.yaml*
+HANDOVER.md

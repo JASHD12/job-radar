@@ -1,0 +1,593 @@
+"""One run: check the kit, read the boards that are due, judge new jobs, save, mail."""
+import collections, concurrent.futures, datetime, hashlib, json, os, random, signal, threading, time, zoneinfo
+import yaml
+from . import core, health, kit, letter, mail, sources, state
+from .state import State, age, stamp
+from .vault import Vault
+
+RANK = {"good fit": 3, "gap": 2, "unsure": 2, "long shot": 1}
+ORDER = {"good fit": 0, "gap": 1, "unsure": 2}
+
+
+class TooSlow(Exception):
+    pass
+
+
+def _bell(*_):
+    raise TooSlow
+
+
+def judge(p, title, text, where, company, seconds=5):
+    """core.judge() with a time limit: a single strange ad must never stop every run. Main thread only."""
+    before = signal.signal(signal.SIGALRM, _bell)
+    signal.setitimer(signal.ITIMER_REAL, seconds)
+    try:
+        return core.judge(p, title, text, where, company)
+    except Exception:                                            # also TooSlow
+        return "unsure", 0, ["odd text"], set(), set()
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, before)
+
+
+def plain(company):
+    return core.re.sub(r"\W+|\b(?:gmbh|ag|se|inc|ltd|limited)\b", "", company.lower())
+
+
+class Meter:
+    """Stands between ai.ask() and the Claude client and counts tokens."""
+    def __init__(self, client):
+        self.client, self.messages, self.calls, self.read, self.wrote, self.lock = client, self, 0, 0, 0, threading.Lock()
+
+    def parse(self, **k):
+        with self.lock:
+            self.calls += 1
+        r = self.client.messages.parse(**k)
+        with self.lock:
+            self.read += r.usage.input_tokens
+            self.wrote += r.usage.output_tokens
+        return r
+
+
+def claude():
+    if not (os.environ.get("ANTHROPIC_API_KEY") or "").strip():
+        return None
+    import anthropic
+    return Meter(anthropic.Anthropic(timeout=40, max_retries=1))
+
+
+class Run:
+    def __init__(self, st, cfg, boards):
+        self.st, self.cfg, self.list, self.begin = st, cfg, {f"{b.system}/{b.token}": b for b in boards}, time.time()
+        self.status, self.run = st.read_json("status.enc", {}), st.read_json("run.json", {})
+        self.boards, self.items = st.read_json("boards.json", {}), st.read_json("alerts.enc", {})
+        self.jobs, self.client, self.fresh, self.trouble = {}, claude(), [], []
+        for name in st.names("jobs"):
+            self.jobs.update(st.read_json(name, {}))
+        self.load_profile()
+
+    def load_profile(self):
+        text = self.st.read("profile.enc")
+        self.p, self.pid = (core.load(text), hashlib.sha256(text.encode()).hexdigest()[:12]) if text else (None, "")
+        self.applied = collections.defaultdict(list)
+        for company, role in self.p["applied"] if self.p else []:
+            self.applied[plain(company)].append(role)
+
+    def applied_to(self, rec):
+        return ", ".join(sorted({r for r in self.applied.get(plain(rec["c"]), []) if r})[:3]) or ("yes" if plain(rec["c"]) in self.applied else "")
+
+    # ---- save ----
+    def save(self):
+        keep = self.cfg["keep_days"]
+        for k in [k for k, r in self.jobs.items() if age(r["first"]) > 24 * keep["jobs"]]:
+            del self.jobs[k]
+        for k in [k for k, i in self.items.items() if age(i["at"]) > 24 * keep["alerts"]]:
+            del self.items[k]
+        days = collections.defaultdict(dict)
+        for k, r in self.jobs.items():
+            days[r["first"][:10]][k] = r
+        for d, recs in days.items():
+            self.st.write_json(f"jobs/{d}.enc", recs)
+        for name in self.st.names("jobs"):
+            if name[5:-4] not in days:
+                self.st.delete(name)
+        alive = {self.st.text_name(k) for k, r in self.jobs.items() if r.get("v") and age(r["first"]) <= 24 * keep["texts"]}
+        waiting = {self.st.text_name(k) for k, i in self.items.items() if i["state"] == "pending" and k in self.jobs}
+        for name in self.st.names("texts"):
+            if name not in alive | waiting:
+                self.st.delete(name)
+        for name, value in (("status.enc", self.status), ("run.json", self.run), ("boards.json", self.boards), ("alerts.enc", self.items)):
+            self.st.write_json(name, value)
+        self.st.push()
+
+    # ---- kit ----
+    def note(self, name, subject, text):
+        self.items[name] = {"to": "note", "state": "pending", "at": stamp(), "subject": subject, "text": text}
+
+    def take_kit(self, accept=False):
+        before = self.status.get("held")
+        try:
+            result = kit.take(self.st, self.status, accept)
+        except Exception as e:                                   # the kit can never stop the search
+            print("kit check not possible:", type(e).__name__)
+            return "none"
+        if result == "accepted":
+            self.load_profile()
+        if result == "held" and self.status["held"] != before:
+            self.note("note/kit", "Kit needs attention", f"Your newest kit was not used, the search goes on with the last good one.\n\nReason: {self.status['held']}\n\n"
+                      "Fix the kit and send it again. If the kit is right as it is: GitHub, Actions, scan, Run workflow, mode accept-kit.")
+        if result != "none":
+            health.alarm("Kit needs attention", bool(self.status.get("held")))
+        print("kit:", result)
+        return result
+
+    # ---- judge ----
+    def record(self, rec, text):
+        """Fill verdict and score of a job. -> True when it stands higher than ever before."""
+        v, points, why, own, gap = judge(self.p, rec["t"], text, rec["w"], rec["c"])
+        weight = lambda s: -core.math.log((self.p["n"] + 1) / (self.p["df"][s] + 0.5)) * self.p["proof"][s]
+        rec.update(v=v, score=points, why=why, own=sorted(own, key=lambda s: (weight(s), s))[:8], kit=self.pid, out=None)
+        return self.rise(rec)
+
+    def rise(self, rec):
+        rank, best = RANK[rec["v"]], rec.get("best", 0)
+        rec["best"] = max(rank, best)
+        if rank > best:
+            rec.pop("ai", None)
+        return rank > best
+
+    def judge_again(self):
+        """A new kit: judge the last 14 days again, newest first."""
+        stop = time.time() + self.cfg["seconds"]["judge_again"]
+        old = [k for k, r in self.jobs.items() if r["kit"] != self.pid and age(r["first"]) <= 24 * self.cfg["keep_days"]["texts"] and not r.get("gone")]
+        for k in sorted(old, key=lambda k: self.jobs[k]["first"], reverse=True):
+            if time.time() > stop:
+                break
+            r = self.jobs[k]
+            if r.get("out"):
+                if r["out"] in ("title", "other technology", "spoken language") and not core.title_out(self.p, r["t"], r["c"]):
+                    name = f"{r['s']}/{r['b']}"                    # its text was never stored: read the board again
+                    self.status.setdefault("again", {}).setdefault(name, []).append(r["id"])
+                    if name in self.boards:
+                        self.boards[name]["next"] = ""
+                r["kit"] = self.pid
+            else:
+                text = self.st.read(self.st.text_name(k))
+                if text is None:
+                    r["kit"] = self.pid
+                elif self.record(r, text.partition("\n")[2]) and not self.settled(k):
+                    self.fresh.append(k)
+
+    def settled(self, k):
+        return self.items.get(k, {}).get("to") == "mail" and self.items[k]["state"] == "sent"
+
+    # ---- boards ----
+    def read(self, names, since="", stop=float("inf"), dry=False):
+        """Read boards, all systems side by side. -> readings in the order they arrive"""
+        def one(name):
+            if time.time() > stop:
+                return name, None
+            b, again = self.boards.get(name, {}), self.status.get("again", {}).get(name, ())
+            full = dry or age(b.get("full")) > 24
+            return name, (full, sources.read_board(self.p, self.list[name], {} if full else b.get("etags", {}), known[name], since, again, stop))
+        known = {n: set() if dry else set(self.st.seen(*n.split("/", 1))) for n in names}
+        groups = collections.defaultdict(list)
+        for n in names:
+            groups[n[:2]].append(n)
+        pools = [concurrent.futures.ThreadPoolExecutor(8) for _ in groups]
+        try:
+            for f in concurrent.futures.as_completed([pool.submit(one, n) for pool, g in zip(pools, groups.values()) for n in g]):
+                if f.result()[1]:
+                    yield f.result()
+        finally:
+            for pool in pools:
+                pool.shutdown(cancel_futures=True)
+
+    def make(self, j, spot, title, firm):
+        return {"s": j.system, "b": j.board, "id": j.id, "t": title, "c": firm, "w": spot, "where": j.where[:120], "d": j.date, "u": j.url[:400], "first": stamp(), "kit": self.pid}
+
+    def absorb(self, name, full, r, first=False):
+        """Take one reading into the memory."""
+        b, t = self.boards.setdefault(name, {}), stamp()
+        if r.state == "error":
+            b.update(bad=b.get("bad", 0) + 1, error=r.error, next="")
+            b.setdefault("trouble", t)
+            pause = sources.paused.get(name[:2], "")
+            if r.error == "429" and pause.isdigit():
+                b["next"] = stamp(state.now() + datetime.timedelta(seconds=min(int(pause), 6 * 3600)))
+            if r.error == "403" and b["bad"] >= 3:
+                b["next"] = stamp(state.now() + datetime.timedelta(hours=24))
+            return
+        if r.state == "ok":
+            seen, today = self.st.seen(*name.split("/", 1)), t[:10]
+            for i in r.outside + r.old:
+                seen.setdefault(i, [today, ""])
+            tries = self.status.setdefault("tries", {})
+            rows, was_open = list(r.new), self.status.setdefault("open", {})
+            if first and r.late:
+                was_open[name] = sorted(r.late)                  # their text comes later, but they are no news
+            for i, (j, spot, title, firm) in r.failed.items():
+                tries[f"{name}/{i}"] = tries.get(f"{name}/{i}", 0) + 1
+                if tries[f"{name}/{i}"] >= 3:                    # otherwise one broken ad makes the program read this board again and again
+                    r.late.discard(i)
+                    if spot:
+                        rows.append((j, spot, title, firm, None, None))
+                    else:
+                        seen[i] = [today, ""]
+            for j, spot, title, firm, why, text in rows:
+                k = f"{name}/{j.id}"
+                rec = self.jobs.get(k) or self.make(j, spot, title, firm)
+                rec.update(out=why, kit=self.pid, **({"open": True} if first or j.id in was_open.get(name, ()) else {}))
+                if why:
+                    rec.setdefault("best", 0)
+                elif text is None:
+                    rec.update(v="unsure", score=0, why=["no text"], own=[])
+                    if self.rise(rec):
+                        self.fresh.append(k)
+                else:
+                    self.st.write(self.st.text_name(k), f"{title}\n{text}")
+                    if self.record(rec, text):
+                        self.fresh.append(k)
+                self.jobs[k] = rec
+                seen[j.id] = [seen.get(j.id, [today])[0], ""]
+                tries.pop(k, None)
+                self.run["new_job"] = t
+            if r.complete:
+                for i, s in seen.items():                        # closed = missing in two complete readings
+                    s[1] = "" if i in r.ids else today if s[1] == "1" else s[1] or "1"
+                    if len(s[1]) == 10 and f"{name}/{i}" in self.jobs:
+                        self.jobs[f"{name}/{i}"]["gone"] = s[1]
+            limit = str((state.now() - datetime.timedelta(days=self.cfg["keep_days"]["ids_of_closed_jobs"])).date())
+            half_year = str((state.now() - datetime.timedelta(days=180)).date())
+            seen = {i: s for i, s in seen.items() if not (len(s[1]) == 10 and s[1] < limit or i not in r.ids and s[0] < half_year)}
+            self.st.save_seen(*name.split("/", 1), seen)
+            if r.complete and b.get("jobs", 0) >= 10 and len(r.ids) < 0.3 * b["jobs"]:
+                b["fell"] = f"{t[:10]}: from {b['jobs']} to {len(r.ids)} jobs"
+            if r.complete:
+                b["jobs"] = len(r.ids)
+            if not r.late:
+                was_open.pop(name, None)
+            again = self.status.get("again", {})
+            again[name] = [i for i in again.get(name, []) if i in r.late]
+            if not again[name]:
+                del again[name]
+        for k in ("trouble", "error"):
+            b.pop(k, None)
+        late = bool(r.late)                                      # keep no new ETag: the next answer would be "not changed" and the job lost
+        b.update(bad=0, read=b.get("read") or t, next="" if late else stamp(state.now() + datetime.timedelta(minutes=self.cfg["due_minutes"][name[:2]])))
+        if r.state == "ok":
+            b["etags"] = {} if late else r.etags
+            if full and not late:
+                b["full"] = t
+
+    def due(self):
+        """Boards to read now, the longest overdue first. Five minutes early is fine: starts never come exactly 15 minutes apart."""
+        known = [n for n in self.list if self.boards.get(n, {}).get("read")]
+        soon = stamp(state.now() + datetime.timedelta(minutes=5))
+        ready = sorted((n for n in known if self.boards[n].get("next", "") <= soon), key=lambda n: self.boards[n].get("next", ""))
+        return ready, [n for n in self.list if n not in known and self.boards.get(n, {}).get("next", "") <= soon]
+
+    def since(self, days):
+        return str((state.now() - datetime.timedelta(days=days)).date())
+
+    # ---- decide ----
+    def group(self, rec):
+        return "|".join(core.same_job(rec["w"], rec["c"], rec["t"]))
+
+    def collect(self, keys, risen=()):
+        """One entry per job, also when it is open in several cities. -> keys that need a decision"""
+        alerted, out = {}, []
+        for k, i in self.items.items():
+            if i["to"] != "note" and i["state"] != "left" and age(i["at"]) <= 24 * self.cfg["mail"]["same_job_again_days"]:
+                alerted.setdefault(i["group"], k)
+        for k in dict.fromkeys(keys):
+            rec = self.jobs[k]
+            if rec.get("out") or rec["v"] == "long shot" or rec.get("gone"):
+                continue
+            g = self.group(rec)
+            other = alerted.get(g)
+            if other and other != k and k not in risen:
+                if other in self.jobs and letter.city(rec) not in self.jobs[other].get("also", []) + [letter.city(self.jobs[other])]:
+                    self.jobs[other].setdefault("also", []).append(letter.city(rec))
+                continue
+            alerted[g] = k
+            out.append(k)
+        return out
+
+    def ask(self, keys, seconds):
+        """AI check, several at a time. A job without an answer simply gets none."""
+        if not self.client:
+            return
+        from . import ai
+        day, n = self.status.get("ai_day") or ["", 0]
+        n = n if day == stamp()[:10] else 0
+        keys, stop = [k for k in keys if not self.jobs[k].get("ai")][:max(0, self.cfg["ai"]["calls_per_day"] - n)], time.time() + seconds
+        texts = {k: self.st.read(self.st.text_name(k)) for k in keys}
+
+        def one(k):
+            if time.time() > stop or not texts[k]:
+                return None
+            try:
+                return ai.ask(self.client, self.cfg["ai"]["model"], self.p, self.jobs[k]["t"], texts[k].partition("\n")[2])
+            except Exception as e:
+                print("AI check not possible:", type(e).__name__)
+        with concurrent.futures.ThreadPoolExecutor(self.cfg["ai"]["parallel"]) as pool:
+            for k, answer in zip(keys, pool.map(one, keys)):
+                if answer:
+                    self.jobs[k]["ai"] = answer
+                    self.status["ai_good"] = stamp()
+        month = self.status.setdefault("ai_use", {}).setdefault(stamp()[:7], [0, 0, 0])
+        month[:] = [month[0] + self.client.calls, month[1] + self.client.read, month[2] + self.client.wrote]
+        self.status["ai_day"] = [stamp()[:10], n + self.client.calls]
+        self.client.calls = self.client.read = self.client.wrote = 0
+
+    def decide(self, k):
+        rec, n = self.jobs[k], self.items.get(k, {}).get("n", 0)
+        fit = (rec.get("ai") or {}).get("fit")
+        if rec["v"] == "good fit":
+            to = "daily" if fit == "weak" else "mail"
+        else:
+            to = "mail" if fit == "strong" else "ask" if fit is None and self.client and rec["why"] != ["no text"] and n < 2 else "daily"
+        if to == "mail" and (rec.get("open") or rec["d"] and rec["d"] < self.since(self.cfg["mail"]["max_age_days"])):
+            to = "daily"
+        self.items[k] = {"to": to, "state": "pending", "at": stamp(), "group": self.group(rec), "n": n + (to == "ask")}
+
+    # ---- mail ----
+    def deliver(self):
+        """Send what waits. Everything is already saved as pending, so a crash here loses nothing."""
+        if not mail.ready():
+            print("mail: secrets missing, alerts wait")
+            return
+        out, singles = [], []
+        for k, i in self.items.items():
+            if i["state"] == "pending" and i["to"] == "note":
+                out.append((self.st.vault.code(k + i["at"]), i["subject"], i["text"], {}))
+            elif i["state"] == "pending" and i["to"] == "mail":
+                singles.append(k)
+        singles = [k for k in singles if k in self.jobs]
+        singles.sort(key=lambda k: (ORDER[self.jobs[k]["v"]], -self.jobs[k]["score"]))
+        names = {self.st.vault.code(k + i["at"]): [k] for k, i in self.items.items()}
+        if len(singles) > self.cfg["mail"]["single_per_run"]:
+            recs, code = singles[:40], self.st.vault.code("|".join(sorted(singles[:40])))
+            names[code] = recs
+            out.append((code, f"{len(recs)} new jobs", letter.many([self.jobs[k] for k in recs], self.applied_to), {}))
+        else:
+            for k in singles:
+                out.append((self.st.vault.code(k + self.items[k]["at"]), *letter.single(self.jobs[k], self.applied_to(self.jobs[k]), self.st.read(self.st.text_name(k)))))
+        sent = mail.send(out)
+        for code in sent:
+            for k in names[code]:
+                self.items[k]["state"] = "sent"
+        if out:
+            health.alarm("E-mail is failing", len(sent) < len(out))
+
+    def send_now(self, name, subject, text):
+        ok = bool(mail.ready() and mail.send([(self.st.vault.code(name), subject, text, {})]))
+        if mail.ready():
+            health.alarm("E-mail is failing", not ok)
+        return ok
+
+    def daily(self):
+        m, here = self.cfg["mail"], state.now().astimezone(zoneinfo.ZoneInfo(self.cfg["mail"]["timezone"]))
+        day = str(here.date())
+        if here.strftime("%H:%M") < m["daily_time"] or self.run.get("daily") == day:
+            return
+        ready, low = [], 0
+        for k, i in self.items.items():
+            if i["to"] == "daily" and i["state"] == "pending":
+                rec = self.jobs.get(k)
+                if not rec or rec.get("gone"):
+                    i["state"] = "left"
+                elif rec["score"] < m["daily_min_score"] and rec["why"] != ["no text"]:
+                    i["state"], low = "left", low + 1
+                else:
+                    ready.append(k)
+        ready.sort(key=lambda k: -self.jobs[k]["score"])
+        show, rest = ready[:m["daily_max_jobs"]], ready[m["daily_max_jobs"]:]
+        last = self.run.get("daily_at") or self.since(1) + "T00:00:00Z"
+        new = [r for r in self.jobs.values() if r["first"] > last and not r.get("open")]
+        count = collections.Counter("dropped by title" if r.get("out") else r["v"] for r in new)
+        bad = [f"{n}: error {b.get('error')} since {b['trouble'][:10]}" + (", may have moved" if b.get("error") == "404" else "")
+               for n, b in self.boards.items() if n in self.list and b.get("trouble") and age(b["trouble"]) > 24]
+        bad += [f"{n}: {b['fell']}, may have moved" for n, b in self.boards.items() if n in self.list and b.get("fell", "") >= self.since(2)]
+        use = self.status.get("ai_use", {}).get(stamp()[:7], [0, 0, 0])
+        foot = [f"New since the last list: {len(new)} jobs. {count['long shot']} long shots, {count['dropped by title']} dropped by title, {low} below score {m['daily_min_score']}, {len(rest)} wait for the next list.",
+                f"Kit: {'HELD: ' + self.status['held'] if self.status.get('held') else 'in use'}, last accepted {(self.status.get('since') or 'never')[:10]}.",
+                f"AI check this month: {use[0]} calls, about ${use[1] * 1e-7 + use[2] * 5e-7:.2f}." if self.client else "AI check: no key."]
+        foot += ["No AI answer for more than 24 hours."] if self.client and use[0] and age(self.status.get("ai_good")) > 24 else []
+        foot += ["Boards with problems: " + " · ".join(bad[:20])] if bad else []
+        ends = str(self.cfg.get("timer_token_expires") or "")
+        foot += [f"The timer token ends on {ends}: make a new one."] if ends and str((here + datetime.timedelta(days=14)).date()) >= ends else []
+        text = (letter.many([self.jobs[k] for k in show], self.applied_to) or "No new jobs for this list.") + "\n\n--\n" + "\n".join(foot) + "\n"
+        if self.send_now(f"daily {day}", f"Daily list {day}: {len(show)} jobs", text):
+            for k in show:
+                self.items[k]["state"] = "sent"
+            for k in rest:
+                if age(self.items[k]["at"]) > 24 * m["daily_wait_days"]:
+                    self.items[k]["state"] = "left"
+            self.run.update(daily=day, daily_at=stamp())
+
+    def weekly(self):
+        here = state.now().astimezone(zoneinfo.ZoneInfo(self.cfg["mail"]["timezone"]))
+        week = "-".join(map(str, here.isocalendar()[:2]))
+        if here.weekday() != self.cfg["mail"]["weekly_day"] or here.strftime("%H:%M") < self.cfg["mail"]["daily_time"] or self.run.get("weekly") == week:
+            return False
+        out = [r for r in self.jobs.values() if r.get("out") in ("title", "other technology", "spoken language") and age(r["first"]) < 24 * 7]
+        text = "Ten jobs the title rules dropped last week. If one of them was right for you, tell the agent that looks after Job Radar.\n\n"
+        text += "\n".join(f"- {line_of(r)} ({r['out']})" for r in random.sample(out, min(10, len(out)))) + "\n"
+        if not self.send_now(f"weekly {week}", "Weekly check: dropped jobs", text):
+            return False
+        self.run["weekly"] = week
+        health.keep_timer()
+        return True
+
+
+def line_of(r):
+    return f"{mail.line(r['t'], 90)} · {mail.line(r['c'], 40)} · {letter.PLACE[r['w']]} · {letter.link(r)}"
+
+
+# ---- modes ----
+def normal(run, accept=False):
+    event, last = os.environ.get("GITHUB_EVENT_NAME", ""), run.run.get("last")
+    if event == "schedule":
+        if age(last) < 40 / 60:
+            print("backup timer: the last search is young enough")
+            return
+        if run.run.get("timer"):
+            health.alarm("Timer stopped", True)
+    elif event == "workflow_dispatch" and not accept and 0.15 < age(last) < 0.4:           # the regular timer is back
+        run.run["timer"] = True
+        health.alarm("Timer stopped", False)
+    run.take_kit(accept)
+    if run.p and run.run.get("first_done"):
+        run.judge_again()
+        ready, new = run.due()
+        stop, risen, counts = run.begin + 30 + run.cfg["seconds"]["boards"], set(run.fresh), collections.Counter()
+        for name, (full, r) in run.read(ready, stop=stop):
+            run.absorb(name, full, r)
+            counts[r.state] += 1
+        late = []
+        if new and time.time() < stop:                           # a board that joined the list later: only its ten best go into the daily list
+            before = set(run.fresh)
+            for name, (full, r) in run.read(new, run.since(run.cfg["first"]["days"]), stop):
+                run.absorb(name, full, r, first=True)
+                counts[r.state] += 1
+                mine = sorted((k for k in run.fresh if k not in before and k.startswith(name + "/")), key=lambda k: (-RANK[run.jobs[k]["v"]], -run.jobs[k]["score"]))
+                late += mine[:10]
+            run.fresh = [k for k in run.fresh if k in before] + late
+        waiting = [k for k, i in run.items.items() if i["to"] == "ask" and i["state"] == "pending" and k in run.jobs]
+        keys = list(dict.fromkeys(run.collect(run.fresh, risen) + waiting))
+        run.ask(keys, run.cfg["seconds"]["ai"])
+        for k in keys:
+            run.decide(k)
+        print("boards:", dict(counts), "not reached:", len(ready) + len(new) - sum(counts.values()), "paused:", sorted(sources.paused))
+        weekday = state.now().weekday() in (1, 2, 3, 4)
+        if weekday or age(run.run.get("new_job")) < 24:
+            health.alarm("No new jobs", age(run.run.get("new_job")) > 24)
+    else:
+        print("no search yet:", "start mode first" if run.p else "no accepted kit")
+    run.run["last"] = stamp()
+    run.save()
+    run.deliver()
+    if run.run.get("first_done"):
+        run.daily()
+        if run.weekly():
+            run.save()
+            run.st.squash()
+    run.save()
+    health.alarm("Job search is failing", False)
+
+
+def first(run):
+    """First reading of all boards: every open job is noted, the best of the last 30 days come as one ranked list."""
+    if run.run.get("first_done"):
+        print("the first reading is done already")
+        return
+    run.take_kit()
+    if not run.p:
+        raise SystemExit("no accepted kit yet: send the kit first")
+    sources.SPACING["gh"] = 0.3
+    counts = collections.Counter()
+    for name, (full, r) in run.read(run.due()[1], run.since(run.cfg["first"]["days"])):
+        run.absorb(name, full, r, first=True)
+        counts[r.state] += 1
+    keys = run.collect([k for k, r in run.jobs.items() if r.get("v")])
+    keys.sort(key=lambda k: (ORDER[run.jobs[k]["v"]], -run.jobs[k]["score"]))
+    run.ask(keys[:run.cfg["first"]["ai"]], 180)
+    better = {"strong": 0, None: 1, "possible": 1, "weak": 3}
+    keys.sort(key=lambda k: (better[(run.jobs[k].get("ai") or {}).get("fit")], ORDER[run.jobs[k]["v"]], -run.jobs[k]["score"]))
+    best = keys[:run.cfg["first"]["list"]]
+    for k in keys:
+        run.items[k] = {"to": "daily", "state": "sent" if k in best else "left", "at": stamp(), "group": run.group(run.jobs[k]), "n": 0}
+    run.note("note/first", f"First list: the {len(best)} best open jobs", "These jobs were already open. From now on you get only new ones.\n\n" + letter.many([run.jobs[k] for k in best], run.applied_to))
+    run.run.update(first_done=stamp(), last=stamp(), new_job=stamp(), daily_at=stamp())
+    print("boards:", dict(counts))
+    run.save()
+    run.deliver()
+    run.save()
+
+
+def dry_run(run):
+    """Read everything, change nothing. The result goes to the mailbox, on your own computer (RADAR_SHOW=1) to the screen."""
+    if not run.p:
+        raise SystemExit("no accepted kit yet: send the kit first")
+    counts, open_jobs, groups, dropped, new = collections.Counter(), collections.Counter(), {}, collections.Counter(), 0
+    since = run.since(8)
+    for name, (_, r) in run.read(list(run.list), since, dry=True):
+        counts[r.state] += 1
+        open_jobs[name[:2]] += len(r.ids)
+        for j, spot, title, firm, why, text in r.new:
+            new += 1
+            if why:
+                dropped[why] += 1
+                continue
+            rec = run.make(j, spot, title, firm)
+            run.record(rec, text)
+            groups.setdefault(run.group(rec), rec)
+    print("boards:", dict(counts), "open jobs:", dict(open_jobs))
+    verdicts = collections.Counter(r["v"] for r in groups.values())
+    text = f"New jobs of the last 8 days: {new}. Dropped: {dict(dropped)}. Different jobs: {len(groups)}, {dict(verdicts)}.\n\n"
+    best = sorted((r for r in groups.values() if r["v"] in ORDER), key=lambda r: (ORDER[r["v"]], -r["score"]))
+    text += "\n".join(f"{r['v']:8} {r['score']:3} {line_of(r)} {'; '.join(r['why'])}" for r in best) + "\n"
+    if os.environ.get("RADAR_SHOW") == "1":
+        print(text)
+    elif not run.send_now("dry " + stamp(), "Dry run", text):
+        print("no mail: set the mail secrets to see the result")
+
+
+def doctor(st, boards):
+    """Does every address answer from here? The result is public: only names, numbers and titles that everybody can see."""
+    def one(b):
+        try:
+            jobs, _, _ = sources.listing(b, {}, _All())
+            return f"{b.system}\t{b.token}\tok\t{len(jobs)}\t" + " | ".join(mail.line(j.title, 60).replace("\t", " ") for j in jobs[:3])
+        except Exception as e:
+            return f"{b.system}\t{b.token}\t{type(e).__name__} {getattr(e, 'code', '')}\t0\t"
+    groups = collections.defaultdict(list)
+    for b in boards:
+        groups[b.system].append(b)
+    pools = [concurrent.futures.ThreadPoolExecutor(8) for _ in groups]
+    rows = [f.result() for f in [pool.submit(one, b) for pool, g in zip(pools, groups.values()) for b in g]]
+    st.write("doctor.tsv", "\n".join(rows) + "\n")
+    st.push("doctor")
+    good = sum("\tok\t" in r for r in rows)
+    print(f"doctor: {good} of {len(rows)} boards answer")
+    print("\n".join(" ".join(r.split("\t")[:3]) for r in rows if "\tok\t" not in r))
+
+
+class _All:
+    """Every id is known: read only the first page."""
+    def __contains__(self, _):
+        return True
+
+
+def ai_test(run):
+    """Asks the AI about the 40 best stored jobs and mails the answers. Changes nothing."""
+    if not run.client:
+        raise SystemExit("ANTHROPIC_API_KEY is missing")
+    keys = sorted((k for k, r in run.jobs.items() if r.get("v") in ORDER and run.st.read(run.st.text_name(k))), key=lambda k: -run.jobs[k]["score"])[:40]
+    for k in keys:
+        run.jobs[k].pop("ai", None)
+    run.ask(keys, 240)
+    answers = sum(bool(run.jobs[k].get("ai")) for k in keys)
+    run.send_now("ai " + stamp(), f"AI test: {answers} of {len(keys)} answered", letter.many([run.jobs[k] for k in keys], run.applied_to))
+    print("AI test:", "answers came" if answers else "no answer")
+    if keys and not answers:
+        raise SystemExit("no answer from Claude: check the key and its credit")
+
+
+def main(mode="normal", root="state"):
+    vault = Vault.from_password(os.environ.get("RADAR_KEY"))
+    if mode == "setup":
+        print(state.setup(vault))
+        ok = mail.ready() and mail.send([(vault.code("test " + stamp()), "Job Radar: test mail", "The mail settings work. Next step: send the kit.\n", {})])
+        print("test mail:", "sent" if ok else "not sent" if mail.ready() else "mail secrets missing")
+        return
+    with open("config.yaml", encoding="utf-8") as f:
+        cfg = yaml.safe_load(f)
+    boards = sources.companies("data/companies.txt")
+    st = State.load(vault, root)
+    if mode == "doctor":
+        return doctor(st, boards)
+    run = Run(st, cfg, boards)
+    {"normal": normal, "accept-kit": lambda r: normal(r, True), "first": first, "dry-run": dry_run, "ai-test": ai_test}[mode](run)

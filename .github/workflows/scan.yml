@@ -1,0 +1,60 @@
+name: scan
+on:
+  workflow_dispatch:                   # cron-job.org calls this at minutes 3, 18, 33 and 48
+    inputs:
+      mode:
+        description: normal, setup (keys and test mail), doctor (tests all addresses), first (first reading), dry-run (changes nothing), accept-kit (use a held kit), ai-test
+        type: choice
+        options: [normal, setup, doctor, first, dry-run, accept-kit, ai-test]
+        default: normal
+  schedule:
+    - cron: "41 */2 * * *"             # backup: the program leaves at once when the last search is younger than 40 minutes
+permissions:
+  contents: write                      # branch state
+  issues: write                        # neutral alarms
+  actions: write                       # keeps the backup timer alive
+concurrency:
+  group: scan
+  queue: max                           # otherwise the next timer start replaces a waiting "first" or "accept-kit"
+jobs:
+  scan:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest             # free in public repositories
+    timeout-minutes: 30
+    env:                               # everybody can read the log of this job: the program prints no private data
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      MODE: ${{ inputs.mode || 'normal' }}
+      PYTHONPATH: .lib
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/cache@v6
+        with:
+          path: .lib
+          key: lib-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
+      - name: Install
+        run: test -d .lib/nacl || python3 -m pip install -q --target .lib -r requirements.txt
+      - name: Search
+        id: search
+        continue-on-error: true
+        timeout-minutes: 25            # less than the job's limit, so a search that hangs is reported too
+        env:
+          RADAR_KEY: ${{ secrets.RADAR_KEY }}
+          MAIL_HOST: ${{ secrets.MAIL_HOST }}
+          MAIL_USER: ${{ secrets.MAIL_USER }}
+          MAIL_PASSWORD: ${{ secrets.MAIL_PASSWORD }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python3 -m radar scan
+      - name: Report a crash once
+        if: ${{ failure() || steps.search.outcome == 'failure' }}
+        run: |
+          gh label create health --color d73a4a --force >/dev/null || true
+          title="Job search is failing"
+          open=$(gh issue list --label health --state open --limit 50 --json title --jq '.[].title' | grep -cxF "$title" || true)
+          if [ "$open" = 0 ]; then
+            gh issue create --label health --title "$title" --body "First failed run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID . The next good run closes this. @$GITHUB_REPOSITORY_OWNER"
+          fi
+      - name: Show failure of a manual start
+        if: ${{ steps.search.outcome == 'failure' && inputs.mode != 'normal' && github.event_name == 'workflow_dispatch' }}
+        run: exit 1
