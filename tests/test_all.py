@@ -147,6 +147,7 @@ def ready(w):
 
 def test_whole_life(world, tmp_path):
     w = world
+    assert "not set up yet" in w.radar(event="schedule", env={"RADAR_KEY": ""})
     w.radar(code=1)                                              # before the set-up: a clear message
     assert "mode setup" in w.logs
     assert "memory created" in w.radar(mode="setup") and [m["subject"] for m in w.mails()] == ["Job Radar: test mail"]

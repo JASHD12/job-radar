@@ -577,6 +577,9 @@ def ai_test(run):
 
 
 def main(mode="normal", root="state"):
+    if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and not os.environ.get("RADAR_KEY") and not state.fetch("state"):
+        print("not set up yet")                                  # a new repository: no alarm
+        return
     vault = Vault.from_password(os.environ.get("RADAR_KEY"))
     if mode == "setup":
         print(state.setup(vault))
