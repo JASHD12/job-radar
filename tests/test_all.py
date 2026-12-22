@@ -81,6 +81,25 @@ def test_kit_command_names_only_a_german_city(w, where, options):
     assert line == f'python3 make_application.py new --ad jobs_b_hler_1.txt --name b_hler_1 --company "Bühler" --role "Softwareentwickler für KI" --market {options}'
 
 
+@pytest.mark.parametrize("s, w, where, shown", [
+    ("as", "DE", "Paris ; Munich ; France ; Germany", "Munich"),
+    ("as", "DE", "United Kingdom ; Germany ; United Kingdom ; Germany", "Germany"),                                # no city is named
+    ("gh", "DE", "Amsterdam, Netherlands; Berlin, Germany; London, United Kingdom", "Berlin, Germany"),
+    ("gh", "DE", "Remote, France; Remote, Germany", "Remote, Germany"),
+    ("gh", "DE", "Hybrid ; Munich, Germany", "Munich, Germany"),
+    ("lv", "DE", "Lisbon ; Lisbon ; Frankfurt", "Frankfurt"),
+    ("as", "DE", "Metzingen / Riederich ; Bielefeld ; Germany ; Germany", "Metzingen / Riederich"),                # a small German town stays
+    ("sr", "DE", "Pößneck", "Pößneck"),
+    ("as", "DE", "Germany (remote) ; Berlin Office ; Germany ; Germany", "Germany (remote)"),                      # it names Germany already
+    ("as", "DE", "DE Remote ; Berlin ; Germany ; Germany", "DE Remote"),
+    ("gh", "DE", "Berlin, Germany", "Berlin, Germany"),
+    ("gh", "DE", "", "Germany"),
+    ("gh", "IN", "London; Bengaluru, India", "London"),                                                            # only for jobs in Germany
+    ("gh", "EU", "Remote, Europe; Berlin", "Remote, Europe")])
+def test_card_shows_the_german_place(s, w, where, shown):
+    assert letter.city({"s": s, "w": w, "where": where}) == shown
+
+
 def test_one_broken_ad_does_not_stop_the_board(monkeypatch, folder):
     p, board = core.profile(core.read_kit(folder)), sources.Board("gh", "x", "X", "startup", "DE")
 

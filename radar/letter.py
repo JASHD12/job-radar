@@ -19,7 +19,18 @@ def safe(s, n=100):
 
 
 def city(rec):
-    return next((x.strip() for x in re.split(r"[;|]", rec.get("where") or "") if x.strip()), PLACE[rec["w"]])
+    """The place on the card. A German job that is also open elsewhere shows its German place: "Paris ; Munich ; France ; Germany" -> "Munich"."""
+    where = rec.get("where") or ""
+    spots = [x.strip() for x in re.split(r"[;|]", where)]
+    first = next((x for x in spots if x), PLACE[rec["w"]])
+    if rec["w"] != "DE":
+        return first
+    german = {x: [m["land"] for m in core.GERMANY.finditer(x.translate(PLAIN))] for x in spots}           # None in a list = a city
+    # Ashby names all places and then their countries in the same order, so the country of a small first town is known. run.make() cuts at 120
+    land = spots[len(spots) // 2] if rec.get("s") == "as" and len(spots) % 2 == 0 and len(where) < 120 else ""
+    if german.get(first) or german.get(land) or re.search(r"\bDE\b", first):
+        return first
+    return next((x for x in spots if None in german[x]), None) or next((x for x in spots if german[x]), first)
 
 
 def town(rec):
