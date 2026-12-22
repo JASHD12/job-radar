@@ -11,15 +11,12 @@ FEEDS = {"google": "https://www.google.com/about/careers/applications/jobs/feed.
          **{t: f"https://{host}/googlefeed.xml" for t, host in {"bmw": "jobs.bmwgroup.com", "volkswagen": "jobs.volkswagen-group.com", "zf": "jobs.zf.com", "rohde-schwarz": "job.rohde-schwarz.com",
             "adesso": "jobs.adesso-group.com", "gft": "jobs.gft.com", "1und1": "career.1and1.org", "hensoldt": "jobs.hensoldt.net", "schaeffler": "jobs.schaeffler.com",
             "adidas": "jobs.adidas-group.com", "dlr": "jobs.dlr.de"}.items()}}
-WORKDAY = dict(x.split("=") for x in """nvidia=nvidia.wd5/NVIDIAExternalCareerSite adobe=adobe.wd5/external_experienced salesforce=salesforce.wd12/External_Career_Site intel=intel.wd1/External
-    paypal=paypal.wd1/jobs visa=visa.wd5/Visa mastercard=mastercard.wd1/CorporateCareers workday=workday.wd5/Workday broadcom=broadcom.wd1/External_Career walmart=walmart.wd504/WalmartExternal
-    samsung=sec.wd3/Samsung_Careers expedia=expedia.wd108/search ebay=ebay.wd5/apply wellsfargo=wf.wd1/WellsFargoJobs deutschebank=db.wd3/DBWebsite statestreet=statestreet.wd1/Global
-    vanguard=vanguard.wd5/vanguard_external cohesity=cohesity.wd5/Cohesity_Careers paloalto=paloaltonetworks.wd5/panwexternalcareers crowdstrike=crowdstrike.wd5/crowdstrikecareers
-    sprinklr=sprinklr.wd1/careers postman=postman.wd108/careers browserstack=browserstack.wd3/External jiostar=jiostar.wd102/JioStar redhat=redhat.wd5/Jobs zalando=zalando.wd3/ZalandoSiteWD
-    datev=datev.wd3/Datev_Careers healthineers=onehealthineers.wd3/SHSJB mbti=mercedesbenztechinnovation.wd3/MBTI_JOBPORTAL zeiss=zeissgroup.wd3/External airbus=ag.wd3/Airbus suse=suse.wd3/Jobsatsuse""".split())
+# Only companies whose cluster answers. wd1, wd3 and wd5 refused four searches in a row (429, December 22, 2026): left alone
+WORKDAY = dict(x.split("=") for x in """salesforce=salesforce.wd12/External_Career_Site walmart=walmart.wd504/WalmartExternal expedia=expedia.wd108/search postman=postman.wd108/careers jiostar=jiostar.wd102/JioStar""".split())
 ORACLE = {"oracle": ("eeho.fa.us2.oraclecloud.com", "CX_45001"), "uber": ("iaziqy.fa.ocs.oraclecloud.com", "UberCareers"),
           "amex": ("egug.fa.us2.oraclecloud.com", "CX_1"), "dell": ("enterpriseplatform.dell.com", "CX_1001")}
-EIGHTFOLD = {"infineon": ("jobs.infineon.com", "infineon.com"), "morganstanley": ("morganstanley.eightfold.ai", "morganstanley.com")}
+EIGHTFOLD = {"infineon": ("jobs.infineon.com", "infineon.com"), "morganstanley": ("morganstanley.eightfold.ai", "morganstanley.com"),
+             "nvidia": ("jobs.nvidia.com", "nvidia.com"), "paypal": ("paypal.eightfold.ai", "paypal.com")}
 AMAZON = "https://www.amazon.jobs"
 APPLE = "https://jobs.apple.com"
 

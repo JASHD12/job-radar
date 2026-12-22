@@ -42,5 +42,5 @@ xf major - google=Google servicenow=ServiceNow nutanix=Nutanix
 am major - amazon=Amazon
 ap major - apple=Apple
 or major - oracle=Oracle uber=Uber amex=American_Express dell=Dell
-ef major - infineon-de=Infineon infineon-in=Infineon morganstanley-in=Morgan_Stanley morganstanley-de=Morgan_Stanley
-wd major - nvidia=NVIDIA adobe=Adobe salesforce=Salesforce intel=Intel paypal=PayPal visa=Visa mastercard=Mastercard workday=Workday broadcom=Broadcom walmart=Walmart samsung=Samsung expedia=Expedia ebay=eBay wellsfargo=Wells_Fargo deutschebank=Deutsche_Bank statestreet=State_Street vanguard=Vanguard cohesity=Cohesity paloalto=Palo_Alto_Networks crowdstrike=CrowdStrike sprinklr=Sprinklr postman=Postman browserstack=BrowserStack jiostar=JioStar redhat=Red_Hat zalando=Zalando datev=DATEV healthineers=Siemens_Healthineers mbti=Mercedes-Benz_Tech_Innovation zeiss=ZEISS airbus=Airbus suse=SUSE
+ef major - infineon-de=Infineon infineon-in=Infineon morganstanley-in=Morgan_Stanley morganstanley-de=Morgan_Stanley nvidia-in=NVIDIA nvidia-de=NVIDIA paypal-in=PayPal paypal-de=PayPal
+wd major - salesforce=Salesforce walmart=Walmart expedia=Expedia postman=Postman jiostar=JioStar

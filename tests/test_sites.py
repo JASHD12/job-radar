@@ -122,15 +122,15 @@ def test_workday(web):
         n = {"g": 45, "i": 1}[land]
         return {"total": 0 if start else n, "jobPostings": [posting(i, land) for i in range(start, min(n, start + 20))] or [{"bulletFields": ["x"]}]}
     calls = web(answer)
-    jobs, _, whole = read("wd", "nvidia")
+    jobs, _, whole = read("wd", "expedia")
     assert whole and len(jobs) == 46 and [j.date for j in jobs[:4]] == [DAY(0), DAY(1), DAY(5), DAY(31)] and {spot(j) for j in jobs[:45]} == {"DE"} and jobs[1].where == "Germany (2 Locations)" and spot(jobs[45]) == "DE"
-    assert "Java" in sources.full_text(jobs[0]) and calls[-1] == "https://nvidia.wd5.myworkdayjobs.com/wday/cxs/nvidia/NVIDIAExternalCareerSite/job/g/Engineer_JRg0"
+    assert "Java" in sources.full_text(jobs[0]) and calls[-1] == "https://expedia.wd108.myworkdayjobs.com/wday/cxs/expedia/search/job/g/Engineer_JRg0"
     old, cities = answer, {"facets": [{"facetParameter": "jobFamily", "values": [{"descriptor": "India", "id": "z"}]}, {"facetParameter": "locations", "values": [{"descriptor": x, "id": x} for x in ("Pune", "Oslo", "IN KA BANGALORE Office")]}]}
     asked.clear()
     web(lambda url, body: cities if body and not body["appliedFacets"] else asked.append(body["appliedFacets"]) or {"total": 0, "jobPostings": []})
-    assert read("wd", "nvidia")[0] == [] and asked == [{"locations": ["Pune", "IN KA BANGALORE Office"]}]          # only cities, and none in Germany
+    assert read("wd", "expedia")[0] == [] and asked == [{"locations": ["Pune", "IN KA BANGALORE Office"]}]          # only cities, and none in Germany
     web(old)
-    assert not read("wd", "nvidia", known={"JRg19"}, etags={"no tag": ""})[2]                                    # stops at a known job
+    assert not read("wd", "expedia", known={"JRg19"}, etags={"no tag": ""})[2]                                    # stops at a known job
 
 
 def test_apple(web):
@@ -213,4 +213,4 @@ def test_workday_counts_per_cluster(monkeypatch):
         with pytest.raises(error):
             sources.call("wd", f"https://{host}.myworkdayjobs.com/x", body={"limit": 20})
     assert len(asked) == 2 and list(sources.paused) == ["wd5.myworkdayjobs.com"]                                 # b was not asked any more
-    assert [sites.line(*x) for x in (("wd", "nvidia"), ("wd", "adobe"), ("wd", "airbus"), ("gh", "x"))] == ["wd wd5", "wd wd5", "wd wd3", "gh"]
+    assert [sites.line(*x) for x in (("wd", "expedia"), ("wd", "postman"), ("wd", "walmart"), ("gh", "x"))] == ["wd wd108", "wd wd108", "wd wd504", "gh"]

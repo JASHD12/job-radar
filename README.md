@@ -1,6 +1,6 @@
 # Job Radar
 
-Reads the official job lists of more than 450 companies every 15 to 20 minutes, slower ones every hour or two, compares every new job with a private skills file (the "kit") and shows the good matches on a website that opens only with a password.
+Reads the official job lists of more than 400 companies every 15 to 20 minutes, slower ones every hour or two, compares every new job with a private skills file (the "kit") and shows the good matches on a website that opens only with a password.
 
 - Places: Germany and India, startups only in Germany, plus remote jobs open to Europe.
 - Sources: the public job lists of Greenhouse, Ashby, Lever, SmartRecruiters and the systems in `radar/sites.py`, plus the open lists of some company sites. The companies are in `data/companies.txt`.
