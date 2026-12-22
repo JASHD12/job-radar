@@ -46,7 +46,7 @@ class NotThere extends Error {}
 class WrongKey extends Error {}
 
 async function load(name) {
-  const answer = await fetch(DATA + name, {credentials: "omit"});
+  const answer = await fetch(DATA + name, {credentials: "omit", cache: "no-cache"});
   if (answer.status === 404) throw new NotThere();
   if (!answer.ok) throw new Error(`GitHub answered ${answer.status}`);
   return answer.arrayBuffer();
@@ -225,7 +225,7 @@ function lock() {
 }
 
 function explain(e) {
-  return e instanceof WrongKey ? "This password does not open the list." : e instanceof NotThere ? "There is no list yet. Run the workflow once with mode setup."
+  return e instanceof WrongKey ? "This password does not open the list." : e instanceof NotThere ? "GitHub does not show the list yet. If the set-up has just finished, try again in five minutes. Otherwise run the workflow once with mode setup."
     : "The list could not be loaded. Check your connection and try again.";
 }
 
