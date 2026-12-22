@@ -1,9 +1,11 @@
 """The texts of the e-mails. Titles, companies and cities come from strangers: line() keeps them on one line."""
 import re
+from . import core
 from .mail import line
 
 PLACE = {"DE": "Germany", "IN": "India", "EU": "remote in Europe"}
 MARKET = {"DE": "germany-fulltime", "IN": "india", "EU": "global"}
+PLAIN = str.maketrans("äöüÄÖÜ", "aouAOU")                        # as core.GERMANY is written, same length
 
 
 def slug(rec):
@@ -12,12 +14,23 @@ def slug(rec):
 
 
 def safe(s, n=100):
-    """For the command line the user copies: only harmless characters stay."""
-    return re.sub(r"\s+", " ", re.sub(r"[^\w +#.,/()&-]", " ", str(s), flags=re.A)).strip()[:n]
+    """For the command line the user copies: only harmless characters and letters like ü stay."""
+    return re.sub(r"\s+", " ", re.sub(r"[^\wÀ-ÖØ-öø-ž +#.,/()&-]", " ", str(s), flags=re.A)).strip()[:n]
 
 
 def city(rec):
     return next((x.strip() for x in re.split(r"[;|]", rec.get("where") or "") if x.strip()), PLACE[rec["w"]])
+
+
+def town(rec):
+    """The German city alone: "Munich, Bavaria, Germany" -> "Munich". Empty when it is not sure."""
+    where = rec.get("where") or ""
+    known = next((m for m in core.GERMANY.finditer(where.translate(PLAIN)) if not m["land"]), None)
+    if known:
+        return where[known.start():known.end()]
+    names = {re.split(r"[/(]", x)[0].strip() for x in re.split(r"[;|,]", where) if not core.vague(x) and not core.GERMANY.search(x.translate(PLAIN))}
+    # a town that is not in core.GERMANY counts only when no other place is named
+    return names.pop() if len(names) == 1 and where.count(";") < 2 and not re.search(r"(?i)\d|\b(remote|europe\w*|emea|eu)\b", where) else ""
 
 
 def link(rec):
@@ -48,8 +61,10 @@ def body(rec, applied):
 
 
 def command(rec):
+    """--local-city is an option for Germany only, and only with a real city."""
+    spot = safe(town(rec), 50) if rec["w"] == "DE" else ""
     return (f'python3 make_application.py new --ad jobs_{slug(rec)}.txt --name {slug(rec)} --company "{safe(rec["c"], 60)}" --role "{safe(rec["t"])}" '
-            f'--market {MARKET[rec["w"]]} --local-city "{safe(city(rec), 50)}"')
+            f'--market {MARKET[rec["w"]]}' + (f' --local-city "{spot}"' if spot else ""))
 
 
 def single(rec, applied, text):
