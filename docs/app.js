@@ -7,6 +7,7 @@ const DATA = `https://raw.githubusercontent.com/${owner}/${repo}/state/`;
 const ACTIONS = `https://github.com/${owner}/${repo}/actions/workflows/scan.yml`;
 const PLACES = {DE: "Germany", IN: "India", EU: "Remote Europe"};
 const VERDICTS = {"good fit": "Good fit", gap: "Small gap", unsure: "Unsure"};
+const SORTS = {best: "Best first", date: "Newest first"};
 const STEP = 50, BEST = 60, HOUR = 3600000;                       // BEST: from this match on a job stands under "Best matches"
 let key = null, list = null, limit = STEP, timer = 0, since = "";
 
@@ -16,7 +17,8 @@ const store = {
   set(name, value) { try { localStorage.setItem(`job-radar.${name}`, JSON.stringify(value)); } catch { /* private window */ } },
 };
 let marks = store.get("marks", {});
-const kept = store.get("picked", {}), picked = {where: new Set(kept.where), verdict: new Set(kept.verdict), mark: "open"};
+const kept = store.get("picked", {}), picked = {where: new Set(kept.where), verdict: new Set(kept.verdict), mark: "open", sort: kept.sort === "date" ? "date" : "best"};
+const keepPicked = () => store.set("picked", {where: [...picked.where], verdict: [...picked.verdict], sort: picked.sort});
 
 function keyStore(mode, work) {
   return new Promise((done, fail) => {
@@ -109,6 +111,8 @@ const VIEWS = {
   applied: ["Applied", j => standing(j) === "applied"], hidden: ["Hidden", j => standing(j) === "hidden"],
 };
 
+const posted = j => (j.date || j.first).slice(0, 10);             // some companies give no date: then the day it was found
+
 function mark(job, value) {
   marks = store.get("marks", {});                                // another tab may have changed them
   const next = standing(job) === value ? "open" : value;
@@ -170,12 +174,14 @@ function chips() {
   for (const [id, names] of [["where", PLACES], ["verdict", VERDICTS]]) {
     $(id).replaceChildren(...Object.entries(names).map(([v, name]) => button(name, () => {
       if (!picked[id].delete(v)) picked[id].add(v);
-      store.set("picked", {where: [...picked.where], verdict: [...picked.verdict]});
+      keepPicked();
       limit = STEP; draw();
     }, picked[id].has(v))));
   }
   $("mark").replaceChildren(...Object.entries(VIEWS).map(([v, [name, test]]) =>
     button(`${name} ${list.jobs.filter(test).length}`, () => { picked.mark = v; limit = STEP; draw(); }, picked.mark === v)));
+  $("sort").replaceChildren(...Object.entries(SORTS).map(([v, name]) =>
+    button(name, () => { picked.sort = v; keepPicked(); limit = STEP; draw(); }, picked.sort === v)));
 }
 
 function draw() {
@@ -185,10 +191,13 @@ function draw() {
   const words = $("search").value.toLowerCase().split(/\s+/).filter(Boolean);
   const hits = list.jobs.filter(j => VIEWS[picked.mark][1](j) && (!picked.where.size || picked.where.has(j.where)) && (!picked.verdict.size || picked.verdict.has(j.verdict))
     && words.every(w => [j.title, j.company, j.city, ...j.skills].join(" ").toLowerCase().includes(w)));
-  $("count").textContent = hits.length ? `${hits.length} ${hits.length === 1 ? "job" : "jobs"}, best first`
+  const newest = picked.sort === "date";
+  if (newest) hits.sort((a, b) => posted(b).localeCompare(posted(a)));      // the same day: best first
+  $("count").textContent = hits.length ? `${hits.length} ${hits.length === 1 ? "job" : "jobs"}, ${newest ? "newest posting" : "best"} first`
     : list.jobs.length ? "No job matches these filters." : "No jobs yet. They appear here after the first search.";
   const rows = [];
-  for (const [name, test] of [["Best matches", best], ["More jobs", j => !best(j)]]) {
+  if (newest) rows.push(...hits.slice(0, limit).map(card));
+  else for (const [name, test] of [["Best matches", best], ["More jobs", j => !best(j)]]) {
     const cards = hits.slice(0, limit).filter(test).map(card), head = el("li", "", "group");
     head.append(el("h2", `${name}: ${hits.filter(test).length}`));
     if (cards.length) rows.push(head, ...cards);

@@ -45,6 +45,11 @@ async function main(b) {
   ok("html in a title stays text", await p.locator("#jobs img").count() === 0 && await p.locator("h3", {hasText: "<img src=x"}).count() > 0);
   ok("javascript link is no link", await p.locator('#jobs a[href^="javascript"]').count() === 0 && await p.locator("#jobs a.main").count() === 68);
   const city = p.locator("#jobs a:not(.main)"); ok("second city has its own link", await city.count() === 1 && await city.innerText() === "Pune, India" && await city.getAttribute("href") === "https://example.com/70");
+  const dates = () => jobs.evaluateAll(x => x.map(e => e.querySelector(".meta").textContent.match(/(posted|found) (\d+) Dec/)).map(m => +m[2])), falls = d => d.every((x, i) => !i || x <= d[i - 1]);
+  const mixed = await dates(); await p.click("#sort >> text=Newest first"); const sorted = await dates();
+  ok("newest first", !falls(mixed) && falls(sorted) && sorted[0] === 22 && await p.locator("#jobs h2").count() === 0 && (await p.innerText("#count")) === "69 jobs, newest posting first");
+  await p.screenshot({path: shots + "/newest.png"}); await p.reload(); await p.waitForSelector("#jobs .job"); ok("the order stays after a reload", falls(await dates()) && await p.locator('#sort [aria-pressed="true"]').innerText() === "Newest first");
+  await p.click("#sort >> text=Best first"); ok("back to best first", await p.locator("#jobs h2").count() === 2);
   await p.click("#where >> text=India"); const n = await number(p); ok("filter place", n > 0 && n < 69);
   await p.click("#verdict >> text=Small gap"); const both = await number(p); ok("both filters", both < n);
   await p.reload(); await p.waitForSelector("#jobs .job"); ok("filters stay after a reload", await number(p) === both);
