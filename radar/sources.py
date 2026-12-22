@@ -136,7 +136,7 @@ def read_board(p, board, etags, known, since="", again=(), stop=float("inf")):
     """Read one board. Runs in a thread, so it judges titles but no ad texts. since: older jobs are only noted as seen (first reading)."""
     r = Reading(board)
     try:
-        got = listing(board, {} if again else etags, known)
+        got = listing(board, {} if again else etags, known if etags and not again else ())      # without ETags all pages: only then closed jobs are noticed
         if got is None:
             r.state = "unchanged"
             return r

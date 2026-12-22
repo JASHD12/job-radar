@@ -18,6 +18,12 @@ A folder works as well as a zip. The command keeps only what the matching needs,
 |`no change`|This kit is there already|
 |`not sent: ...`|The kit cannot be read. The reason follows. Fix it and send again|
 
+The next search uses the new kit for everything: it judges the stored jobs of the last 30 days again and sorts the list anew. What the order learns from:
+
+- `content/*.yaml` with `meta.company` and `meta.role`: every application. Jobs close to them move up. So send the kit after every new application, too
+- the saved ads `jobs_*.txt`: skills that stand in them count more. And a job with the same text as a saved ad leaves the list "To do" when the kit has an application at that company. So save the whole ad, not a summary
+- `skills_bank.yaml` and `experience_bank.yaml`: which skills are proven, and since when
+
 Rules:
 
 - **Never commit, attach or upload the kit itself.** This repository is public. Only the command above may send it.

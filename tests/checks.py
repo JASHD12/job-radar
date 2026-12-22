@@ -38,11 +38,11 @@ TITLES = {  # expected reason -> titles
           "Senior SRE ; DevOps Lead ; AWS DevOps Support ; Software Engineer, Sales Platform ; Softwareentwickler - HR-Systeme ; Senior Decision Scientist (Sales & RevOps) ; "
           "Tech Lead ; Lead Developer, Storage ; Senior Java Backend ; Full Stack ; Engineering, Agent Harness ; Engineering, Product ; Development Expert - Java & BTP ; Deployment Strategist II ; "
           "Software Engineer in Hardware Infrastructure ; Backend Engineer, Embedded Finance ; Low Latency Developer ; Context Engineer ; "
-          "DevOps-Ingenieur ; Software Engineer - Unity Catalog ; Data Engineer (m/w/d) Vollzeit/Teilzeit ; Backend Engineer (full-time or part-time) ; Backend Engineer, permanent contract",
+          "DevOps-Ingenieur ; Software Engineer - Unity Catalog ; Data Engineer (m/w/d) Vollzeit/Teilzeit ; Backend Engineer (full-time or part-time) ; Backend Engineer, permanent contract ; Software Engineer, Talent Platform",
     "title": "Sales Engineer ; Go-to-Market Engineer ; Go To Market Engineer ; Mechanical Engineer, Product ; Support Engineer ; Product Manager ; Principal Platform Engineer ; Embedded Software Engineer ; "
              "Kernel Engineer ; PLC Automation Engineer ; Head of Engineering ; Field Application Engineer ; Customer Success Engineer ; Quality Engineer ; Food Developer ; Welding Engineer ; "
              "Hardware Test Engineer ; Emb C++ Linux Developer ; Silicon Validation Engineer ; Embedded AI Engineer ; Data Center Design Engineer ; Engineering Lead ; Business Development Expert ; "
-             "Manufacturing Systems Engineer ; Channel Sales Engineer - Cloud ; Account Solutions Engineer ; Legal Engineer ; Launch Operations Engineer ; RF Engineer ; Senior Engineer Quality Management System ; CAD Design Engineer -Thermal Control System",
+             "Manufacturing Systems Engineer ; Channel Sales Engineer - Cloud ; Account Solutions Engineer ; Legal Engineer ; Launch Operations Engineer ; RF Engineer ; Senior Engineer Quality Management System ; CAD Design Engineer -Thermal Control System ; Talent Partner, Product & Engineering",
     "other technology": "iOS Engineer ; Android Developer ; PHP Developer ; Ruby on Rails Engineer ; ABAP Developer ; Salesforce Developer ; Sr. Software Engineer - MSFT Dynamics ; SAP Developer",
     "student": "Working Student Data Engineer ; Software Engineering Intern ; Werkstudent (f/m/d) Software", "contract": "Freelance Python Developer ; Backend Engineer (part-time)",
     "spoken language": "Senior Solutions Engineer (German Speaking) ; Solutions Engineer, French"}
@@ -59,10 +59,10 @@ ADS = [  # title, line in the ad, place -> expected verdict for SOMEONE
     ("Software Engineer", "Completed Master's degree in computer science", "DE", "gap"), ("Software Engineer", "Bachelor's or Master's degree required", "DE", "good fit"),
     ("Software Engineer", "We cannot offer visa sponsorship", "DE", "gap"), ("Software Engineer", "We cannot offer visa sponsorship", "IN", "good fit"),
     ("Software Engineer", "We offer visa sponsorship and relocation", "DE", "good fit"), ("Software Engineer", "Active security clearance needed", "DE", "long shot"),
-    ("Software Engineer 2-4 years", "8+ years of experience", "IN", "good fit"), ("QA Automation Engineer", "You test our API", "DE", "unsure"), ("Kotlin Backend Engineer", "You like good code", "DE", "gap"),
+    ("Software Engineer 2-4 years", "8+ years of experience", "IN", "good fit"), ("QA Automation Engineer", "You test our API", "DE", "unsure"), ("Quality Assurance Engineer", "You test our API", "DE", "unsure"), ("Teamlead Backend Engineering", "You like good code", "DE", "gap"), ("Kotlin Backend Engineer", "You like good code", "DE", "gap"),
     ("SDE-2", "You like good code", "IN", "good fit")]
 ADS += [("Software Engineer", line, "DE", want) for want, lines in {
-    "good fit": ["We have a strong position in the German market", "Strong team for our German-speaking customers", "Fluent English is required, German is preferred", "German is not mandatory",
+    "good fit": ["We have a strong position in the German market", "Fluent English (German is a plus)", "Fluent German (nice to have)", "Business fluent German (optional)", "Fließend Deutsch (von Vorteil)", "German (A2) is required", "Strong team for our German-speaking customers", "Fluent English is required, German is preferred", "German is not mandatory",
                  "You don't need German, English is a must", "Good communication skills in English, German is a plus", "German A2 is required", "BS/MS/PhD in computer science required", "No PhD required",
                  "We offer free German classes", "You will work with our German and Indian teams", "1+ years of experience, 5+ years is a bonus", "Promotion cycles, minimum twice a year", "Scrum Master certificate required", "Over the past 10 years, we've been building great products", "Experience: 3-5 years",
                  "This job does not require a security clearance", "Nice to have\nFluent German\n5+ years of experience with Java\nA completed PhD\nWhat we offer\nGood coffee", "Bonus: 5+ years of experience",
@@ -83,7 +83,7 @@ ADS += [("Software Engineer", line, "DE", want) for want, lines in {
             "You have a valid work permit to work in Germany", "We do not offer visa or relocation support at the moment", "Uneingeschränkte Arbeitserlaubnis in Deutschland", "Master's degree or PhD required", "Preferred qualifications:\nJava\nMinimum qualifications:\n5+ years of experience",
             "Ideally 8+ years of experience\nMinimum of 3 years of experience with Python", "Nice to have\n8+ years of experience", "We don’t offer visa sponsorship",
             "Visa sponsorship is not available for this role", "This role is not eligible for visa sponsorship"],
-    "long shot": ["The ideal candidate speaks fluent German", "PhD in computer vision, graphics, or a related field", "Du bringst sichere Deutschkenntnisse mit", "8 to 15 years", "Desired Candidate Profile\n8+ years of experience",
+    "long shot": ["The ideal candidate speaks fluent German", "You are an excellent communicator in both English and German (additional languages are a big plus)", "PhD in computer vision, graphics, or a related field", "Du bringst sichere Deutschkenntnisse mit", "8 to 15 years", "Desired Candidate Profile\n8+ years of experience",
                   "Fluent in English and German. Other European languages are a plus", "Fluent German required, French is a plus", "Fluency in English plus good conversational German",
                   "You communicate clearly in English and German", "Du kommunizierst klar auf Deutsch und Englisch", "Gute Deutsch- und Englischkenntnisse", "Deutsch auf Level B1 genügt",
                   "8+ years in SRE, DevOps, or cloud infrastructure", "7+ years shipping production ML systems", "seven or more years developing platforms", "Fluent German required\nWhat we offer: annual bonus", "You speak German fluently", "Muttersprache Deutsch", "Sprachen: Deutsch (mind. C1), Englisch",
@@ -181,7 +181,7 @@ def damaged():
           "base part gone": jobs(lambda x: x.pop("base")), "vocab missing": kit(vocab=None), "vocab damaged": kit(vocab=V[:len(V) // 2 + 9] + b"\n\t: ["),
           "harmful pattern": kit(vocab=V.replace(b"tech:\n", b"tech:\n- term: evil\n  pattern: '(a+)+$'\n", 1)), "claims missing": kit(claims_policy=None),
           "unknown key and file": kit(vocab=V + b"\nnew_part:\n  a: 1\n", new_file=b"x: 1"), "folder renamed": kit("kit_v2/data/"), "files at the top": kit(""),
-          "older copy in a subfolder": kit(more=[("generic/old/skills_bank.yaml", cut(S, .3))]), "impossible date": kit(vocab=V + b"\nupdated: 2026-02-30\n"),
+          "synonyms as a list": kit(vocab=dump({**yaml.load(V, r.LOADER), "synonyms": ["a"]})), "older copy in a subfolder": kit(more=[("generic/old/skills_bank.yaml", cut(S, .3))]), "impossible date": kit(vocab=V + b"\nupdated: 2026-02-30\n"),
           "base part gone, reduced kit": r.slim(r.read_kit(io.BytesIO(jobs(lambda x: x.pop("base")))))}
     held = {"skills cut at 60%": kit(skills_bank=cut(S, .6)), "skills cut at 90%": kit(skills_bank=cut(S, .9)), "skills cut in a line": kit(skills_bank=S[:len(S) // 2 + 7]),
             "skills empty": kit(skills_bank=b""), "skills = error page": kit(skills_bank=page), "skills missing": kit(skills_bank=None),
@@ -189,7 +189,7 @@ def damaged():
             "jobs renamed": jobs(lambda x: x.update(positions=x.pop("jobs"))), "job dates gone": jobs(lambda x: [j.pop("date") for j in x["jobs"]]), "one job gone": jobs(lambda x: x["jobs"].pop()),
             "other employers": jobs(lambda x: [j.update(id=f"other{i}", title=f"Other {i}") for i, j in enumerate(x["jobs"])]), "claims emptied": kit(claims_policy=b"never_claim: {}\n"),
             "languages gone": jobs(lambda x: x["base"].pop("languages")), "vocab cut at 10%": kit(vocab=cut(V, .1)), "technology words renamed": kit(vocab=V.replace(b"tech:\n", b"terms:\n", 1)),
-            "not a zip": page, "zip cut": kit()[:len(kit()) // 2], "zip damaged inside": kit()[:3000] + b"\0" * 500 + kit()[3500:], "empty file": b""}
+            "technology words = a number": kit(vocab=dump({**yaml.load(V, r.LOADER), "tech": 3.5})), "not a zip": page, "zip cut": kit()[:len(kit()) // 2], "zip damaged inside": kit()[:3000] + b"\0" * 500 + kit()[3500:], "empty file": b""}
     for name, raw, want in [*((n, v, True) for n, v in ok.items()), *((n, v, False) for n, v in held.items())][PART[0] - 1::PART[1]]:
         p, why = accepted(raw, last)
         yield f"kit: {name} {why}", p is not None, want

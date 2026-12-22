@@ -259,7 +259,7 @@ def test_website_without_mail(world, tmp_path):
     w.post("acme", 4, "<img src=x> Platform Engineer", where="Munich, Germany")
     go()
     j, = [j for j in w.page()["jobs"] if "Platform" in j["title"]]
-    assert j["notes"] == ["also in: Munich, Germany"] and AD[:50] in Vault.from_password(KEY).page_open(w.git(["show", "state:" + j["text"]], w.top / "server.git")).decode()
+    assert j["notes"] == [] and [name for name, url in j["more"]] == ["Munich, Germany"] and AD[:50] in Vault.from_password(KEY).page_open(w.git(["show", "state:" + j["text"]], w.top / "server.git")).decode()
     before = w.git(["rev-parse", "state:list.page"], w.top / "server.git")
     go()
     assert before == w.git(["rev-parse", "state:list.page"], w.top / "server.git")          # nothing new: the same file

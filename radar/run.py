@@ -68,13 +68,21 @@ class Run:
 
     def load_profile(self):
         text = self.st.read("profile.enc")
-        self.p, self.pid = (core.load(text), hashlib.sha256(text.encode()).hexdigest()[:12]) if text else (None, "")
+        self.p, self.pid = (core.load(text), hashlib.sha256((text + kit.core_id()).encode()).hexdigest()[:12]) if text else (None, "")
         self.applied = collections.defaultdict(list)
         for company, role in self.p["applied"] if self.p else []:
             self.applied[plain(company)].append(role)
+        self.ads = [set(x) for x in (self.p or {}).get("ads", [])]
 
     def applied_to(self, rec):
         return ", ".join(sorted({r for r in self.applied.get(plain(rec["c"]), []) if r})[:3]) or ("yes" if plain(rec["c"]) in self.applied else "")
+
+    def done(self, rec, text):
+        """The kit holds an application at this company and a saved ad with nearly this text. The title is no proof: one company has many jobs called "Software Engineer"."""
+        if plain(rec["c"]) not in self.applied:
+            return False
+        now = core.pieces(text)
+        return any(len(now & ad) > 0.65 * min(len(now), len(ad)) for ad in self.ads if min(len(now), len(ad)) >= 5)
 
     # ---- save ----
     def save(self):
@@ -140,18 +148,20 @@ class Run:
         """Fill verdict and score of a job. -> True when it stands higher than ever before."""
         v, points, why, own, gap = judge(self.p, rec["t"], text, rec["w"], rec["c"])
         weight = lambda s: -core.math.log((self.p["n"] + 1) / (self.p["df"][s] + 0.5)) * self.p["proof"][s]
-        rec.update(v=v, score=points, why=why, own=sorted(own, key=lambda s: (weight(s), s))[:8], kit=self.pid, out=None)
+        rec.update(v=v, score=points, why=why, own=sorted(own, key=lambda s: (weight(s), s))[:8], has=sorted(own), miss=sorted(gap), german=core.in_german(text), applied=self.done(rec, text), kit=self.pid, out=None)
         return self.rise(rec)
 
     def rise(self, rec):
         rank, best = RANK[rec["v"]], rec.get("best", 0)
         rec["best"] = max(rank, best)
+        if best < 2 <= rank:
+            rec["risen"] = stamp()                               # from now on the page shows it, perhaps only because of a new kit
         if rank > best:
             rec.pop("ai", None)
         return rank > best
 
     def judge_again(self):
-        """A new kit: judge the last 14 days again, newest first."""
+        """A new kit or new rules: judge all jobs with a stored text again, newest first."""
         stop = time.time() + self.cfg["seconds"]["judge_again"]
         old = [k for k, r in self.jobs.items() if r["kit"] != self.pid and age(r["first"]) <= 24 * self.cfg["keep_days"]["texts"] and not r.get("gone")]
         for k in sorted(old, key=lambda k: self.jobs[k]["first"], reverse=True):
@@ -159,12 +169,14 @@ class Run:
                 break
             r = self.jobs[k]
             if r.get("out"):
-                if r["out"] in ("title", "other technology", "spoken language") and not core.title_out(self.p, r["t"], r["c"]):
+                if not core.title_out(self.p, r["t"], r["c"]):
                     name = f"{r['s']}/{r['b']}"                    # its text was never stored: read the board again
                     self.status.setdefault("again", {}).setdefault(name, []).append(r["id"])
                     if name in self.boards:
                         self.boards[name]["next"] = ""
                 r["kit"] = self.pid
+            elif why := core.title_out(self.p, r["t"], r["c"]):
+                r.update(out=why, kit=self.pid)
             else:
                 text = self.st.read(self.st.text_name(k))
                 if text is None:
@@ -182,7 +194,7 @@ class Run:
             if time.time() > stop:
                 return name, None
             b, again = self.boards.get(name, {}), self.status.get("again", {}).get(name, ())
-            full = dry or age(b.get("full")) > 24
+            full = dry or age(b.get("full")) > self.cfg["full_hours"].get(name[:2], 24)
             return name, (full, sources.read_board(self.p, self.list[name], {} if full else b.get("etags", {}), known[name], since, again, stop))
         known = {n: set() if dry else set(self.st.seen(*n.split("/", 1))) for n in names}
         groups = collections.defaultdict(list)
@@ -254,6 +266,9 @@ class Run:
                 seen[j.id] = [seen.get(j.id, [today])[0], ""]
                 tries.pop(k, None)
                 self.run["new_job"] = t
+            for i in r.ids & set(seen):                          # open again
+                seen[i][1] = ""
+                self.jobs.get(f"{name}/{i}", {}).pop("gone", None)
             if r.complete:
                 for i, s in seen.items():                        # closed = missing in two complete readings
                     s[1] = "" if i in r.ids else today if s[1] == "1" else s[1] or "1"
@@ -278,7 +293,8 @@ class Run:
         late = bool(r.late)                                      # keep no new ETag: the next answer would be "not changed" and the job lost
         b.update(bad=0, read=b.get("read") or t, next="" if late else stamp(state.now() + datetime.timedelta(minutes=self.cfg["due_minutes"][name[:2]])))
         if r.state == "ok":
-            b["etags"] = {} if late else r.etags
+            unsure = name.startswith("sr/") and r.complete and any(s[1] == "1" for s in seen.values())       # the next reading must be complete too
+            b["etags"] = {} if late or unsure else r.etags
             if full and not late:
                 b["full"] = t
 
@@ -395,7 +411,8 @@ class Run:
         m, here = self.cfg["mail"], state.now().astimezone(zoneinfo.ZoneInfo(self.cfg["mail"]["timezone"]))
         day = str(here.date())
         if not mail.ready():
-            self.run.update(daily=day, daily_at=stamp())
+            if self.run.get("daily") != day:
+                self.run.update(daily=day, daily_at=stamp())
             return
         if here.strftime("%H:%M") < m["daily_time"] or self.run.get("daily") == day:
             return
@@ -421,8 +438,6 @@ class Run:
                 f"AI check this month: {use[0]} calls, about ${use[1] * 1e-7 + use[2] * 5e-7:.2f}." if self.client else "AI check: no key."]
         foot += ["No AI answer for more than 24 hours."] if self.client and use[0] and age(self.status.get("ai_good")) > 24 else []
         foot += ["Boards with problems: " + " · ".join(bad[:20])] if bad else []
-        ends = str(self.cfg.get("timer_token_expires") or "")
-        foot += [f"The timer token ends on {ends}: make a new one."] if ends and str((here + datetime.timedelta(days=14)).date()) >= ends else []
         text = (letter.many([self.jobs[k] for k in show], self.applied_to) or "No new jobs for this list.") + "\n\n--\n" + "\n".join(foot) + "\n"
         if self.send_now(f"daily {day}", f"Daily list {day}: {len(show)} jobs", text):
             for k in show:
@@ -453,15 +468,18 @@ def line_of(r, link=1):
 # ---- modes ----
 def normal(run, accept=False):
     event, last = os.environ.get("GITHUB_EVENT_NAME", ""), run.run.get("last")
+    health.start_timer()
     if event == "schedule":
         if age(last) < 40 / 60:
             print("backup timer: the last search is young enough")
             return
-        if run.run.get("timer"):
-            health.alarm("Timer stopped", True)
+        run.run["gaps"] = run.run.get("gaps", 0) + 1
+        if run.run["gaps"] > 1:
+            health.alarm("Timer does not run", True)
     elif event == "workflow_dispatch" and not accept and 0.15 < age(last) < 0.4:           # the regular timer is back
-        run.run["timer"] = True
-        health.alarm("Timer stopped", False)
+        for old in ("timer", "gaps"):
+            run.run.pop(old, None)
+        health.alarm("Timer does not run", False)
     run.take_kit(accept)
     if run.p and run.run.get("first_done"):
         run.judge_again()
@@ -486,8 +504,8 @@ def normal(run, accept=False):
             run.decide(k)
         print("boards:", dict(counts), "not reached:", len(ready) + len(new) - sum(counts.values()), "paused:", sorted(sources.paused))
         weekday = state.now().weekday() in (1, 2, 3, 4)
-        if weekday or age(run.run.get("new_job")) < 24:
-            health.alarm("No new jobs", age(run.run.get("new_job")) > 24)
+        if weekday or age(run.run.get("new_job")) < 48:
+            health.alarm("No new jobs", age(run.run.get("new_job")) > 48)
     else:
         print("no search yet:", "start mode first" if run.p else "no accepted kit")
     run.run["last"] = stamp()

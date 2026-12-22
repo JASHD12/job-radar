@@ -1,6 +1,6 @@
 name: scan
 on:
-  workflow_dispatch:                   # cron-job.org calls this at minutes 3, 18, 33 and 48
+  workflow_dispatch:                   # timer.yml starts this every 15 minutes
     inputs:
       mode:
         description: normal, setup (memory for the password), doctor (tests all addresses), first (first reading), dry-run (changes nothing), accept-kit (use a held kit), ai-test
@@ -8,11 +8,11 @@ on:
         options: [normal, setup, doctor, first, dry-run, accept-kit, ai-test]
         default: normal
   schedule:
-    - cron: "41 */2 * * *"             # backup: the program leaves at once when the last search is younger than 40 minutes
+    - cron: "7,22,37,52 * * * *"       # backup: the program leaves at once when the last search is younger than 40 minutes
 permissions:
   contents: write                      # branch state
   issues: write                        # neutral alarms
-  actions: write                       # keeps the backup timer alive
+  actions: write                       # keeps both timers alive
 concurrency:
   group: scan
   queue: max                           # otherwise the next timer start replaces a waiting "first" or "accept-kit"

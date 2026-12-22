@@ -164,11 +164,12 @@ def profile(kit, last=None):
             aliases += [(t, name) for t in sorted(phrases)]
     for t, name in aliases:                                      # second, so that "rag" means the skill rag and not an alias of llm
         own.setdefault(t, name)
-    for term, others in (vocab.get("synonyms") or {}).items():   # "k8s" counts as kubernetes
+    same, listed = vocab.get("synonyms"), vocab.get("tech")
+    for term, others in same.items() if isinstance(same, dict) else ():        # "k8s" counts as kubernetes
         for o in strings(others) if words(term) in own else []:
             if words(o) and words(o) not in never:
                 own.setdefault(words(o), own[words(term)])
-    tech = [i if isinstance(i, str) else str(i.get("term") or "") for i in vocab.get("tech") or [] if isinstance(i, (str, dict))]
+    tech = [i if isinstance(i, str) else str(i.get("term") or "") for i in (listed if isinstance(listed, (list, dict)) else []) if isinstance(i, (str, dict))]
     tools = {words(t): t for t in tech if words(t) and words(t) not in own and not CORE.search(t)}       # "SDE-2" is a job title, no tool
     base = xp.get("base") if isinstance(xp.get("base"), dict) else {}
     german = re.search(r"(?i)(?:german|deutsch)\W{0,6}(a1|a2|b1|b2|c1|c2|native)", str(base.get("languages")))
@@ -187,13 +188,20 @@ def profile(kit, last=None):
     if len(kit["ads"]) >= 30 or not last:
         p["n"] = len(kit["ads"])
         p["df"] = collections.Counter(t for ad in kit["ads"].values() for t in set().union(*found(p, ad)))
+        p["ads"] = [sorted(pieces(ad)) for _, ad in sorted(kit["ads"].items())]
     else:
-        p["n"], p["df"] = last["n"], last["df"]
+        p["n"], p["df"], p["ads"] = last["n"], last["df"], last.get("ads", [])
     return p
 
 
 SPELLED = {"c": "C", "go": "Go GO", "net": "NET", "make": "", "rest": "REST", "spring": "Spring", "express": "Express", "spark": "Spark", "excel": "Excel",
            "swift": "Swift"}                                     # also plain English: a skill only when written like this
+
+
+def pieces(text):
+    """A sample of the four-word pieces of a text. Two copies of one ad share most of them, two ads of one company less than half."""
+    w = re.findall(r"\w+", str(text).lower())
+    return {h for i in range(len(w) - 3) if not (h := zlib.crc32(" ".join(w[i:i + 4]).encode())) % 4}
 
 
 def found(p, text):
@@ -295,7 +303,7 @@ OUT = re.compile(r"(?ix)\b(pre-?sales|marketing\s(?:manager|engineer)|product\sm
                  r"support\sengineer|technician|nurse|teacher|director|vp|vice\spresident|head\sof|chief|manager|principal|distinguished|"
                  r"fellow|game\s?play|(?<!software\s)quality\sengineer|content\sdeveloper|business\sdeveloper|project\sdeveloper|kernel|plc|scada|"
                  r"field\sapplication)(?=\W|$)")
-AREA = re.compile(r"(?i)\b(sales|account|recruit\w+|hr|manufacturing|solar|hardware|silicon)\b")      # out only before the role: "Sales Engineer", but not "Software Engineer, Sales Platform"
+AREA = re.compile(r"(?i)\b(sales|account|recruit\w+|talent|hr|manufacturing|solar|hardware|silicon)\b")      # out only before the role: "Sales Engineer", but not "Software Engineer, Sales Platform"
 ROLE = re.compile(r"(?i)\b(engineers?|developers?|entwickler(?:in)?|programmer|development\sexpert|tech(?:nical)?\slead)\b")
 NAMED = re.compile(r"(?i)(?<![\w.])(java|python|javascript|typescript|golang|go(?![\s-]to\b)|rust|c\+\+|c#|\.net|node(?:\.js)?|react|angular|vue|sql|"
                    r"kotlin|scala|php|ruby|ror|swift|perl|sap|abap|oracle|salesforce|servicenow|sharepoint|wordpress|pega|mainframe|cobol|"
@@ -308,9 +316,9 @@ _full, _part, _or = r"(?:full[\s_-]?time|voll(?:zeit)?)", r"(?:part[\s_-]?time|t
 FULL = re.compile(rf"(?i)\b(?:{_full}{_or}{_part}|{_part}{_or}{_full}|(?:permanent|unlimited|smart)\scontract)\b")       # "full-time or part-time" is fine
 LANGUAGE = re.compile(r"(?i)\b(german|french|dutch|spanish|italian|polish|portuguese|turkish|japanese|korean|mandarin|arabic|swedish|danish|"
                       r"norwegian|finnish|czech)\b(?!y)")
-UNSURE = re.compile(r"(?i)\b(qa|sdet|test(?:ing)?|validation|verification|security)\b")
+UNSURE = re.compile(r"(?i)\b(qa|quality assurance|sdet|test(?:ing)?|validation|verification|security)\b")
 TOP = re.compile(r"(?i)\b(staff|principal|head of|director|distinguished|fellow)\b")
-SENIOR = re.compile(r"(?i)\b(senior|sr\.?|lead|architect|expert|iii|iv)\b")
+SENIOR = re.compile(r"(?i)\b(senior|sr\.?|(?:team)?lead|teamleit\w*|architect|expert|iii|iv)\b")
 MTS = re.compile(r"(?i)\bmembers? of (?:the )?technical staff\b|\bMTS\b")          # the normal engineer title at AI labs
 BOTH = re.compile(r"(?i)\(\s*(?:senior|sr\.?)\s*\)|\b(?:senior|sr\.?)\s*/\s*(?:mid|junior|regular)|\b(?:mid|junior|regular)[\w-]*\s*/\s*(?:senior|sr)\b")
 TITLE_YEARS = re.compile(r"(?i)(?<!\d)(\d{1,2})\s*(?:\+|(?:-|–|to)\s*\d{1,2})?\s*\+?\s*(?:years?|yrs|yoe)")
@@ -436,6 +444,7 @@ def demanded(p, text, m):
     """Is this match of GERMAN a real demand? Looks at its own sentence only, up to 60 signs before and 100 after."""
     near = (re.split(r"[.;!?]\s|\n", text[max(0, m.start() - 60):m.start()])[-1] + m.group(0)
             + re.split(r"[.;!?](?:\s|$)|\n", text[m.end():m.end() + 100])[0])
+    near = re.sub(r"(?i)\((?![^()]*(?:german|deutsch|\b[abc][12]\b))(?=[^()]*(?:language|sprache))[^()]*(?:\)|$)", " ", near)       # "(additional languages are a plus)" decides nothing
     level = re.search(r"(?i)\b[abc][12]\b", near)
     parts = [x for x in re.split(r"[,;.()]", near) if re.search(r"(?i)german|deutsch", x)]
     if level and LEVELS.index(level.group(0).lower()) <= LEVELS.index(p["german"]) or any(SOFT.search(x) or OPTIONAL_WORD.search(x) for x in parts):
@@ -446,6 +455,10 @@ def demanded(p, text, m):
 def score(p, own, gap):
     w = lambda t: max(0.0, math.log((p["n"] + 1) / (p["df"][t] + 0.5)))               # rare skills weigh more
     return round(100 * sum(w(s) * p["proof"][s] for s in own) / (sum(w(s) for s in own | gap) + 6))
+
+
+def in_german(text):
+    return len(GERMAN_WORD.findall(text)) > 0.06 * len(text.split())
 
 
 def judge(p, title, text, where, company=""):
@@ -469,7 +482,7 @@ def judge(p, title, text, where, company=""):
     if LEVELS.index(p["german"]) < LEVELS.index("b2"):
         if any(demanded(p, need, m) for m in GERMAN.finditer(need)):
             block.append("German required")
-        elif len(GERMAN_WORD.findall(text)) > 0.06 * len(text.split()):
+        elif in_german(text):
             small.append("ad in German")
     degrees = [x for x in need.split("\n") if (DEGREE.search(x) or DEGREE_LINE.match(x)) and not (OPTIONAL_WORD.search(x) or SOFT.search(x) or BACHELOR_OK.search(x))]
     if any(not re.search(r"(?i)\bmaster|\bm\.?\s?sc?\b", x) for x in degrees):       # "Master or PhD" asks for a Master

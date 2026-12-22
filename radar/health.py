@@ -1,13 +1,14 @@
 """Alarms as GitHub issues. Everybody can read them: only neutral titles, never a detail."""
 import json, os, urllib.request
+from .state import age
 
 LABEL = "health"
 TEXT = {
     "Job search is failing": "The next good run closes this.",
     "Kit needs attention": "The search goes on with the last good kit. The reason is on your page.",
     "E-mail is failing": "Check the mail secrets of this repository. Nothing is lost: waiting mails go out when it works again.",
-    "Timer stopped": "The 15-minute timer did not start the search. The backup timer runs every two hours.",
-    "No new jobs": "No new job of any kind in 24 hours. Perhaps the job sites refuse this program."}
+    "Timer does not run": "The 15-minute timer does not start the search: README, set-up, step 5. Until then GitHub's own schedule starts it, less often.",
+    "No new jobs": "No new job of any kind in 48 hours. Perhaps the job sites refuse this program."}
 
 
 def api(method, path, body=None):
@@ -32,6 +33,21 @@ def alarm(title, on):
             api("PATCH", f"/issues/{i['number']}", {"state": "closed"})
     except Exception as e:
         print("alarm not possible:", type(e).__name__)
+
+
+def start_timer():
+    """One round of the timer must always be waiting. Every search looks after it."""
+    if not (os.environ.get("GH_TOKEN") and os.environ.get("GITHUB_REPOSITORY")):
+        return
+    try:
+        rounds = [r for r in api("GET", "/actions/workflows/timer.yml/runs?per_page=20")["workflow_runs"] if r["status"] != "completed"]
+        stuck = [r for r in rounds if age(r["created_at"]) > 1]
+        for r in stuck:
+            api("POST", f"/actions/runs/{r['id']}/cancel")
+        if len(rounds) == len(stuck):
+            api("POST", "/actions/workflows/timer.yml/dispatches", {"ref": "main"})
+    except Exception as e:
+        print("timer not started:", type(e).__name__)
 
 
 def keep_timer():

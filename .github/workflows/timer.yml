@@ -1,0 +1,31 @@
+name: timer
+on:
+  workflow_dispatch:                   # every round starts the next one, radar/health.py starts the first
+permissions:
+  actions: write
+concurrency:
+  group: timer
+jobs:
+  next:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    environment:                       # its wait timer of 15 minutes is set by hand: Settings, Environments, timer
+      name: timer
+      deployment: false
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Start the next round and a search
+        run: |
+          for try in 1 2 3 4 5; do at=$(gh api "repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID" --jq .created_at) && break; at=; sleep 60; done
+          if [ -n "$at" ] && [ $(( $(date +%s) - $(date -d "$at" +%s) )) -lt 600 ]; then
+            echo "::warning::The environment 'timer' has no wait timer. README, set-up, step 5."
+            exit 0
+          fi
+          for workflow in timer.yml scan.yml; do
+            for try in 1 2 3 4 5; do gh api --silent -X POST "repos/$GH_REPO/actions/workflows/$workflow/dispatches" -f ref=main && continue 2; sleep 60; done
+            echo "::error::$workflow was not started"; bad=1
+          done
+          exit ${bad:-0}

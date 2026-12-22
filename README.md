@@ -20,17 +20,7 @@ Reads the official job lists of more than 300 companies every 15 minutes, compar
 2. **Website.** Settings → Pages → "Deploy from a branch", branch `main`, folder `/docs`. The address is `https://OWNER.github.io/REPOSITORY/`.
 3. **Start.** Actions → scan → Run workflow, mode `setup`. Now the website opens with the password and shows an empty list. Then mode `doctor`: tests every company address.
 4. **Kit.** The agent that looks after the kit follows `KIT_SENDER.md`. The first list needs mode `first`, once.
-5. **Timer.** GitHub → Settings → Developer settings → Fine-grained tokens: only this repository, permission "Actions: Read and write", one year. Then one job at cron-job.org:
-
-   |Field|Value|
-   |---|---|
-   |URL|`https://api.github.com/repos/OWNER/REPOSITORY/actions/workflows/scan.yml/dispatches`|
-   |Schedule|every hour at minutes 3, 18, 33, 48|
-   |Method|POST|
-   |Headers|`Authorization: Bearer TOKEN`, `Accept: application/vnd.github+json`, `X-GitHub-Api-Version: 2022-11-28`, `Content-Type: application/json`|
-   |Body|`{"ref":"main"}`|
-
-   The test run must answer 204 (or 200). Put the last day of the token into `timer_token_expires` in `config.yaml`.
+5. **Timer.** The first search creates the environment `timer`. Settings → Environments → `timer` → tick "Wait timer", enter 15 minutes → "Save protection rules". Then Actions → timer → Run workflow, once. Every round of this workflow waits there for 15 minutes, then starts the next round and a search. It needs no other service and no token.
 6. **AI check (optional).** Secret `ANTHROPIC_API_KEY`, with a monthly limit in the Claude Console. Try it with mode `ai-test`.
 
 7. **E-mail (optional).** With these four secrets every strong match also comes as an e-mail, plus a daily list at 07:30:
@@ -46,7 +36,9 @@ Reads the official job lists of more than 300 companies every 15 minutes, compar
 
 ## The website
 
-`docs/` is a plain page without any job in it. It loads the encrypted list from the branch `state` and opens it in your browser. The password is never sent or stored. "Remember on this device" keeps a key in the browser that cannot be exported; "Lock" deletes it. The marks "Applied" and "Hidden" are saved only in that browser. A new result can take five minutes to appear, because GitHub keeps files that long in its cache.
+`docs/` is a plain page without any job in it. It loads the encrypted list from the branch `state` and opens it in your browser. The password is never sent or stored. "Remember on this device" keeps a key in the browser that cannot be exported; "Lock" deletes it.
+
+The number of a job says how close it is to the jobs the owner of the kit applies to (`radar/match.py`). It is learned from the kit, so a new kit changes the order by itself. A job stands under "Applied" when the kit has an application at that company and a saved ad with nearly the same text. A job that is open in several cities is one entry with a link to every posting. The marks "Applied" and "Hidden" that you set yourself are saved only in that browser. A new result can take five minutes to appear, because GitHub keeps files that long in its cache.
 
 All websites of one GitHub account share the storage of the browser. Do not publish code from strangers on another website of this account.
 
@@ -71,7 +63,7 @@ The program opens an issue with a neutral title and closes it when the trouble i
 |Job search is failing|Open the linked run. The log shows the kind of error and the line of code|
 |Kit needs attention|The reason stands on the website. The search goes on with the last good kit|
 |E-mail is failing|Check the four mail secrets. Waiting mails are not lost|
-|Timer stopped|Look at cron-job.org: is the job switched off or the token too old? A backup timer runs every two hours|
+|Timer does not run|Is the wait timer of the environment `timer` set to 15 minutes (set-up, step 5)? Then start the workflow `timer` once by hand. Until then GitHub's own schedule starts some searches|
 |No new jobs|Start mode `doctor`|
 
 **Password lost:** set a new `RADAR_KEY`, start `setup`, send the kit again, start `first`. The old memory is gone.
@@ -81,5 +73,7 @@ The program opens an issue with a neutral title and closes it when the trouble i
 ```bash
 python3 -m pip install -r requirements.txt pytest && python3 -m pytest -q tests
 ```
+
+`CLAUDE.md` holds the rules for agents, a faster way to run the tests, the browser test and the measurement of the order.
 
 Logs of this repository are public. Never print titles, matches, skills or error messages; print the kind of an error only.

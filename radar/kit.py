@@ -18,8 +18,13 @@ def pack(kit):
 
 def send(path):
     """-> message. Raises core.Held when the kit cannot be read; then nothing is sent."""
-    raw = pack(core.read_kit(path))
-    core.profile(core.read_kit(io.BytesIO(raw)))                 # must be readable on the other side too
+    try:
+        raw = pack(core.read_kit(path))
+        core.profile(core.read_kit(io.BytesIO(raw)))             # must be readable on the other side too
+    except core.Held:
+        raise
+    except Exception as e:                                       # a kind of value that nobody expects
+        raise core.Held(f"the kit cannot be read ({type(e).__name__})")
     if not fetch("state"):
         raise Locked("the repository is not set up yet: start the workflow once with mode setup")
     public = git("show", "refs/remotes/origin/state:radar.pub").decode()
@@ -85,7 +90,9 @@ def take(st, status, accept=False):
         text, why = None, str(e) + ". Send the kit again"
     if text:
         st.write("profile.enc", text)
-        status.update(now, held="", since=stamp())
+        if status.get("used") != name:                           # new rules alone are no new kit
+            status.update(used=name, since=stamp())
+        status.update(now, held="")
         return "accepted"
     status.update(now, held=why)
     return "held"
