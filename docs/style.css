@@ -1,0 +1,64 @@
+:root {
+  --bg: #f4f6f5; --card: #fff; --ink: #17211f; --soft: #56635f; --line: #d5dcda; --main: #0d6b5e; --on: #fff;
+  --good: #0d6b5e; --gap: #8a5300; --unsure: #56635f; --bad: #a32c2c;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101615; --card: #19211f; --ink: #e6ecea; --soft: #a2b0ac; --line: #33403d; --main: #5cc5b2; --on: #0b1312;
+    --good: #5cc5b2; --gap: #e3ad5b; --unsure: #a2b0ac; --bad: #f08c8c;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0 auto; max-width: 54rem; padding: 0 1rem 4rem; background: var(--bg); color: var(--ink); font: 1rem/1.5 system-ui, sans-serif; }
+header { display: flex; align-items: baseline; gap: .25rem 1rem; flex-wrap: wrap; padding: 1.25rem 0 1rem; }
+h1 { font-size: 1.375rem; margin: 0; }
+#status { margin: 0; color: var(--soft); flex: 1; font-size: .9375rem; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; border-radius: .5rem; padding: .5rem .875rem; min-height: 2.75rem; border: 1px solid var(--line); background: var(--card); }
+button:hover { border-color: var(--main); }
+a { color: var(--main); }
+a.main { color: var(--on); }
+:focus-visible { outline: 3px solid var(--main); outline-offset: 2px; }
+.main { background: var(--main); color: var(--on); border-color: var(--main); font-weight: 600; }
+a.main { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .5rem 1.25rem; border-radius: .5rem; text-decoration: none; }
+input[type=password], input[type=search] { width: 100%; min-height: 2.75rem; padding: .5rem .75rem; border: 1px solid var(--soft); border-radius: .5rem; background: var(--card); }
+
+#unlock { max-width: 24rem; margin: 12vh auto 0; display: grid; gap: .75rem; }
+#unlock > label:first-child { font-weight: 600; }
+.check { display: flex; gap: .5rem; align-items: center; min-height: 2.75rem; }
+.check input { width: 1.125rem; height: 1.125rem; accent-color: var(--main); }
+#problem { color: var(--bad); margin: 0; min-height: 1.5rem; }
+
+.notice { border: 1px solid var(--gap); border-radius: .5rem; padding: .75rem 1rem; margin: 0 0 1rem; overflow-wrap: anywhere; }
+#filters { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .375rem; }
+.chips button { padding: .25rem .75rem; min-height: 2.25rem; font-size: .9375rem; }
+.chips button[aria-pressed=true] { background: var(--main); color: var(--on); border-color: var(--main); }
+#count { color: var(--soft); margin: 1rem 0 .5rem; }
+
+#jobs { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+#jobs > li { background: var(--card); border: 1px solid var(--line); border-radius: .75rem; padding: 1rem 1.125rem; display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); gap: 0 .875rem; }
+.score { font-size: 1.625rem; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.score.good { color: var(--good); } .score.gap { color: var(--gap); } .score.unsure { color: var(--unsure); }
+#jobs h2 { font-size: 1.0625rem; line-height: 1.35; margin: 0; overflow-wrap: anywhere; }
+.new { font-size: .8125rem; font-weight: 600; color: var(--main); margin-left: .5rem; white-space: nowrap; }
+#jobs p { margin: .25rem 0 0; overflow-wrap: anywhere; }
+.meta, .label { color: var(--soft); }
+.gaps { color: var(--gap); }
+.actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .875rem; }
+.actions button[aria-pressed=true] { border-color: var(--main); color: var(--main); font-weight: 600; }
+#more { margin-top: 1rem; width: 100%; }
+
+details { margin-top: 1.5rem; border-top: 1px solid var(--line); padding-top: .75rem; }
+summary { cursor: pointer; min-height: 2.25rem; }
+details li, details p { color: var(--soft); overflow-wrap: anywhere; }
+dialog { width: min(48rem, calc(100vw - 2rem)); max-height: 85vh; border: 1px solid var(--line); border-radius: .75rem; background: var(--card); color: var(--ink); padding: 1.25rem; }
+dialog[open] { display: flex; flex-direction: column; }
+dialog::backdrop { background: rgb(0 0 0 / .5); }
+dialog h2 { font-size: 1.125rem; margin: 0 0 .75rem; overflow-wrap: anywhere; }
+dialog pre { white-space: pre-wrap; overflow: auto; overflow-wrap: anywhere; margin: 0; font: inherit; flex: 1; }
+@media (max-width: 34rem) {
+  #jobs > li { grid-template-columns: minmax(0, 1fr); padding: .875rem 1rem; }
+  .score { font-size: 1.25rem; }
+}

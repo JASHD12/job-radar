@@ -1,4 +1,4 @@
-"""E-mails: plain text over SMTP. All personal output of the program goes this way and no other."""
+"""E-mails: plain text over SMTP. Optional: without the four secrets the website shows everything."""
 import email.message, email.utils, os, re, smtplib, ssl
 
 FIELDS = ("MAIL_HOST", "MAIL_USER", "MAIL_PASSWORD", "MAIL_TO")

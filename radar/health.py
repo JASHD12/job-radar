@@ -4,7 +4,7 @@ import json, os, urllib.request
 LABEL = "health"
 TEXT = {
     "Job search is failing": "The next good run closes this.",
-    "Kit needs attention": "The search goes on with the last good kit. The reason is in your e-mail.",
+    "Kit needs attention": "The search goes on with the last good kit. The reason is on your page.",
     "E-mail is failing": "Check the mail secrets of this repository. Nothing is lost: waiting mails go out when it works again.",
     "Timer stopped": "The 15-minute timer did not start the search. The backup timer runs every two hours.",
     "No new jobs": "No new job of any kind in 24 hours. Perhaps the job sites refuse this program."}

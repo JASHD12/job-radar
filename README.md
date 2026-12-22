@@ -1,10 +1,10 @@
 # Job Radar
 
-Reads the official job lists of more than 300 companies every 15 minutes, compares every new job with a private skills file (the "kit") and sends an e-mail for each good match.
+Reads the official job lists of more than 300 companies every 15 minutes, compares every new job with a private skills file (the "kit") and shows the good matches on a website that opens only with a password.
 
 - Places: Germany and India, startups only in Germany, plus remote jobs open to Europe.
 - Sources: the public job lists of Greenhouse, Ashby, Lever and SmartRecruiters. The companies are in `data/companies.txt`.
-- This repository is public, the personal part is not: kit, matches and job texts are encrypted with the password `RADAR_KEY`. Results leave the program only by e-mail.
+- This repository is public, the personal part is not: kit, matches and job texts are encrypted with the password `RADAR_KEY`. Results appear only on the locked website and, if you want, by e-mail.
 
 ## Branches
 
@@ -12,22 +12,13 @@ Reads the official job lists of more than 300 companies every 15 minutes, compar
 |---|---|
 |`main`|Program, company list, tests with a made-up kit|
 |`kit`|The newest kit, encrypted|
-|`state`|The memory. Files ending with `.enc` are encrypted, the others hold public job ids and technical data|
+|`state`|The memory. Files ending with `.enc` or `.page` are encrypted, the others hold public job ids and technical data|
 
 ## Set-up (once)
 
-1. **Password.** Create a random one with 40 or more characters in a password manager. Settings → Secrets and variables → Actions → New repository secret, name `RADAR_KEY`. Keep a copy: without it nothing can be opened again.
-2. **E-mail.** Four more secrets on the same page:
-
-   |Name|Value for Gmail|
-   |---|---|
-   |`MAIL_HOST`|`smtp.gmail.com`|
-   |`MAIL_USER`|the address that sends|
-   |`MAIL_PASSWORD`|an app password (Google account → Security → 2-Step Verification → App passwords)|
-   |`MAIL_TO`|the address that receives|
-
-   An app password opens the whole mailbox. A second mail account only for sending is safer.
-3. **Start.** Actions → scan → Run workflow, mode `setup`. A test mail arrives. Then mode `doctor`: tests every company address.
+1. **Password.** Create a random one with 40 or more characters in a password manager. Settings → Secrets and variables → Actions → New repository secret, name `RADAR_KEY`. Keep a copy: it also opens the website, and without it nothing can be opened again.
+2. **Website.** Settings → Pages → "Deploy from a branch", branch `main`, folder `/docs`. The address is `https://OWNER.github.io/REPOSITORY/`.
+3. **Start.** Actions → scan → Run workflow, mode `setup`. Now the website opens with the password and shows an empty list. Then mode `doctor`: tests every company address.
 4. **Kit.** The agent that looks after the kit follows `KIT_SENDER.md`. The first list needs mode `first`, once.
 5. **Timer.** GitHub → Settings → Developer settings → Fine-grained tokens: only this repository, permission "Actions: Read and write", one year. Then one job at cron-job.org:
 
@@ -42,17 +33,34 @@ Reads the official job lists of more than 300 companies every 15 minutes, compar
    The test run must answer 204 (or 200). Put the last day of the token into `timer_token_expires` in `config.yaml`.
 6. **AI check (optional).** Secret `ANTHROPIC_API_KEY`, with a monthly limit in the Claude Console. Try it with mode `ai-test`.
 
+7. **E-mail (optional).** With these four secrets every strong match also comes as an e-mail, plus a daily list at 07:30:
+
+   |Name|Value for Gmail|
+   |---|---|
+   |`MAIL_HOST`|`smtp.gmail.com`|
+   |`MAIL_USER`|the address that sends|
+   |`MAIL_PASSWORD`|an app password (Google account → Security → 2-Step Verification → App passwords)|
+   |`MAIL_TO`|the address that receives|
+
+   An app password opens the whole mailbox. A second mail account only for sending is safer.
+
+## The website
+
+`docs/` is a plain page without any job in it. It loads the encrypted list from the branch `state` and opens it in your browser. The password is never sent or stored. "Remember on this device" keeps a key in the browser that cannot be exported; "Lock" deletes it. The marks "Applied" and "Hidden" are saved only in that browser. A new result can take five minutes to appear, because GitHub keeps files that long in its cache.
+
+All websites of one GitHub account share the storage of the browser. Do not publish code from strangers on another website of this account.
+
 ## Modes of the workflow
 
 |Mode|What it does|
 |---|---|
 |`normal`|One search. This is what the timer starts|
-|`setup`|Creates the memory for this password and sends a test mail|
+|`setup`|Creates the memory for this password; sends a test mail if mail is set up|
 |`doctor`|Tests all company addresses, result in `doctor.tsv` on branch `state`|
 |`first`|First reading: one ranked list of open jobs instead of a flood|
-|`dry-run`|Mails what the last eight days would have given, changes nothing|
+|`dry-run`|Mails what the last eight days would have given, changes nothing (needs e-mail)|
 |`accept-kit`|Uses a kit that was held back|
-|`ai-test`|Asks the AI about 40 stored jobs and mails the answers|
+|`ai-test`|Asks the AI about 40 stored jobs; the answers come by mail or on the website|
 
 ## When something is wrong
 
@@ -61,7 +69,7 @@ The program opens an issue with a neutral title and closes it when the trouble i
 |Issue|What to do|
 |---|---|
 |Job search is failing|Open the linked run. The log shows the kind of error and the line of code|
-|Kit needs attention|The reason is in your mailbox. The search goes on with the last good kit|
+|Kit needs attention|The reason stands on the website. The search goes on with the last good kit|
 |E-mail is failing|Check the four mail secrets. Waiting mails are not lost|
 |Timer stopped|Look at cron-job.org: is the job switched off or the token too old? A backup timer runs every two hours|
 |No new jobs|Start mode `doctor`|

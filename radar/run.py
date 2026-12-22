@@ -1,7 +1,7 @@
-"""One run: check the kit, read the boards that are due, judge new jobs, save, mail."""
-import collections, concurrent.futures, datetime, hashlib, json, os, random, signal, threading, time, zoneinfo
+"""One run: check the kit, read the boards that are due, judge new jobs, save, mail. The website shows what was saved."""
+import collections, concurrent.futures, datetime, hashlib, json, os, signal, threading, time, zoneinfo
 import yaml
-from . import core, health, kit, letter, mail, sources, state
+from . import core, health, kit, letter, mail, page, sources, state
 from .state import State, age, stamp
 from .vault import Vault
 
@@ -93,12 +93,26 @@ class Run:
                 self.st.delete(name)
         alive = {self.st.text_name(k) for k, r in self.jobs.items() if r.get("v") and age(r["first"]) <= 24 * keep["texts"]}
         waiting = {self.st.text_name(k) for k, i in self.items.items() if i["state"] == "pending" and k in self.jobs}
+        on_page = {self.st.text_name(k) for k, _ in page.shown(self)}
         for name in self.st.names("texts"):
-            if name not in alive | waiting:
+            if name not in alive | waiting | on_page:
                 self.st.delete(name)
         for name, value in (("status.enc", self.status), ("run.json", self.run), ("boards.json", self.boards), ("alerts.enc", self.items)):
             self.st.write_json(name, value)
+        self.st.write(page.NAME, page.text(self, [line_of(r, 0) for r in self.dropped()], self.problems()), page.BLOCK)
         self.st.push()
+
+    # ---- for lists and page ----
+    def dropped(self):
+        """Ten jobs of the last week that the title rules dropped: the same ten all day."""
+        day = stamp()[:10]
+        out = [k for k, r in self.jobs.items() if r.get("out") in ("title", "other technology", "spoken language") and self.since(7) <= r["first"][:10] < day]
+        return [self.jobs[k] for k in sorted(out, key=lambda k: self.st.vault.code(day + k))[:10]]
+
+    def problems(self):
+        bad = [f"{n}: error {b.get('error')} since {b['trouble'][:10]}" + (", may have moved" if b.get("error") == "404" else "")
+               for n, b in self.boards.items() if n in self.list and b.get("trouble") and age(b["trouble"]) > 24]
+        return bad + [f"{n}: {b['fell']}, may have moved" for n, b in self.boards.items() if n in self.list and b.get("fell", "") >= self.since(2)]
 
     # ---- kit ----
     def note(self, name, subject, text):
@@ -198,6 +212,14 @@ class Run:
             if r.error == "403" and b["bad"] >= 3:
                 b["next"] = stamp(state.now() + datetime.timedelta(hours=24))
             return
+        if r.state == "unchanged":                               # the same answer again confirms jobs that were missing in the last one
+            seen = self.st.seen(*name.split("/", 1))
+            for i, s in seen.items():
+                if s[1] == "1":
+                    s[1] = t[:10]
+                    if f"{name}/{i}" in self.jobs:
+                        self.jobs[f"{name}/{i}"]["gone"] = s[1]
+            self.st.save_seen(*name.split("/", 1), seen)
         if r.state == "ok":
             seen, today = self.st.seen(*name.split("/", 1)), t[:10]
             for i in r.outside + r.old:
@@ -336,7 +358,9 @@ class Run:
     def deliver(self):
         """Send what waits. Everything is already saved as pending, so a crash here loses nothing."""
         if not mail.ready():
-            print("mail: secrets missing, alerts wait")
+            for i in self.items.values():                        # the page shows them already: mail that is switched on later must not repeat them
+                if i["state"] == "pending" and i["to"] != "ask":
+                    i["state"] = "sent"
             return
         out, singles = [], []
         for k, i in self.items.items():
@@ -370,6 +394,9 @@ class Run:
     def daily(self):
         m, here = self.cfg["mail"], state.now().astimezone(zoneinfo.ZoneInfo(self.cfg["mail"]["timezone"]))
         day = str(here.date())
+        if not mail.ready():
+            self.run.update(daily=day, daily_at=stamp())
+            return
         if here.strftime("%H:%M") < m["daily_time"] or self.run.get("daily") == day:
             return
         ready, low = [], 0
@@ -387,9 +414,7 @@ class Run:
         last = self.run.get("daily_at") or self.since(1) + "T00:00:00Z"
         new = [r for r in self.jobs.values() if r["first"] > last and not r.get("open")]
         count = collections.Counter("dropped by title" if r.get("out") else r["v"] for r in new)
-        bad = [f"{n}: error {b.get('error')} since {b['trouble'][:10]}" + (", may have moved" if b.get("error") == "404" else "")
-               for n, b in self.boards.items() if n in self.list and b.get("trouble") and age(b["trouble"]) > 24]
-        bad += [f"{n}: {b['fell']}, may have moved" for n, b in self.boards.items() if n in self.list and b.get("fell", "") >= self.since(2)]
+        bad = self.problems()
         use = self.status.get("ai_use", {}).get(stamp()[:7], [0, 0, 0])
         foot = [f"New since the last list: {len(new)} jobs. {count['long shot']} long shots, {count['dropped by title']} dropped by title, {low} below score {m['daily_min_score']}, {len(rest)} wait for the next list.",
                 f"Kit: {'HELD: ' + self.status['held'] if self.status.get('held') else 'in use'}, last accepted {(self.status.get('since') or 'never')[:10]}.",
@@ -412,18 +437,17 @@ class Run:
         week = "-".join(map(str, here.isocalendar()[:2]))
         if here.weekday() != self.cfg["mail"]["weekly_day"] or here.strftime("%H:%M") < self.cfg["mail"]["daily_time"] or self.run.get("weekly") == week:
             return False
-        out = [r for r in self.jobs.values() if r.get("out") in ("title", "other technology", "spoken language") and age(r["first"]) < 24 * 7]
         text = "Ten jobs the title rules dropped last week. If one of them was right for you, tell the agent that looks after Job Radar.\n\n"
-        text += "\n".join(f"- {line_of(r)} ({r['out']})" for r in random.sample(out, min(10, len(out)))) + "\n"
-        if not self.send_now(f"weekly {week}", "Weekly check: dropped jobs", text):
+        text += "\n".join(f"- {line_of(r)} ({r['out']})" for r in self.dropped()) + "\n"
+        if mail.ready() and not self.send_now(f"weekly {week}", "Weekly check: dropped jobs", text):
             return False
         self.run["weekly"] = week
         health.keep_timer()
         return True
 
 
-def line_of(r):
-    return f"{mail.line(r['t'], 90)} · {mail.line(r['c'], 40)} · {letter.PLACE[r['w']]} · {letter.link(r)}"
+def line_of(r, link=1):
+    return f"{mail.line(r['t'], 90)} · {mail.line(r['c'], 40)} · {letter.PLACE[r['w']]}" + (f" · {letter.link(r)}" if link else "")
 
 
 # ---- modes ----
@@ -562,7 +586,7 @@ class _All:
 
 
 def ai_test(run):
-    """Asks the AI about the 40 best stored jobs and mails the answers. Changes nothing."""
+    """Asks the AI about the 40 best stored jobs. The answers come by mail, or on the page when no mail is set up."""
     if not run.client:
         raise SystemExit("ANTHROPIC_API_KEY is missing")
     keys = sorted((k for k, r in run.jobs.items() if r.get("v") in ORDER and run.st.read(run.st.text_name(k))), key=lambda k: -run.jobs[k]["score"])[:40]
@@ -571,6 +595,8 @@ def ai_test(run):
     run.ask(keys, 240)
     answers = sum(bool(run.jobs[k].get("ai")) for k in keys)
     run.send_now("ai " + stamp(), f"AI test: {answers} of {len(keys)} answered", letter.many([run.jobs[k] for k in keys], run.applied_to))
+    if not mail.ready():
+        run.save()                                               # the page shows the answers
     print("AI test:", "answers came" if answers else "no answer")
     if keys and not answers:
         raise SystemExit("no answer from Claude: check the key and its credit")

@@ -1,4 +1,4 @@
-"""Memory of the program: the branch `state`. Private files end with .enc and are encrypted, the others hold only public technical data."""
+"""Memory of the program: the branch `state`. Private files end with .enc or .page (for the website) and are encrypted, the others hold only public technical data."""
 import datetime, json, pathlib, subprocess, time
 from .vault import Locked, Vault
 
@@ -70,23 +70,25 @@ class State:
             raise Locked("RADAR_KEY does not belong to this memory: use the old password or start mode setup")
         return s
 
-    # -- files. A name that ends with .enc is encrypted. Only changed content is written, because every encryption gives new bytes.
+    # -- files. A name that ends with .enc or .page is encrypted. Only changed content is written, because every encryption gives new bytes.
     def read(self, name, default=None):
         path = self.root / name
         raw = path.read_bytes() if path.exists() else None
         if raw is not None and name.endswith(".enc"):
             raw = self.vault.open(raw)
+        elif raw is not None and name.endswith(".page"):
+            raw = self.vault.page_open(raw)
         self.was[name] = raw
         return default if raw is None else raw.decode()
 
-    def write(self, name, text):
+    def write(self, name, text, block=2048):
         raw = text.encode("utf-8", "replace")
         if name not in self.was:
             self.read(name)
         if self.was[name] != raw:
             path = self.root / name
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_bytes(self.vault.seal(raw) if name.endswith(".enc") else raw)
+            path.write_bytes(self.vault.seal(raw) if name.endswith(".enc") else self.vault.page_seal(raw, block) if name.endswith(".page") else raw)
             self.was[name] = raw
 
     def read_json(self, name, default):
@@ -113,7 +115,7 @@ class State:
 
     # -- ad texts
     def text_name(self, key):
-        return f"texts/{self.vault.code(key)}.enc"
+        return f"texts/{self.vault.code(key)}.page"
 
     def push(self, message="run"):
         git("add", "-A", cwd=self.root)
@@ -132,11 +134,13 @@ class State:
 
 def setup(vault):
     """Create the branch state. A memory that was locked with another password is replaced."""
+    from . import page
+    start = {"radar.pub": vault.public_text().encode(), page.NAME: vault.page_seal(page.empty().encode(), page.BLOCK)}     # the empty list lets the user test the password
     if fetch("state"):
         old = git("show", "refs/remotes/origin/state:radar.pub").decode()
         if old == vault.public_text():
             return "memory is there already"
-        single_commit({"radar.pub": vault.public_text().encode()}, "new memory", "state")
+        single_commit(start, "new memory", "state")
         return "new password: the memory starts new, send the kit again"
-    single_commit({"radar.pub": vault.public_text().encode()}, "new memory", "state")
+    single_commit(start, "new memory", "state")
     return "memory created"

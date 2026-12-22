@@ -3,7 +3,7 @@ on:
   workflow_dispatch:                   # cron-job.org calls this at minutes 3, 18, 33 and 48
     inputs:
       mode:
-        description: normal, setup (keys and test mail), doctor (tests all addresses), first (first reading), dry-run (changes nothing), accept-kit (use a held kit), ai-test
+        description: normal, setup (memory for the password), doctor (tests all addresses), first (first reading), dry-run (changes nothing), accept-kit (use a held kit), ai-test
         type: choice
         options: [normal, setup, doctor, first, dry-run, accept-kit, ai-test]
         default: normal

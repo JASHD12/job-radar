@@ -35,6 +35,15 @@ def test_vault():
             bad(locked)
 
 
+def test_page_lock():
+    v = Vault.from_password(KEY)
+    locked = v.page_seal(b"secret text", 4096)
+    assert v.page_open(locked) == b"secret text" and len(locked) == len(v.page_seal(b"x" * 3000, 4096)) == 4096 + 28
+    for bad in (Vault.from_password(KEY + "x").page_open, lambda _: v.page_open(locked[:-1]), lambda _: v.page_open(b"")):
+        with pytest.raises(Locked):
+            bad(locked)
+
+
 def test_slow_kit():
     import time
     assert kit.judge_apart(b"", None, seconds=1, work=lambda *_: time.sleep(60)) == (None, "the check took too long")
@@ -123,6 +132,14 @@ class World:
         files = sorted((self.top / "box").iterdir())
         new, self.read = files[getattr(self, "read", 0):], len(files)
         return [json.loads(f.read_text()) for f in new]
+
+
+    def page(self):
+        """What the website shows."""
+        return json.loads(Vault.from_password(KEY).page_open(self.git(["show", "state:list.page"], self.top / "server.git")))
+
+
+NO_MAIL = {"MAIL_HOST": "", "MAIL_PASSWORD": ""}
 
 
 def stronger(folder, to, change):
@@ -229,6 +246,42 @@ def test_whole_life(world, tmp_path):
     leak(w)
 
 
+def test_website_without_mail(world, tmp_path):
+    w = world
+    go = lambda **k: w.radar(env=NO_MAIL, **k)
+    go(mode="setup")
+    assert w.page()["jobs"] == []                                # the password can be tested at once
+    w.radar("kit", "send", str(w.folder))
+    go(mode="first")
+    j, = w.page()["jobs"]
+    assert (j["title"], j["company"], j["verdict"], j["where"], j["url"]) == ("Backend Engineer", "Acme", "good fit", "DE", "https://example.com/1") and "Python" in j["skills"] and w.page()["kit"] == "2026-12-22"
+    w.post("acme", 3, "<img src=x> Platform Engineer")
+    w.post("acme", 4, "<img src=x> Platform Engineer", where="Munich, Germany")
+    go()
+    j, = [j for j in w.page()["jobs"] if "Platform" in j["title"]]
+    assert j["notes"] == ["also in: Munich, Germany"] and AD[:50] in Vault.from_password(KEY).page_open(w.git(["show", "state:" + j["text"]], w.top / "server.git")).decode()
+    before = w.git(["rev-parse", "state:list.page"], w.top / "server.git")
+    go()
+    assert before == w.git(["rev-parse", "state:list.page"], w.top / "server.git")          # nothing new: the same file
+    del w.jobs["acme"][1]
+    go(), go()
+    assert [j["title"] for j in w.page()["jobs"]] == ["<img src=x> Platform Engineer"]
+    w.radar("kit", "send", str(stronger(w.folder, tmp_path / "bad", lambda s: dict(list(s.items())[:150]))))
+    go()
+    assert "known skills are gone" in w.page()["held"] and len(w.page()["jobs"]) == 1
+    go(minutes=24 * 60 * 6)                                      # Monday: the clean-up needs no mail
+    assert w.git(["rev-list", "--count", "state"], w.top / "server.git").strip() in (b"1", b"2")
+    w.post("acme", 5, "Data Engineer")
+    go()
+    w.radar()                                                    # mail is switched on later: no old jobs
+    assert w.mails() == []
+    w.post("acme", 6, "Cloud Engineer")
+    w.radar()
+    m, = w.mails()
+    assert "Cloud Engineer" in m["subject"]
+    leak(w)
+
+
 def test_many_jobs_give_one_mail(world):
     ready(world)
     for i, t in enumerate(("Backend", "Platform", "Data", "Machine Learning", "Cloud", "DevOps", "Site Reliability"), 20):
@@ -299,10 +352,14 @@ def leak(w):
     names = w.git(["log", "--all", "--reflog", "--name-only", "--format=%an %ae %s"], server).decode()
     opened = 0
     for raw in [w.git(["cat-file", "blob", i], server) for i in ids] + [w.logs.encode(), names.encode()]:
-        try:
-            v.open(raw)
-            opened += 1
-        except Locked:
+        for key in (v.open, v.page_open):
+            try:
+                key(raw)
+                opened += 1
+                break
+            except Locked:
+                pass
+        else:
             low = raw.decode("utf-8", "replace").lower()
             if low.startswith("gh\tacme\tok"):                       # doctor.tsv: titles that the job board itself shows to everybody
                 continue
