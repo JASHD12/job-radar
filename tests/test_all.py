@@ -51,10 +51,53 @@ def test_slow_kit():
 
 
 def test_command_line_is_harmless():
-    rec = {"s": "as", "b": "x", "id": "1;rm", "t": 'Dev "$(touch x)" `id`; \n&& \u202e', "c": "A'cme\n$HOME", "w": "DE", "where": "Ber\"lin; x", "score": 5, "u": "javascript:1"}
+    rec = {"s": "as", "b": "x", "id": "1;rm", "t": 'Dev "$(touch x)" `id`; \n&& \u202e', "c": "A'cme\n$HOME", "w": "DE", "where": 'Ver"den`$HOME ü', "score": 5, "u": "javascript:1"}
     line = letter.command(rec)
     assert "\n" not in line and not set("$`;'\\|<>") & set(line) and line.count('"') == 6 and letter.link(rec) == "-"
     assert "\n" not in letter.head(rec)
+
+
+@pytest.mark.parametrize("w, where, options", [
+    ("DE", "Berlin", 'germany-fulltime --local-city "Berlin"'),
+    ("DE", "Munich, Bavaria, Germany", 'germany-fulltime --local-city "Munich"'),
+    ("DE", "Germany - Frankfurt am Main", 'germany-fulltime --local-city "Frankfurt"'),
+    ("DE", "Hinterm Hauptbahnhof 3-5, 76137 Karlsruhe", 'germany-fulltime --local-city "Karlsruhe"'),
+    ("DE", "München (DE) ; München (DE)", 'germany-fulltime --local-city "München"'),
+    ("DE", "Paris ; Amsterdam ; Köln ; France ; Netherlands ; Germany", 'germany-fulltime --local-city "Köln"'),    # not "Paris, Germany"
+    ("DE", "Pößneck", 'germany-fulltime --local-city "Pößneck"'),                                                  # small towns, not in core.GERMANY
+    ("DE", "Verden, Niedersachsen, Germany", 'germany-fulltime --local-city "Verden"'),
+    ("DE", "Metzingen / Riederich ; Germany", 'germany-fulltime --local-city "Metzingen"'),
+    ("DE", "Remote - Germany", "germany-fulltime"),                                                                # not sure: no option
+    ("DE", "Germany ; Austria ; Germany ; Austria", "germany-fulltime"),
+    ("DE", "Europe - Remote ; Germany", "germany-fulltime"),
+    ("DE", "Baden-Württemberg, Germany", "germany-fulltime"),
+    ("DE", "Headquarter", "germany-fulltime"),
+    ("DE", "84030, Germany", "germany-fulltime"),
+    ("DE", "", "germany-fulltime"),
+    ("IN", "Bengaluru, Karnataka, India", "india"),                                                                # an option for Germany only
+    ("EU", "Remote in Europe", "global")])
+def test_kit_command_names_only_a_german_city(w, where, options):
+    line = letter.command({"id": "1", "t": "Softwareentwickler für KI", "c": "Bühler", "w": w, "where": where})
+    assert line == f'python3 make_application.py new --ad jobs_b_hler_1.txt --name b_hler_1 --company "Bühler" --role "Softwareentwickler für KI" --market {options}'
+
+
+@pytest.mark.parametrize("s, w, where, shown", [
+    ("as", "DE", "Paris ; Munich ; France ; Germany", "Munich"),
+    ("as", "DE", "United Kingdom ; Germany ; United Kingdom ; Germany", "Germany"),                                # no city is named
+    ("gh", "DE", "Amsterdam, Netherlands; Berlin, Germany; London, United Kingdom", "Berlin, Germany"),
+    ("gh", "DE", "Remote, France; Remote, Germany", "Remote, Germany"),
+    ("gh", "DE", "Hybrid ; Munich, Germany", "Munich, Germany"),
+    ("lv", "DE", "Lisbon ; Lisbon ; Frankfurt", "Frankfurt"),
+    ("as", "DE", "Metzingen / Riederich ; Bielefeld ; Germany ; Germany", "Metzingen / Riederich"),                # a small German town stays
+    ("sr", "DE", "Pößneck", "Pößneck"),
+    ("as", "DE", "Germany (remote) ; Berlin Office ; Germany ; Germany", "Germany (remote)"),                      # it names Germany already
+    ("as", "DE", "DE Remote ; Berlin ; Germany ; Germany", "DE Remote"),
+    ("gh", "DE", "Berlin, Germany", "Berlin, Germany"),
+    ("gh", "DE", "", "Germany"),
+    ("gh", "IN", "London; Bengaluru, India", "London"),                                                            # only for jobs in Germany
+    ("gh", "EU", "Remote, Europe; Berlin", "Remote, Europe")])
+def test_card_shows_the_german_place(s, w, where, shown):
+    assert letter.city({"s": s, "w": w, "where": where}) == shown
 
 
 def test_one_broken_ad_does_not_stop_the_board(monkeypatch, folder):

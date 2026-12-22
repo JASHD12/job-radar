@@ -270,9 +270,9 @@ def gate(new, old, ads):
 
 # ---- 2. Rules ----
 COUNTRY = {"de": "Germany", "deu": "Germany", "in": "India", "ind": "India"}      # only for real country fields
-# written without umlauts: place() reads "München", "Muenchen" and "Munchen" as "munchen"
-GERMANY = re.compile(r"(?i)\b(germany|deutschland\w*|bundesweit|dach|bavaria|bayern|hessen?|saxony|sachsen|thuringia|thuringen|brandenburg|saarland|"
-                     r"nrw|nordrhein|north rhine|rheinland|rhineland|wurttemberg|schleswig|niedersachsen|mecklenburg|berlin|munich|munchen|hamburg|"
+# written without umlauts: place() reads "München", "Muenchen" and "Munchen" as "munchen". `land` = the country or a region, everything else is a city
+GERMANY = re.compile(r"(?i)\b(?:(?P<land>germany|deutschland\w*|bundesweit|dach|bavaria|bayern|hessen?|saxony|sachsen|thuringia|thuringen|brandenburg|saarland|"
+                     r"nrw|nordrhein|north rhine|rheinland|rhineland|wurttemberg|schleswig|niedersachsen|mecklenburg|(?-i:DEU|GER))|berlin|munich|munchen|hamburg|"
                      r"cologne|koln|frankfurt|stuttgart|karlsruhe|dusseldorf|leipzig|dresden|heidelberg|bonn|nuremberg|nurnberg|aachen|darmstadt|"
                      r"walldorf|potsdam|mannheim|freiburg|hannover|bremen|bremerhaven|dortmund|essen|erlangen|regensburg|augsburg|garching|ulm|"
                      r"wolfsburg|ingolstadt|jena|heilbronn|neckarsulm|bochum|kaiserslautern|saarbrucken|braunschweig|bielefeld|münster|muenster|"
@@ -282,7 +282,7 @@ GERMANY = re.compile(r"(?i)\b(germany|deutschland\w*|bundesweit|dach|bavaria|bay
                      r"mulheim|gutersloh|tubingen|reutlingen|pforzheim|konstanz|ravensburg|offenbach|hanau|eschborn|bad homburg|neuss|krefeld|"
                      r"gelsenkirchen|oberhausen|hagen|hamm|trier|cottbus|hildesheim|gie(?:ss|ß)en|marburg|fulda|bamberg|bayreuth|landshut|passau|"
                      r"rosenheim|ismaning|unterhaching|unterschlei(?:ss|ß)heim|hallbergmoos|oberpfaffenhofen|gilching|martinsried|planegg|"
-                     r"herzogenaurach|renningen|gerlingen|esslingen|ettlingen|weinheim|(?-i:DEU|GER))\b")
+                     r"herzogenaurach|renningen|gerlingen|esslingen|ettlingen|weinheim)\b")
 INDIA = re.compile(r"(?i)\b(india|bengaluru|bangalore|hyderabad|pune|gurgaon|gurugram|noida|mumbai|chennai|delhi|kolkata|ahmedabad|kochi|goa|"
                    r"coimbatore|mohali|chandigarh|jaipur|indore|trivandrum|thiruvananthapuram|vadodara|lucknow|gift city|gandhinagar|nagpur|"
                    r"nashik|thane|mysore|mysuru|mangaluru|visakhapatnam|vijaya?wada|bhubaneswar|bhopal|madurai|karnataka|maharashtra|"
