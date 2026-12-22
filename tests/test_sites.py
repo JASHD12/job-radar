@@ -180,3 +180,18 @@ def test_second_link():
     job = {"s": "gh", "b": "acorn", "id": "12", "u": "https://acorn.example/jobs/12"}
     assert page.second(job) == "https://job-boards.greenhouse.io/embed/job_app?for=acorn&token=12"
     assert page.second({**job, "u": "https://job-boards.eu.greenhouse.io/acorn/jobs/12"}) == page.second({**job, "s": "as"}) == ""
+
+
+def test_workday_counts_per_cluster(monkeypatch):
+    asked = []
+
+    def urlopen(ask, timeout):
+        asked.append(ask.full_url)
+        raise sources.urllib.error.HTTPError(ask.full_url, 429 if ".wd5." in ask.full_url else 404, "", {}, None)
+    monkeypatch.setattr(sources.urllib.request, "urlopen", urlopen)
+    monkeypatch.setattr(sources.time, "sleep", lambda s: None)
+    monkeypatch.setattr(sources, "paused", {})
+    for host, error in (("a.wd5", sources.Paused), ("b.wd5", sources.Paused), ("c.wd3", sources.urllib.error.HTTPError)):
+        with pytest.raises(error):
+            sources.call("wd", f"https://{host}.myworkdayjobs.com/x", body={"limit": 20})
+    assert len(asked) == 2 and list(sources.paused) == ["wd5.myworkdayjobs.com"]                                 # b was not asked any more
