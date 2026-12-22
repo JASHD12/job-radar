@@ -1,0 +1,49 @@
+"""A made-up list for the browser test, sealed by the real page code: python3 tests/web/data.py FOLDER [text for a held kit]"""
+import collections, json, pathlib, sys
+sys.path.insert(0, str(pathlib.Path(__file__).parents[2]))
+from radar import page
+from radar.state import stamp
+from radar.vault import Vault
+
+out, v = pathlib.Path(sys.argv[1]), Vault.from_password("only-for-tests-0123456789-0123456789-abcdef")
+TITLES = ["Backend Engineer", "Senior Machine Learning Engineer, Retrieval and Ranking", "<img src=x onerror=window.hacked=1> Platform Engineer", "Full-Stack Entwickler (m/w/d)", "Data Engineer", "Security Engineer"]
+FIRMS = ["Acorn Example", "Birch Example", "Cedar Example Technologies", "Maple Example", "Willow Example"]
+
+
+class Memory:
+    vault = v
+
+    def text_name(self, k):
+        return f"texts/{v.code(k)}.page"
+
+
+class Run:
+    """Only what page.py needs."""
+    st, client, status = Memory(), None, {"since": "2026-12-22T09:00:00Z", "held": sys.argv[2] if len(sys.argv) > 2 else ""}
+    cfg = {"mail": {"daily_min_score": 30}, "page": {"days": 30}}
+    p = {"applied": [("Oak Example", "Backend Engineer"), ("Elm Example", "Data Engineer")], "n": 0, "df": collections.Counter(Scala=3), "proof": {"Python": 1, "Kafka": 1}}
+    applied_to = staticmethod(lambda rec: "Data Engineer" if rec["c"].startswith("Birch") else "")
+    group = staticmethod(lambda rec: rec["id"])
+    run = {"first_done": "2026-12-22T09:00:00Z"}
+    jobs = {}
+
+
+(out / "texts").mkdir(parents=True, exist_ok=True)
+for i in range(70):
+    verdict, place = ["good fit", "gap", "unsure"][i % 3], i % 4 % 3
+    Run.jobs[f"as/x/{i}"] = {
+        "s": "as", "b": "x", "id": f"id{i}", "t": TITLES[i % 6] + (f" {i}" if i > 5 else ""), "c": FIRMS[i % 5], "w": ["DE", "IN", "EU"][place], "where": ["Berlin, Germany", "Bengaluru, India", "Remote, Europe"][place],
+        "d": "2026-12-18", "u": f"https://example.com/{i}" if i != 4 else "javascript:alert(1)", "first": stamp() if i < 10 else "2026-12-22T08:00:00Z", "v": verdict, "score": 90 - i % 50, "applied": i == 6,
+        "why": {"gap": ["6+ years"], "unsure": ["test or security role"]}.get(verdict, []), "own": ["Python", "Kafka"], "has": ["Kafka", "Python"], "miss": ["Elm", "Scala"] if i % 2 else [],
+        "ai": {"fit": "strong", "summary": "Made-up sentence: strong backend overlap.", "reasons": [], "gaps": [("Scala", "x")]} if i % 7 == 0 else None}
+    if i != 3:
+        (out / f"texts/{v.code(f'as/x/{i}')}.page").write_bytes(v.page_seal(b"Backend Engineer\nWe build software. <script>window.hacked=1</script>\n" * 20))
+Run.jobs["as/x/70"] = {**Run.jobs["as/x/1"], "where": "Pune, India", "u": "https://example.com/70"}                     # the same job in a second city
+text = page.text(Run(), ["Sales Engineer · Acorn Example · Germany"], ["gh/acme: error 404 since 2026-12-20, may have moved"])
+(out / "list.page").write_bytes(v.page_seal(text.encode(), page.BLOCK))
+old = json.loads(text)                                           # the list as it was before December 23, 2026: the page must open it too
+for j in old["jobs"]:
+    for name in ("known", "missing", "like", "applied", "more", "risen", "open"):
+        del j[name]
+(out / "old.page").write_bytes(v.page_seal(json.dumps(old).encode(), page.BLOCK))
+(out / "run.json").write_text(json.dumps({"last": stamp()}))

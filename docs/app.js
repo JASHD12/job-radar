@@ -7,9 +7,8 @@ const DATA = `https://raw.githubusercontent.com/${owner}/${repo}/state/`;
 const ACTIONS = `https://github.com/${owner}/${repo}/actions/workflows/scan.yml`;
 const PLACES = {DE: "Germany", IN: "India", EU: "Remote Europe"};
 const VERDICTS = {"good fit": "Good fit", gap: "Small gap", unsure: "Unsure"};
-const STEP = 50;
-let key = null, list = null, limit = STEP, timer = 0;
-const picked = {where: new Set(), verdict: new Set(), mark: "open"};
+const STEP = 50, BEST = 60, HOUR = 3600000;                       // BEST: from this match on a job stands under "Best matches"
+let key = null, list = null, limit = STEP, timer = 0, since = "";
 
 // ---- storage of this browser: marks per job, and the key when "Remember" is on ----
 const store = {
@@ -17,7 +16,7 @@ const store = {
   set(name, value) { try { localStorage.setItem(`job-radar.${name}`, JSON.stringify(value)); } catch { /* private window */ } },
 };
 let marks = store.get("marks", {});
-const lastVisit = store.get("visit", "");
+const kept = store.get("picked", {}), picked = {where: new Set(kept.where), verdict: new Set(kept.verdict), mark: "open"};
 
 function keyStore(mode, work) {
   return new Promise((done, fail) => {
@@ -81,6 +80,13 @@ function labelled(name, text, cls) {
   p.append(el("span", `${name}: `, "label"), text);
   return p;
 }
+function anchor(text, url, cls = "") {
+  const a = el("a", text, cls);
+  a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer";
+  return a;
+}
+const safe = url => /^https:\/\//.test(url);
+const iso = t => new Date(t).toISOString().replace(/\.\d+Z$/, "Z");
 const day = s => s ? new Date(s).toLocaleDateString("en-GB", {day: "numeric", month: "short"}) : "";
 function ago(s) {
   const m = Math.max(0, Math.round((Date.now() - new Date(s)) / 60000));
@@ -95,40 +101,47 @@ function download(name, text) {
 }
 
 // ---- list ----
-const isNew = j => lastVisit !== "" && j.first > lastVisit;
+const isNew = j => !j.open && (j.risen ?? j.first) > since;        // open: it was there already at the first search
+const best = j => j.ai?.fit === "strong" || (j.score >= BEST && j.ai?.fit !== "weak");
+const standing = j => marks[j.key] ?? (j.applied ? "applied" : "open");      // the kit knows applications too
 const VIEWS = {
-  open: ["To do", j => !marks[j.key]], fresh: ["New", j => !marks[j.key] && isNew(j)],
-  applied: ["Applied", j => marks[j.key] === "applied"], hidden: ["Hidden", j => marks[j.key] === "hidden"],
+  open: ["To do", j => standing(j) === "open"], fresh: ["New", j => standing(j) === "open" && isNew(j)],
+  applied: ["Applied", j => standing(j) === "applied"], hidden: ["Hidden", j => standing(j) === "hidden"],
 };
 
 function mark(job, value) {
   marks = store.get("marks", {});                                // another tab may have changed them
-  if (marks[job.key] === value) delete marks[job.key]; else marks[job.key] = value;
+  const next = standing(job) === value ? "open" : value;
+  if (next === (job.applied ? "applied" : "open")) delete marks[job.key]; else marks[job.key] = next;
   store.set("marks", marks);
   draw();
 }
 
 function card(job) {
-  const li = el("li"), box = el("div"), h = el("h2", job.title);
+  const li = el("li", "", "job"), box = el("div"), h = el("h3", job.title), now = standing(job), [known, named] = job.known ?? [];
   li.append(el("div", String(job.score), `score ${job.verdict.split(" ")[0]}`), box);
-  li.firstChild.title = "Score out of 100";
+  li.firstChild.title = "How close the job is to the jobs you apply to, out of 100";
   if (isNew(job)) h.append(el("span", "New", "new"));
   box.append(h, el("p", `${job.company}, ${job.city}${job.where === "EU" ? " (remote in Europe)" : ""}`));
   box.append(el("p", [VERDICTS[job.verdict], job.date ? `posted ${day(job.date)}` : `found ${day(job.first)}`].join(", "), "meta"));
   if (job.ai) box.append(labelled(`AI check, ${job.ai.fit} match`, job.ai.summary));
-  if (job.skills.length) box.append(labelled("Your skills", job.skills.join(", ")));
+  if (job.like) box.append(labelled("Close to your application", job.like));
+  if (job.skills.length) box.append(labelled(named ? `Your skills, ${known} of ${named} in the ad` : "Your skills", job.skills.join(", ")));
+  if (job.missing?.length) box.append(labelled("Not in your kit", job.missing.join(", ")));
   const gaps = [...job.gaps, ...(job.ai ? job.ai.gaps : [])];
   if (gaps.length) box.append(labelled("Gaps", gaps.join(", "), "gaps"));
   if (job.notes.length) box.append(labelled("Good to know", job.notes.join(", ")));
-  const actions = el("div", "", "actions");
-  if (/^https:\/\//.test(job.url)) {
-    const a = el("a", "Apply", "main");
-    a.href = job.url; a.target = "_blank"; a.rel = "noopener noreferrer";
-    actions.append(a);
+  const others = (job.more ?? []).filter(([, url]) => safe(url));
+  if (others.length) {
+    const p = labelled("Also open", "");
+    others.forEach(([name, url], i) => p.append(i ? ", " : "", anchor(name, url)));
+    box.append(p);
   }
+  const actions = el("div", "", "actions");
+  if (safe(job.url)) actions.append(anchor("Apply", job.url, "main"));
   actions.append(
-    button(marks[job.key] === "applied" ? "Applied" : "Mark as applied", () => mark(job, "applied"), marks[job.key] === "applied"),
-    button(marks[job.key] === "hidden" ? "Hidden" : "Hide", () => mark(job, "hidden"), marks[job.key] === "hidden"),
+    button(now === "applied" ? "Applied" : "Mark as applied", () => mark(job, "applied"), now === "applied"),
+    button(now === "hidden" ? "Hidden" : "Hide", () => mark(job, "hidden"), now === "hidden"),
     button("Ad text", () => showAd(job)),
     button("Copy kit command", async b => {
       try { await navigator.clipboard.writeText(job.command); b.textContent = "Copied"; } catch { b.textContent = "Not possible"; }
@@ -157,6 +170,7 @@ function chips() {
   for (const [id, names] of [["where", PLACES], ["verdict", VERDICTS]]) {
     $(id).replaceChildren(...Object.entries(names).map(([v, name]) => button(name, () => {
       if (!picked[id].delete(v)) picked[id].add(v);
+      store.set("picked", {where: [...picked.where], verdict: [...picked.verdict]});
       limit = STEP; draw();
     }, picked[id].has(v))));
   }
@@ -173,7 +187,13 @@ function draw() {
     && words.every(w => [j.title, j.company, j.city, ...j.skills].join(" ").toLowerCase().includes(w)));
   $("count").textContent = hits.length ? `${hits.length} ${hits.length === 1 ? "job" : "jobs"}, best first`
     : list.jobs.length ? "No job matches these filters." : "No jobs yet. They appear here after the first search.";
-  $("jobs").replaceChildren(...hits.slice(0, limit).map(card));
+  const rows = [];
+  for (const [name, test] of [["Best matches", best], ["More jobs", j => !best(j)]]) {
+    const cards = hits.slice(0, limit).filter(test).map(card), head = el("li", "", "group");
+    head.append(el("h2", `${name}: ${hits.filter(test).length}`));
+    if (cards.length) rows.push(head, ...cards);
+  }
+  $("jobs").replaceChildren(...rows);
   $("more").hidden = hits.length <= limit;
   $("held").hidden = !list.held;
   if (list.held) {
@@ -188,12 +208,15 @@ function draw() {
 }
 
 async function status() {
-  let text = list.kit ? `Kit from ${day(list.kit)}` : "No kit yet";
+  let text = list.kit ? `Kit from ${day(list.kit)}` : "No kit yet", late = false;
   try {
     const run = JSON.parse(new TextDecoder().decode(await load("run.json")));
-    if (run.last) text = `Last search ${ago(run.last)}. ${text}`;
+    late = Boolean(run.last) && Date.now() - new Date(run.last) > HOUR;
+    if (run.last) text = `Last search ${ago(run.last)}${late ? ", the timer does not run" : ""}. ${text}`;
   } catch { /* before the first search */ }
-  if (key) $("status").textContent = text;
+  if (!key) return;
+  $("status").textContent = text;
+  $("status").classList.toggle("late", late);
 }
 
 async function refresh() {
@@ -206,9 +229,13 @@ async function refresh() {
 
 async function enter(k, remember) {
   key = k;
+  const now = Date.now();
+  let [before, last] = store.get("visits", ["", store.get("visit", "")]);
+  if (now - new Date(last || 0) > HOUR) before = last;            // a reload within one hour belongs to the same visit
+  since = before && before < iso(now - 24 * HOUR) ? before : iso(now - 24 * HOUR);          // New: since the visit before, at least the last 24 hours
   await refresh();
   if (remember) { store.set("remember", true); await saveKey(k); }
-  store.set("visit", new Date().toISOString().replace(/\.\d+Z$/, "Z"));
+  store.set("visits", [before, iso(now)]);
   $("gate").hidden = true; $("app").hidden = false; $("lock").hidden = false;
   $("password").value = "";
   clearInterval(timer);

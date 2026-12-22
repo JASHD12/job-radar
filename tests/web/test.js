@@ -1,0 +1,84 @@
+// Browser test of the website, by hand: python3 tests/web/data.py /tmp/list && node tests/web/test.js /tmp/list /tmp/shots
+// Needs Playwright with Chromium. No network: every address is answered from the folder.
+const {chromium, devices} = require("playwright"), fs = require("fs"), path = require("path");
+const [, , data, shots] = process.argv, DOCS = path.join(__dirname, "../../docs"), PW = "only-for-tests-0123456789-0123456789-abcdef";
+const SITE = "https://example.github.io/job-radar/", STATE = "https://raw.githubusercontent.com/example/job-radar/state/";
+const TYPES = {".html": "text/html", ".js": "text/javascript", ".css": "text/css"}, HOUR = 3600000;
+let bad = 0;
+const ok = (name, good) => { if (!good) bad++; console.log(good ? "ok  " : "BAD ", name); };
+const flat = s => s.replace(/\s+/g, " ").trim();
+
+async function world(browser, options = {}, change = {}) {
+  const c = await browser.newContext({ignoreHTTPSErrors: true, acceptDownloads: true, ...options}), other = [], errors = [];
+  await c.route("**/*", r => {
+    const u = r.request().url(), headers = {"access-control-allow-origin": "*"};
+    const f = u.startsWith(SITE) ? path.join(DOCS, u.slice(SITE.length).split("?")[0] || "index.html") : u.startsWith(STATE) ? path.join(data, u.slice(STATE.length)) : other.push(u) && null;
+    const body = f && (change[path.basename(f)]?.() ?? (fs.existsSync(f) ? fs.readFileSync(f) : null));
+    return body ? r.fulfill({body, contentType: TYPES[path.extname(f)] || "application/octet-stream", headers}) : r.fulfill({status: 404, body: "", headers});
+  });
+  const p = await c.newPage(); p.setDefaultTimeout(8000);
+  p.on("pageerror", e => errors.push(e.message));
+  p.on("console", m => { if (m.type() === "error" && !/404/.test(m.text())) errors.push(m.text()); });
+  await p.goto(SITE);
+  return {c, p, other, errors};
+}
+async function enter(p, password, remember) {
+  await p.fill("#password", password);
+  if (remember) await p.check("#remember");
+  await p.click("text=Open");
+}
+const number = async p => parseInt(await p.innerText("#count"));
+const views = async p => flat(await p.innerText("#mark"));
+
+async function main(b) {
+  const {c, p, other, errors} = await world(b, {viewport: {width: 1200, height: 900}}), jobs = p.locator("#jobs > .job"), first = jobs.first();
+  ok("locked page shows no job", !(await p.innerText("body")).includes("Engineer"));
+  await enter(p, PW + "x"); await p.waitForSelector("text=does not open the list"); ok("wrong password", await p.isHidden("#app"));
+  await enter(p, PW, true); await p.waitForSelector("#jobs .job");
+  ok("50 jobs at first", await jobs.count() === 50); ok("one job of the kit is applied already", await views(p) === "To do 69 New 9 Applied 1 Hidden 0");
+  ok("count", await number(p) === 69); await p.click("#more"); ok("more", await jobs.count() === 69);
+  const groups = await p.locator("#jobs h2").allInnerTexts(), order = await p.locator("#jobs > li").evaluateAll(x => x.map(e => e.className === "group" ? "G" : e.innerText.includes("AI check, strong match") || +e.querySelector(".score").textContent >= 60 ? "b" : "m").join(""));
+  ok("groups " + groups, /^Gb+Gm+$/.test(order) && groups[0] === `Best matches: ${order.match(/b/g).length}` && groups[1] === `More jobs: ${order.match(/m/g).length}`);
+  const text = flat(await jobs.filter({hasText: "Full-Stack Entwickler (m/w/d)"}).first().innerText());
+  ok("skills and missing skills", text.includes("Your skills, 2 of 4 in the ad: Python, Kafka") && text.includes("Not in your kit: Scala, Elm"));
+  ok("nearest application", flat(await jobs.filter({hasText: /Backend Engineer/}).first().innerText()).includes("Close to your application: Backend Engineer, Oak Example"));
+  ok("html in a title stays text", await p.locator("#jobs img").count() === 0 && await p.locator("h3", {hasText: "<img src=x"}).count() > 0);
+  ok("javascript link is no link", await p.locator('#jobs a[href^="javascript"]').count() === 0 && await p.locator("#jobs a.main").count() === 68);
+  const city = p.locator("#jobs a:not(.main)"); ok("second city has its own link", await city.count() === 1 && await city.innerText() === "Pune, India" && await city.getAttribute("href") === "https://example.com/70");
+  await p.click("#where >> text=India"); const n = await number(p); ok("filter place", n > 0 && n < 69);
+  await p.click("#verdict >> text=Small gap"); const both = await number(p); ok("both filters", both < n);
+  await p.reload(); await p.waitForSelector("#jobs .job"); ok("filters stay after a reload", await number(p) === both);
+  await p.click("#where >> text=India"); await p.click("#verdict >> text=Small gap"); await p.fill("#search", "cedar kafka"); ok("search", await number(p) === 14);
+  await p.fill("#search", "zzz"); ok("nothing found", (await p.innerText("#count")).startsWith("No job matches")); await p.fill("#search", "");
+  await first.getByRole("button", {name: "Mark as applied"}).click(); await first.getByRole("button", {name: "Hide"}).click(); ok("marks", /^To do 67 New \d Applied 2 Hidden 1$/.test(await views(p)));
+  await p.click("#mark >> text=Applied"); await jobs.filter({hasText: "Backend Engineer 6"}).getByRole("button", {name: "Applied"}).click(); await p.click("#mark >> text=To do");
+  ok("an application of the kit can be put back", /^To do 68 New \d Applied 1 Hidden 1$/.test(await views(p)));
+  await first.getByRole("button", {name: "Ad text"}).click(); await p.waitForSelector("#ad-save:visible"); ok("ad text is text", (await p.innerText("#ad-text")).includes("<script>"));
+  const [d] = await Promise.all([p.waitForEvent("download"), p.click("#ad-save")]); ok("download", /^jobs_.*\.txt$/.test(d.suggestedFilename())); await p.click("#ad-close");
+  await jobs.filter({has: p.locator("h3", {hasText: /\(m\/w\/d\)(?! \d)/})}).getByRole("button", {name: "Ad text"}).click(); await p.waitForSelector("text=is not stored"); ok("missing ad text", true); await p.click("#ad-close");
+  const before = await views(p); await p.reload(); await p.waitForSelector("#jobs .job"); ok("everything stays after a reload, also New", await views(p) === before && !before.includes("New 0"));
+  ok("password not stored", !(await p.evaluate(() => JSON.stringify(localStorage))).includes("only-for"));
+  ok("key cannot be exported", await p.evaluate(() => new Promise(r => { const o = indexedDB.open("job-radar", 1); o.onsuccess = () => { const g = o.result.transaction("keys").objectStore("keys").get("page"); g.onsuccess = () => { o.result.close(); r(g.result.extractable); }; }; })) === false);
+  ok("no sideways scroll", await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth)); await p.screenshot({path: shots + "/desktop.png"});
+  await p.click("#lock"); ok("lock", await p.isVisible("#gate") && !(await p.innerText("body")).includes("Engineer"));
+  await p.reload(); await p.waitForTimeout(500); ok("still locked after a reload", await p.isVisible("#gate")); await p.screenshot({path: shots + "/gate.png"});
+  ok("no script from ads ran", !(await p.evaluate(() => window.hacked))); ok("no other address called " + other, other.length === 0); ok("no errors " + errors.join(" | "), errors.length === 0);
+  await c.close();
+}
+async function phone(b) {
+  const {deviceScaleFactor, defaultBrowserType, ...small} = devices["iPhone 13"], m = await world(b, {...small, colorScheme: "dark"});
+  await enter(m.p, PW); await m.p.waitForSelector("#jobs .job"); ok("phone: no sideways scroll", await m.p.evaluate(() => document.documentElement.scrollWidth <= innerWidth)); await m.p.screenshot({path: shots + "/phone.png"});
+  await m.p.reload(); await m.p.waitForTimeout(400); ok("phone: not remembered without the tick", await m.p.isVisible("#gate")); ok("phone: no errors " + m.errors, m.errors.length === 0); await m.c.close();
+}
+async function late(b) {                                          // a list in the old form, a search that stands still, a visit two days ago
+  const old = await world(b, {}, {"list.page": () => fs.readFileSync(path.join(data, "old.page")), "run.json": () => JSON.stringify({last: new Date(Date.now() - 5 * HOUR).toISOString()})});
+  await old.p.evaluate(t => localStorage.setItem("job-radar.visit", JSON.stringify(t)), new Date(Date.now() - 48 * HOUR).toISOString()); await old.p.reload();
+  await enter(old.p, PW); await old.p.waitForSelector("#jobs .job"); await old.p.waitForSelector("#status.late");
+  ok("old list opens", await number(old.p) === 70 && old.errors.length === 0); ok("late search is told", (await old.p.innerText("#status")).startsWith("Last search 5 h ago, the timer does not run."));
+  const visits = await old.p.evaluate(() => JSON.parse(localStorage.getItem("job-radar.visits"))); ok("the visit before is kept", Date.now() - new Date(visits[0]) > 47 * HOUR && Date.now() - new Date(visits[1]) < HOUR); await old.c.close();
+}
+(async () => {
+  const b = await chromium.launch();
+  for (const part of [main, phone, late]) await part(b).catch(e => ok(`${part.name}: ${e.message.split("\n")[0]}`, false));
+  await b.close(); console.log(bad ? `${bad} BAD` : "all good"); process.exit(bad ? 1 : 0);
+})();
