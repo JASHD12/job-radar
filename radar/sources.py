@@ -116,11 +116,8 @@ def companies(path):
 def listing(board, etags, known, stop=float("inf")):
     """-> (jobs, new etags, complete?) or None when nothing changed. `complete` = really all open jobs of the board."""
     if board.system in sites.PAGES:
-        got = [sites.turn(get, known, stop) for get in sites.PAGES[board.system](board.token)]
-        jobs = {}
-        for j in (j for found, _ in got for j in found):
-            jobs.setdefault(j.id, j)
-        return list(jobs.values()), {"no tag": ""}, all(whole for _, whole in got)          # without any tag the next reading would take all pages again
+        jobs, whole = sites.listing(board.system, board.token, known, stop)
+        return jobs, {"no tag": ""}, whole                       # without any tag the next reading would take all pages again
     urls, raw = addresses(board.system, board.token), {"raw": True} if board.system in sites.XML else {}
     got = [call(board.system, u, etags.get(u), **raw) for u in urls]
     if all(data is None for data, _ in got):

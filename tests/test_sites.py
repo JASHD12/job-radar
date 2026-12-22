@@ -158,6 +158,24 @@ def test_pages_stop_at_the_right_place():
         turn((), time.time() - 1)
 
 
+def test_a_long_list_gets_further_every_time(web, folder, monkeypatch):
+    """Ten seconds a call, 100 seconds a search: the pages may take half of it, then come the texts."""
+    clock = [1000.0]
+    monkeypatch.setattr(sites.time, "time", lambda: clock[0])
+    row = lambda i: {"id": i, "name": "Backend Engineer", "locations": ["Pune, India"], "standardizedLocations": ["Pune, MH, IN"], "postedTs": 1797897600}
+
+    def answer(url, _):
+        clock[0] += 10
+        return {"data": {"jobDescription": "Java"}} if "details" in url else {"data": {"count": 200, "positions": [row(i) for i in range(int(url.partition("start=")[2].partition("&")[0]), 200)][:10]}}
+    web(answer)
+    p, seen = core.profile(core.read_kit(folder)), set()
+    for turn in 1, 2, 3:
+        r = sources.read_board(p, sources.Board("ef", "infineon-in", "X", "major", "-"), {}, seen, stop=clock[0] + 100)
+        assert (r.state, r.complete) == ("ok", False) and 3 <= len(r.new) <= 6 and r.late
+        seen |= {j.id for j, *_ in r.new}
+    assert len(seen) >= 9
+
+
 def test_no_time_left_is_no_error(web, folder):
     web(lambda url, _: {"hits": 0, "jobs": []})
     r = sources.read_board(core.profile(core.read_kit(folder)), sources.Board("am", "amazon", "Amazon", "major", "-"), {}, set(), stop=0)
@@ -195,3 +213,4 @@ def test_workday_counts_per_cluster(monkeypatch):
         with pytest.raises(error):
             sources.call("wd", f"https://{host}.myworkdayjobs.com/x", body={"limit": 20})
     assert len(asked) == 2 and list(sources.paused) == ["wd5.myworkdayjobs.com"]                                 # b was not asked any more
+    assert [sites.line(*x) for x in (("wd", "nvidia"), ("wd", "adobe"), ("wd", "airbus"), ("gh", "x"))] == ["wd wd5", "wd wd5", "wd wd3", "gh"]

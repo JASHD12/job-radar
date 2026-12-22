@@ -113,6 +113,8 @@ def turn(get, known, stop):
     jobs, start, total = [], 0, 1
     while start < total:
         if time.time() > stop:
+            if start:
+                return jobs, False                               # the newest part is better than nothing
             raise Cut
         page, rows, n = get(start)
         total = total if start else n                            # Workday gives the number only once
@@ -233,6 +235,27 @@ def posting(x):
     if isinstance(x, dict) and isinstance(x.get("minimumQualifications"), str):
         return x
     return next((hit for y in (x.values() if isinstance(x, dict) else x if isinstance(x, list) else ()) if (hit := posting(y))), None)
+
+
+def listing(system, b, known, stop):
+    """All lists of one board. Half of the time is for the pages, the rest for the texts: so every search gets further."""
+    stop, got = time.time() + (stop - time.time()) / 2, []
+    for get in PAGES[system](b):
+        try:
+            got.append(turn(get, known, stop))
+        except Cut:
+            if not any(jobs for jobs, _ in got):
+                raise
+            got.append(([], False))
+    jobs = {}
+    for j in (j for found, _ in got for j in found):
+        jobs.setdefault(j.id, j)
+    return list(jobs.values()), all(whole for _, whole in got)
+
+
+def line(system, token):
+    """Boards that wait for each other: Workday counts requests per cluster."""
+    return "wd " + WORKDAY[token].split(".")[1].split("/")[0] if system == "wd" else system
 
 
 # ---- the text of one job ----
