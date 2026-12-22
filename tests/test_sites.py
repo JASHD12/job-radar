@@ -125,6 +125,11 @@ def test_workday(web):
     jobs, _, whole = read("wd", "nvidia")
     assert whole and len(jobs) == 46 and [j.date for j in jobs[:4]] == [DAY(0), DAY(1), DAY(5), DAY(31)] and {spot(j) for j in jobs[:45]} == {"DE"} and jobs[1].where == "Germany (2 Locations)" and spot(jobs[45]) == "DE"
     assert "Java" in sources.full_text(jobs[0]) and calls[-1] == "https://nvidia.wd5.myworkdayjobs.com/wday/cxs/nvidia/NVIDIAExternalCareerSite/job/g/Engineer_JRg0"
+    old, cities = answer, {"facets": [{"facetParameter": "jobFamily", "values": [{"descriptor": "India", "id": "z"}]}, {"facetParameter": "locations", "values": [{"descriptor": x, "id": x} for x in ("Pune", "Oslo", "IN KA BANGALORE Office")]}]}
+    asked.clear()
+    web(lambda url, body: cities if body and not body["appliedFacets"] else asked.append(body["appliedFacets"]) or {"total": 0, "jobPostings": []})
+    assert read("wd", "nvidia")[0] == [] and asked == [{"locations": ["Pune", "IN KA BANGALORE Office"]}]          # only cities, and none in Germany
+    web(old)
     assert not read("wd", "nvidia", known={"JRg19"}, etags={"no tag": ""})[2]                                    # stops at a known job
 
 

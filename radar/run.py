@@ -200,7 +200,7 @@ class Run:
         groups = collections.defaultdict(list)
         for n in names:
             groups[n[:2]].append(n)
-        pools = [concurrent.futures.ThreadPoolExecutor(1 if system == "ef" else 8) for system in groups]        # Eightfold is slow: one list after the other, or none gets to its end
+        pools = [concurrent.futures.ThreadPoolExecutor(1 if system in ("ef", "wd") else 8) for system in groups]        # Eightfold and Workday are slow: one list after the other, or none gets to its end
         try:
             for f in concurrent.futures.as_completed([pool.submit(one, n) for pool, g in zip(pools, groups.values()) for n in g]):
                 if f.result()[1] and f.result()[1][1].state != "cut":          # cut: it counts as not reached and comes first in the next search

@@ -30,13 +30,12 @@ sr major - HitachiSolutions=Hitachi_Solutions Wise linkedin3=LinkedIn Grab Exper
 sr major IN Freshworks Swiggy PHONEPELIMITED=PhonePe t-systemsictindiapvtltd1=T-Systems
 # ---- the systems of sites.py. Host names of xf, wd, or and ef stand there ----
 pe startup DE personio=Personio 1komma5grad=1KOMMA5° everphone=Everphone merantix=Merantix merantix-momentum=Merantix_Momentum cloover=Cloover tawo-gmbh=TAWO liveeo-gmbh=LiveEO mercanis=Mercanis q-ant-gmbh=Q.ANT rulemapping=Rulemapping carbmee=carbmee flex-capital-management-gmbh=FLEX_Capital baupal-gmbh=baupal green-fusion=Green_Fusion semron=SEMRON real-digital=Kaufland_e-commerce legalhero=Legal_Hero pair=PAIR_Finance polarise=Polarise spread-gmbh=SPREAD traide-ai=traide_AI juna-ai=juna.ai kugu=KUGU workist-gmbh=Workist vivid=Vivid 7learnings=7Learnings studysmarter=StudySmarter miles-mobility=MILES reverion=Reverion unternehmertum=UnternehmerTUM planqc-gmbh=planqc autarcenergy=autarc exmox-gmbh=exmox metergrid
-pe startup DE cylib-gmbh=cylib filics=FILICS magazino=Magazino ottonova terralayr capmo=Capmo entrix=Entrix wandelbots=Wandelbots adsquare userlane=Userlane getquin verivox=Verivox auxmoney-gmbh=auxmoney accure=ACCURE demodesk-gmbh=Demodesk smartbroker=Smartbroker wire-1=Wire kipu-quantum=Kipu_Quantum node-energy=node.energy octonomy-ai=octonomy climedo=Climedo twaice=TWAICE hypatos-gmbh=Hypatos banxware=Banxware gemesys=GEMESYS gridx=gridX reflex-aerospace-gmbh=Reflex_Aerospace topi
+pe startup DE cylib-gmbh=cylib filics=FILICS magazino=Magazino ottonova terralayr capmo=Capmo entrix=Entrix wandelbots=Wandelbots adsquare userlane=Userlane getquin verivox=Verivox auxmoney-gmbh=auxmoney accure=ACCURE demodesk-gmbh=Demodesk smartbroker=Smartbroker wire-1=Wire kipu-quantum=Kipu_Quantum node-energy=node.energy octonomy-ai=octonomy climedo=Climedo twaice=TWAICE banxware=Banxware gemesys=GEMESYS gridx=gridX reflex-aerospace-gmbh=Reflex_Aerospace topi
 pe major DE docuware=DocuWare matrix42=Matrix42 westwing=Westwing tngtech=TNG codecentric qaware=QAware audi-business-innovation-gmbh=Audi_Business_Innovation eurowings-digital=Eurowings_Digital
 rc startup DE bonial=Bonial
 rc major DE inovex
 wk startup DE joinbeam=Beam
-le major DE vwgds=Volkswagen_Group_Digital_Solutions unzer=Unzer innogames=InnoGames
-le startup - pnlfin=PNL_Fintech
+le major DE unzer=Unzer innogames=InnoGames
 xf startup - iqm=IQM
 xf major DE teamviewer=TeamViewer bmw=BMW volkswagen=Volkswagen zf=ZF rohde-schwarz=Rohde_&_Schwarz adesso gft=GFT 1und1=1&1 hensoldt=HENSOLDT schaeffler=Schaeffler adidas dlr=DLR
 xf major - google=Google servicenow=ServiceNow nutanix=Nutanix

@@ -185,16 +185,17 @@ def workday(b):
     host, api = f"https://{place}.myworkdayjobs.com", f"https://{place}.myworkdayjobs.com/wday/cxs/{place.split('.')[0]}/{site}"
     ask = lambda start=0, **facets: sources.call("wd", api + "/jobs", body={"appliedFacets": facets, "limit": 20, "offset": start, "searchText": ""})[0]
 
-    def find(x, name, facet=""):
-        """The filter for a country has another name and another number at every company."""
-        if isinstance(x, list):
-            return next((hit for y in x if (hit := find(y, name, facet))), None)
-        facet = x.get("facetParameter") or facet
-        return (facet, x["id"]) if str(x.get("descriptor")).strip() == name and x.get("id") else find(x.get("values") or [], name, facet)
+    def values(x, facet=""):
+        """All places of the filters: (filter, name, number)."""
+        for y in x:
+            name = y.get("facetParameter") or facet
+            if y.get("id") and re.search("(?i)location|country|land", name):
+                yield name, str(y.get("descriptor")).strip(), y["id"]
+            yield from values(y.get("values") or [], name)
 
-    def one(land, facet, number):
+    def one(land, facet, numbers):
         def get(start):
-            data, jobs = ask(start, **{facet: [number]}), []
+            data, jobs = ask(start, **{facet: numbers}), []
             if not start and (data.get("total") or 0) >= 2000:
                 raise ValueError("Workday shows only 2000 jobs of a list")
             for j in data["jobPostings"]:
@@ -205,10 +206,13 @@ def workday(b):
                     jobs.append(sources.Job("wd", b, re.sub(r"[^\w.-]", "-", j["externalPath"].rpartition("_")[2])[-100:], b, j["title"], where, land, before(ago), f"{host}/{site}{j['externalPath']}", None))
             return jobs, len(data["jobPostings"]), data.get("total") or 0
         return get
-    facets = ask().get("facets") or []
-    lists = [one(land, *hit) for land, name in LANDS.items() if (hit := find(facets, name))]
-    if not lists:
-        raise LookupError("no filter for a country")
+    places, lists = list(values(ask().get("facets") or [])), []
+    if not places:
+        raise LookupError("no filter for places")
+    for land, name in LANDS.items():                             # the filter has another name at every company, and some have only cities
+        hits = [x for x in places if x[1] == name][:1] or [x for x in places if core.place(x[1]) == land.upper()]
+        for facet in dict.fromkeys(x[0] for x in hits):
+            lists.append(one(land, facet, list(dict.fromkeys(x[2] for x in hits if x[0] == facet))))
     return lists
 
 
