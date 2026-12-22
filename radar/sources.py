@@ -147,9 +147,9 @@ def whole(s):
 
 
 class Reading:
-    """What one board gave: `ids` of all open jobs, `new` = [(job, place, title, company, reason dropped, text)], `late` = ids to read again, `failed` = those of them with a broken text."""
+    """What one board gave: `ids` of all open jobs, `new` = [(job, place, title, company, reason dropped, text)], `late` = ids to read again, `failed` = those of them with a broken text, `refused` = the host asked for a break before all texts were read."""
     def __init__(self, board):
-        self.board, self.state, self.error, self.etags, self.ids, self.complete = board, "ok", "", {}, set(), False
+        self.board, self.state, self.error, self.etags, self.ids, self.complete, self.refused = board, "ok", "", {}, set(), False, False
         self.new, self.late, self.failed, self.outside, self.old = [], set(), {}, [], []
 
 
@@ -188,6 +188,7 @@ def read_board(p, board, etags, known, since="", again=(), stop=float("inf")):
                 r.new.append((j._replace(text=None), spot, title, firm, why, None if why else whole(full_text(j)[:40000])))
             except Paused:
                 r.late.add(j.id)
+                r.refused = True
             except Exception:                                    # one broken ad never stops the board
                 r.late.add(j.id)
                 r.failed[j.id] = (j._replace(text=None), spot, title, firm)

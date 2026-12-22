@@ -209,7 +209,7 @@ def workday(b):
     if not places:
         raise LookupError("no filter for places")
     for land, name in LANDS.items():                             # the filter has another name at every company, and some have only cities
-        hits = [x for x in places if x[1] == name][:1] or [x for x in places if core.place(x[1]) == land.upper()]
+        hits = [x for x in places if x[1] == name][:1] or [x for x in places if core.place(x[1]) == land.upper() and not re.search(r"\b(USA?|United States)\b", x[1])]        # Berlin in Maryland
         for facet in dict.fromkeys(x[0] for x in hits):
             lists.append(one(land, facet, list(dict.fromkeys(x[2] for x in hits if x[0] == facet))))
     return lists

@@ -1,7 +1,7 @@
 """Every reader of sites.py with a made-up answer. No network."""
-import json, time
+import json, time, types
 import pytest
-from radar import core, page, sites, sources
+from radar import core, page, run, sites, sources, state
 from test_all import AD, folder
 
 DAY = lambda n: sites.before(n)
@@ -125,7 +125,7 @@ def test_workday(web):
     jobs, _, whole = read("wd", "expedia")
     assert whole and len(jobs) == 46 and [j.date for j in jobs[:4]] == [DAY(0), DAY(1), DAY(5), DAY(31)] and {spot(j) for j in jobs[:45]} == {"DE"} and jobs[1].where == "Germany (2 Locations)" and spot(jobs[45]) == "DE"
     assert "Java" in sources.full_text(jobs[0]) and calls[-1] == "https://expedia.wd108.myworkdayjobs.com/wday/cxs/expedia/search/job/g/Engineer_JRg0"
-    old, cities = answer, {"facets": [{"facetParameter": "jobFamily", "values": [{"descriptor": "India", "id": "z"}]}, {"facetParameter": "locations", "values": [{"descriptor": x, "id": x} for x in ("Pune", "Oslo", "IN KA BANGALORE Office")]}]}
+    old, cities = answer, {"facets": [{"facetParameter": "jobFamily", "values": [{"descriptor": "India", "id": "z"}]}, {"facetParameter": "locations", "values": [{"descriptor": x, "id": x} for x in ("Pune", "Oslo", "IN KA BANGALORE Office", "(USA) MD BERLIN 1 STORE")]}]}
     asked.clear()
     web(lambda url, body: cities if body and not body["appliedFacets"] else asked.append(body["appliedFacets"]) or {"total": 0, "jobPostings": []})
     assert read("wd", "expedia")[0] == [] and asked == [{"locations": ["Pune", "IN KA BANGALORE Office"]}]          # only cities, and none in Germany
@@ -174,6 +174,34 @@ def test_a_long_list_gets_further_every_time(web, folder, monkeypatch):
         assert (r.state, r.complete) == ("ok", False) and 3 <= len(r.new) <= 6 and r.late
         seen |= {j.id for j, *_ in r.new}
     assert len(seen) >= 9
+
+
+def test_a_few_missing_texts_do_not_load_all_pages_again(web, folder):
+    """The next search begins at the first page again: after a refusal or for a few texts it must not come at once."""
+    row = lambda i: {"id": i, "name": "Backend Engineer", "locations": ["Pune, India"], "standardizedLocations": ["Pune, MH, IN"], "postedTs": 1797897600}
+    asked = []
+
+    def answer(url, _):
+        if "details" not in url:
+            return {"data": {"count": 5, "positions": [row(i) for i in range(5)]}}
+        asked.append(url)
+        if len(asked) > 2:
+            raise sources.Paused
+        return {"data": {"jobDescription": "Java"}}
+    web(answer)
+    r = sources.read_board(core.profile(core.read_kit(folder)), sources.Board("ef", "infineon-in", "X", "major", "-"), {}, set())
+    assert (r.state, r.refused, len(r.new), len(r.late)) == ("ok", True, 2, 3)
+
+    class Memory:
+        seen, save_seen = staticmethod(lambda *_: {}), staticmethod(lambda *_: None)
+
+    def minutes(name, late, refused):
+        me, x = types.SimpleNamespace(boards={}, st=Memory(), status={}, jobs={}, cfg={"due_minutes": {"am": 30, "ef": 60, "gh": 15}, "keep_days": {"ids_of_closed_jobs": 60}}), sources.Reading(None)
+        x.late, x.refused = set(range(late)), refused
+        run.Run.absorb(me, name, False, x)
+        at = me.boards[name]["next"]
+        return at and round(-60 * state.age(at))
+    assert [minutes(*x) for x in (("ef/a", 0, False), ("ef/a", 1, False), ("ef/a", 40, False), ("ef/a", 40, True), ("am/a", 40, True), ("am/a", 1, False), ("gh/a", 1, False))] == [60, 60, "", 60, 60, 30, ""]
 
 
 def test_no_time_left_is_no_error(web, folder):

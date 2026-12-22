@@ -291,9 +291,12 @@ class Run:
         for k in ("trouble", "error"):
             b.pop(k, None)
         late = bool(r.late)                                      # keep no new ETag: the next answer would be "not changed" and the job lost
-        b.update(bad=0, read=b.get("read") or t, next="" if late else stamp(state.now() + datetime.timedelta(minutes=self.cfg["due_minutes"][name[:2]])))
+        paged, refused = name[:2] in sources.sites.PAGES, r.refused and name[:2] in sources.sites.PAGES
+        at_once = late and not (paged and (refused or len(r.late) < 10))       # all pages again, only for a few texts or right after a refusal: that can wait
+        wait = max(self.cfg["due_minutes"][name[:2]], 60 if refused else 0)
+        b.update(bad=0, read=b.get("read") or t, next="" if at_once else stamp(state.now() + datetime.timedelta(minutes=wait)))
         if r.state == "ok":
-            unsure = (name[:2] == "sr" or name[:2] in sources.sites.PAGES) and r.complete and any(s[1] == "1" for s in seen.values())       # the next reading must be complete too
+            unsure = (name[:2] == "sr" or paged) and r.complete and any(s[1] == "1" for s in seen.values())       # the next reading must be complete too
             b["etags"] = {} if late or unsure else r.etags
             if full and not late:
                 b["full"] = t
