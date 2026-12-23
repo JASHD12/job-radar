@@ -62,3 +62,5 @@ pe all DE 360t=360T alphapet-ventures=Pets_Premium appliedai=appliedAI asseco-so
 rc all DE distribusion=Distribusion eleqtron=eleQtron epilot gridscale makersitegmbh=Makersite quantumsystemsgmbh=Quantum-Systems technicaengineeringgmbh=Technica_Engineering tytantechnologiesgmbh=TYTAN_Technologies zoi=Zoi
 rc all - allyourbi=All_Your_BI scholarshipowl=ScholarshipOwl televic=Televic
 xf all - blocks=Blocks heydata=heyData mangopay=Mangopay paysend=Paysend spacelift=Spacelift stillfrontgroup=Stillfront viragames=Vira_Games volue=Volue
+# ---- a job board with jobs of many companies ----
+an europe - arbeitnow

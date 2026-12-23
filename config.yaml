@@ -1,5 +1,5 @@
 # Fixed in the code, a change here does nothing: places DE, IN, EU (remote and open to Europe), the group europe without IN, limits of the kit check
-due_minutes: {gh: 15, as: 15, lv: 15, sr: 15, wd: 90, or: 30, am: 30, le: 30, ap: 60, ef: 60, pe: 60, rc: 60, wk: 60, xf: 120}
+due_minutes: {gh: 15, as: 15, lv: 15, sr: 15, wd: 90, or: 30, am: 30, le: 30, ap: 60, ef: 60, pe: 60, rc: 60, wk: 60, xf: 120, an: 60}
 full_hours: {sr: 6}                    # all pages of a board after so many hours, the others 24: only then closed jobs are noticed
 seconds: {boards: 90, judge_again: 30, ai: 60}
 first: {days: 30, list: 40, ai: 60}

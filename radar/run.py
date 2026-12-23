@@ -275,7 +275,7 @@ class Run:
                     if len(s[1]) == 10 and f"{name}/{i}" in self.jobs:
                         self.jobs[f"{name}/{i}"]["gone"] = s[1]
             limit = str((state.now() - datetime.timedelta(days=self.cfg["keep_days"]["ids_of_closed_jobs"])).date())
-            half_year = str((state.now() - datetime.timedelta(days=180)).date())
+            half_year = str((state.now() - datetime.timedelta(days=sources.INDEXES.get(name[:2], 180))).date())
             seen = {i: s for i, s in seen.items() if not (len(s[1]) == 10 and s[1] < limit or i not in r.ids and s[0] < half_year)}
             self.st.save_seen(*name.split("/", 1), seen)
             if r.complete and b.get("jobs", 0) >= 10 and len(r.ids) < 0.3 * b["jobs"]:

@@ -7,7 +7,8 @@ from .core import clean, place, strings, title_out, vague
 Job = collections.namedtuple("Job", "system board id company title where country date url text kind", defaults=[""])
 Board = collections.namedtuple("Board", "system token name group home")
 NOT_FULL = re.compile(r"(?i)\b(intern(?:ship)?|contract(?:or)?|part[\s_-]?time|temporary|freelance\w*|apprentic\w*|working student)\b")   # for Job.kind
-SPACING = {"gh": 0.13, "as": 0.2, "lv": 1.0, "sr": 0.17, "pe": 0.4, "xf": 1.0, "rc": 1.0, "wk": 1.0, "le": 1.0, "wd": 3.0, "or": 1.0, "ef": 1.5, "am": 3.0, "ap": 1.0}        # seconds between two calls to one host
+SPACING = {"gh": 0.13, "as": 0.2, "lv": 1.0, "sr": 0.17, "pe": 0.4, "xf": 1.0, "rc": 1.0, "wk": 1.0, "le": 1.0, "wd": 3.0, "or": 1.0, "ef": 1.5, "am": 3.0, "ap": 1.0, "an": 1.0}        # seconds between two calls to one host
+INDEXES = {"an": 10}                                   # lists with jobs of many companies -> days to remember a job that is not in the answer any more
 ONE_HOST = {"gh", "as", "lv", "sr", "le", "pe", "wk"}                              # all companies of these systems share one host
 PAGE = 100                                                       # SmartRecruiters
 _lock, _next, paused = threading.Lock(), collections.defaultdict(float), {}
@@ -177,11 +178,16 @@ def read_board(p, board, etags, known, since="", again=(), stop=float("inf")):
                     if not spot:
                         r.outside.append(j.id)                   # its page was read: do not read it again in every run
                 if not spot or spot == "IN" and board.group == "europe":         # outsourcing firms count only in Germany and remote in Europe
+                    if board.system in INDEXES:
+                        r.outside.append(j.id)                   # noted as seen, or every search would take all pages again
                     continue
                 if j.date and j.date < since:
                     r.old.append(j.id)
                     continue
                 why = title_out(p, title, firm) or ("contract" if NOT_FULL.search(core.FULL.sub(" ", j.kind)) else None)
+                if why and board.system in INDEXES:
+                    r.outside.append(j.id)                       # thousands of other jobs are not worth keeping
+                    continue
                 if not why and time.time() > stop:
                     r.late.add(j.id)
                     continue

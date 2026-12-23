@@ -1,6 +1,6 @@
 """Readers for more job systems and for company sites with an open list. sources.py uses them.
 XML or JSON in one file: Personio pe, feeds xf, Recruitee rc, Workable wk, Lever in Europe le. In pages: Workday wd, Oracle or, Eightfold ef, Amazon am, Apple ap."""
-import datetime, email.utils, json, re, time, xml.etree.ElementTree as ET
+import datetime, email.utils, hashlib, itertools, json, re, time, xml.etree.ElementTree as ET
 from urllib.parse import urlsplit
 from . import core, sources
 
@@ -115,7 +115,7 @@ def turn(get, known, stop):
                 return jobs, False                               # the newest part is better than nothing
             raise Cut
         page, rows, n = get(start)
-        total = total if start else n                            # Workday gives the number only once
+        total = max(total, n) if start else n                    # Workday gives the number only once, arbeitnow.com says only that there is one more page
         jobs, start = jobs + page, start + rows
         if not rows or known and page and (page[-1].id in known or "" < page[-1].date < before(3)):
             break
@@ -237,7 +237,7 @@ def posting(x):
 
 def listing(system, b, known, stop):
     """All lists of one board. Half of the time is for the pages, the rest for the texts: so every search gets further."""
-    stop, got = time.time() + (stop - time.time()) / 2, []
+    stop, got = stop if system in ("am", "an") else time.time() + (stop - time.time()) / 2, []       # these bring the texts with the list
     for get in PAGES[system](b):
         try:
             got.append(turn(get, known, stop))
@@ -248,7 +248,7 @@ def listing(system, b, known, stop):
     jobs = {}
     for j in (j for found, _ in got for j in found):
         jobs.setdefault(j.id, j)
-    return list(jobs.values()), all(whole for _, whole in got)
+    return list(jobs.values()), system != "an" and all(whole for _, whole in got)                          # an: its list ends after seven days, so a missing job can still be open
 
 
 def line(system, token):
@@ -274,8 +274,26 @@ def full_text(j):
     return "\n".join(f"<h3>{name}</h3>\n{x.get(field) or ''}" for name, field in (("", "jobSummary"), ("", "description"), ("Minimum qualifications", "minimumQualifications"), ("Preferred qualifications", "preferredQualifications")))
 
 
+# ---- lists with jobs of many companies: sources.INDEXES ----
+RECRUITERS = re.compile(r"(?i)^\W*(?:jobgether|clera|onhires|weekday|toogeza|progress partners|distro|smart working solutions|remote people|hire ?hangar|clanx|pavago|avomind|gramian|turing|cynet (?:corp|systems))\b")
+short = lambda name: hashlib.sha1(name.encode()).hexdigest()[:12]                                          # their names are long, and thousands are remembered
+
+
+def arbeitnow(b):
+    """The free API of arbeitnow.com: the jobs of the last seven days, the newest first."""
+    number = itertools.count(1)
+
+    def get(start):
+        data = sources.call("an", f"https://www.arbeitnow.com/api/job-board-api?page={next(number)}")[0]
+        rows = data["data"]
+        jobs = [sources.Job("an", b, short(j["slug"]), j["company_name"], j["title"], j["location"] + (" ; Remote" if j.get("remote") else ""), "", time.strftime("%Y-%m-%d", time.gmtime(j["created_at"])),
+                            j["url"], j["description"], " ".join(j.get("job_types") or [])) for j in rows if not RECRUITERS.search(j["company_name"])]
+        return jobs, len(rows), start + len(rows) + bool(data["links"].get("next"))
+    return [get]
+
+
 FILES = {"pe": personio, "xf": feed, "rc": recruitee, "wk": workable, "le": lever}
-PAGES = {"wd": workday, "or": oracle, "ef": eightfold, "am": amazon, "ap": apple}
+PAGES = {"wd": workday, "or": oracle, "ef": eightfold, "am": amazon, "ap": apple, "an": arbeitnow}
 XML = {"pe", "xf"}
 
 

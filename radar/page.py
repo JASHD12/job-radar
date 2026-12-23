@@ -1,6 +1,6 @@
 """The list for the website. docs/app.js opens it with the password; the format of the lock is in vault.py."""
 import collections, json
-from . import letter
+from . import letter, sources
 from .mail import line
 from .match import Match
 from .state import age, stamp
@@ -22,9 +22,19 @@ def shown(run):
     """-> [(key, record)], best first, one entry per job, also when it is open in several cities or languages"""
     if not run.p:
         return []
-    market = [r for r in run.jobs.values() if r["first"][:10] < stamp()[:10]] or run.jobs.values()             # the points stay the same all day
+    from .run import plain                                       # run.py loads this file first
+    copy, firms = lambda k: k[:2] in sources.INDEXES, {}
+    for k in sorted(run.jobs, key=lambda k: (copy(k), k)):
+        firms.setdefault(plain(run.jobs[k]["c"]), run.jobs[k]["c"])                                        # "Acorn SE" in such a list is "Acorn" on ours
+    own = [r for k, r in run.jobs.items() if not copy(k)]
+    known = {run.group(r) for r in own}
+    market = [r for r in own if r["first"][:10] < stamp()[:10]] or own                                     # the points stay the same all day, and copies do not move them
     m, groups, match, best = run.cfg["mail"], collections.defaultdict(list), Match(run.p, market), {}
     for k, r in run.jobs.items():
+        if copy(k):
+            r = {**r, "c": firms[plain(r["c"])]}
+            if run.group(r) in known or k[:2] == "an" and age(r["first"]) > 24 * 14:
+                continue                                         # the company's own board knows better, also when the job is closed
         if r.get("v") in ORDER and not r.get("out") and not r.get("gone") and f"{r['s']}/{r['b']}" in run.list and age(r["first"]) <= 24 * run.cfg["page"]["days"]:
             if r["v"] == "good fit" or r["score"] >= m["daily_min_score"] or r["why"] == ["no text"]:
                 n, near = match.points(r)

@@ -242,3 +242,43 @@ def test_workday_counts_per_cluster(monkeypatch):
             sources.call("wd", f"https://{host}.myworkdayjobs.com/x", body={"limit": 20})
     assert len(asked) == 2 and list(sources.paused) == ["wd5.myworkdayjobs.com"]                                 # b was not asked any more
     assert [sites.line(*x) for x in (("wd", "expedia"), ("wd", "postman"), ("wd", "salesforce"), ("gh", "x"))] == ["wd wd108", "wd wd108", "wd wd12", "gh"]
+
+
+def test_arbeitnow(web, folder):
+    now = int(time.time())
+    row = lambda n, title, where="Berlin", company="Acorn GmbH", text=AD: {"slug": f"a-long-name-{n}", "title": title, "company_name": company, "location": where, "remote": False, "url": f"https://www.arbeitnow.com/jobs/{n}",
+                                                                          "description": text, "job_types": [], "created_at": now - n}
+    pages = {"1": [row(1, "Backend Engineer"), row(2, "Backend Engineer", company="Jobgether"), row(3, "Backend Engineer", "Wien"), row(4, "Koch")], "2": [row(5, "Data Engineer"), row(6, "Fahrer")]}
+    calls = web(lambda url, _: {"data": pages[url[-1]], "links": {"next": "x" if url[-1] == "1" else None}})
+    p, board = core.profile(core.read_kit(folder)), sources.Board("an", "arbeitnow", "", "europe", "-")
+    r = sources.read_board(p, board, {}, set())
+    assert [(spot, title, firm) for _, spot, title, firm, *_ in r.new] == [("DE", "Backend Engineer", "Acorn GmbH"), ("DE", "Data Engineer", "Acorn GmbH")] and "Python" in r.new[0][5]
+    assert len(calls) == 2 and not r.complete and len(r.ids) == 5 and len(r.outside) == 3            # other places and other kinds of jobs are only noted as seen
+    calls.clear()
+    pages["1"].insert(0, row(0, "Cloud Engineer"))
+    r = sources.read_board(p, board, {"no tag": ""}, r.ids)
+    assert [title for _, _, title, *_ in r.new] == ["Cloud Engineer"] and len(calls) == 1             # all others are known: no second page
+
+
+def test_ids_of_a_job_board_are_forgotten_soon():
+    day = lambda n: str((state.now() - run.datetime.timedelta(days=n)).date())
+    kept = {}
+    for name in ("an/a", "gh/a"):
+        st = types.SimpleNamespace(seen=lambda *_: {"new": [day(3), ""], "old": [day(20), ""]}, save_seen=lambda s, b, seen: kept.update({s: set(seen)}))
+        me, x = types.SimpleNamespace(boards={}, st=st, status={}, jobs={}, cfg={"due_minutes": {"an": 60, "gh": 15}, "keep_days": {"ids_of_closed_jobs": 60}}), sources.Reading(None)
+        run.Run.absorb(me, name, False, x)
+    assert kept == {"an": {"new"}, "gh": {"new", "old"}}
+
+
+def test_the_company_knows_its_jobs_better_than_a_job_board(folder):
+    p, days = core.profile(core.read_kit(folder)), lambda n: state.stamp(state.now() - run.datetime.timedelta(days=n))
+    job = {"t": "Backend Engineer", "w": "DE", "v": "good fit", "score": 50, "why": [], "has": [], "miss": [], "first": days(1), "where": "Berlin", "u": "https://example.com"}
+
+    def titles(*rows):
+        jobs = {f"{s}/b/{n}": {**job, "s": s, "b": "b", "id": str(n), "c": c, **more} for n, (s, c, more) in enumerate(rows)}
+        me = types.SimpleNamespace(p=p, cfg={"mail": {"daily_min_score": 30}, "page": {"days": 30}}, jobs=jobs, list={"gh/b", "an/b"}, group=lambda r: "|".join(core.same_job(r["w"], r["c"], r["t"])))
+        return sorted((r["s"], r["c"], r["t"]) for _, r in page.shown(me))
+    assert titles(("an", "Acorn SE", {}), ("gh", "Acorn", {})) == [("gh", "Acorn", "Backend Engineer")]
+    assert titles(("an", "Acorn SE", {}), ("gh", "Acorn", {"gone": "2026-01-01"})) == []           # closed at the company: closed everywhere
+    assert titles(("an", "Acorn SE", {"t": "Data Engineer"}), ("gh", "Acorn", {})) == [("an", "Acorn", "Data Engineer"), ("gh", "Acorn", "Backend Engineer")]
+    assert titles(("an", "Birch AG", {"first": days(15)}), ("gh", "Acorn", {"first": days(15)})) == [("gh", "Acorn", "Backend Engineer")]       # nobody says when the first one was closed
