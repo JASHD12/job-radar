@@ -11,7 +11,7 @@ ORDER = {"good fit": 0, "gap": 1, "unsure": 2}
 TITLE = {"title": "the title is no software, data or AI work", "student": "student job", "contract": "contract or part-time job", "other technology": "the title names a technology that is not in your kit",
          "spoken language": "the title asks for a language"}      # reasons of core.title_out()
 READER = {"gh": "Greenhouse", "as": "Ashby", "lv": "Lever", "le": "Lever", "wd": "Workday", "or": "Oracle", "ef": "Eightfold", "pe": "Personio", "rc": "Recruitee", "wk": "Workable",
-          "xf": "its own feed", "am": "its own site", "ap": "its own site", "an": "arbeitnow.com", "fh": "freehire.me"}
+          "xf": "its own feed", "am": "its own site", "ap": "its own site", "an": "arbeitnow.com", "fh": "freehire.me", "sm": "its own site"}
 BOARD = {"gh": "https://job-boards.greenhouse.io/{}", "as": "https://jobs.ashbyhq.com/{}", "lv": "https://jobs.lever.co/{}", "le": "https://jobs.eu.lever.co/{}",
          "pe": "https://{}.jobs.personio.de", "rc": "https://{}.recruitee.com", "wk": "https://apply.workable.com/{}"}
 

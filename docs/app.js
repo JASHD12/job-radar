@@ -17,7 +17,7 @@ const store = {
   set(name, value) { try { localStorage.setItem(`job-radar.${name}`, JSON.stringify(value)); } catch { /* private window */ } },
 };
 let marks = store.get("marks", {});
-const kept = store.get("picked", {}), picked = {where: new Set(kept.where), verdict: new Set(kept.verdict), mark: "open", sort: kept.sort === "date" ? "date" : "best"};
+const kept = store.get("picked", {}), picked = {where: new Set((kept.where ?? []).filter(w => w in PLACES)), verdict: new Set(kept.verdict), mark: "open", sort: kept.sort === "date" ? "date" : "best"};
 const keepPicked = () => store.set("picked", {where: [...picked.where], verdict: [...picked.verdict], sort: picked.sort});
 
 function keyStore(mode, work) {

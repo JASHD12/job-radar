@@ -25,7 +25,7 @@ lv all - sonarsource=Sonar octoenergy=Octopus_Energy mendix=Mendix pigment=Pigme
 lv all - palantir=Palantir veeva=Veeva insiderone=Insider_One zeta=Zeta nium=Nium saviynt=Saviynt jumpcloud=JumpCloud coupa=Coupa mindtickle=Mindtickle gohighlevel=HighLevel sysdig=Sysdig
 lv all IN paytm=Paytm paytmpayments=Paytm meesho=Meesho cred=CRED
 # SmartRecruiters is left alone: robots.txt of its API refuses every program but LinkedIn's, and its API policy prohibits systematic reading (23 December 2026)
-# ---- the systems of sites.py. Host names of xf, wd, or and ef stand there ----
+# ---- the systems of sites.py. Host names of xf, wd, or, ef and sm stand there ----
 pe all DE personio=Personio 1komma5grad=1KOMMA5° everphone=Everphone merantix=Merantix merantix-momentum=Merantix_Momentum cloover=Cloover tawo-gmbh=TAWO liveeo-gmbh=LiveEO mercanis=Mercanis q-ant-gmbh=Q.ANT rulemapping=Rulemapping carbmee=carbmee flex-capital-management-gmbh=FLEX_Capital baupal-gmbh=baupal green-fusion=Green_Fusion semron=SEMRON real-digital=Kaufland_e-commerce legalhero=Legal_Hero pair=PAIR_Finance polarise=Polarise spread-gmbh=SPREAD traide-ai=traide_AI juna-ai=juna.ai kugu=KUGU workist-gmbh=Workist vivid=Vivid 7learnings=7Learnings studysmarter=StudySmarter miles-mobility=MILES reverion=Reverion unternehmertum=UnternehmerTUM planqc-gmbh=planqc autarcenergy=autarc exmox-gmbh=exmox metergrid
 pe all DE cylib-gmbh=cylib filics=FILICS magazino=Magazino ottonova terralayr capmo=Capmo entrix=Entrix wandelbots=Wandelbots adsquare userlane=Userlane getquin verivox=Verivox auxmoney-gmbh=auxmoney accure=ACCURE demodesk-gmbh=Demodesk smartbroker=Smartbroker wire-1=Wire kipu-quantum=Kipu_Quantum node-energy=node.energy octonomy-ai=octonomy climedo=Climedo twaice=TWAICE banxware=Banxware gemesys=GEMESYS gridx=gridX reflex-aerospace-gmbh=Reflex_Aerospace topi
 pe all DE docuware=DocuWare matrix42=Matrix42 westwing=Westwing tngtech=TNG codecentric qaware=QAware audi-business-innovation-gmbh=Audi_Business_Innovation eurowings-digital=Eurowings_Digital
@@ -68,3 +68,10 @@ xf all - 73strings=73_Strings atlasconsolidatedpteltd=HugoHub elsa=ELSA
 # ---- lists with jobs of many companies ----
 an europe - arbeitnow
 fh all - de-software de-web de-cloud de-data in-software in-web in-cloud in-data eu-software eu-web eu-cloud eu-data
+# read once on December 23, 2026
+gh all - robinhood=Robinhood waymo=Waymo isomorphiclabs=Isomorphic_Labs braze=Braze affirm=Affirm monzo=Monzo graphcore=Graphcore dataiku=Dataiku catawiki=Catawiki algolia=Algolia janestreet=Jane_Street epicgames=Epic_Games flowtraders=Flow_Traders tripadvisor=Tripadvisor
+gh all DE moia=MOIA
+as all - baseten=Baseten modal=Modal airwallex=Airwallex linear=Linear decagon=Decagon writer=Writer granola=Granola
+rc all - bunq channable=Channable
+pe all DE tanso=Tanso
+sm all DE aboutyou=ABOUT_YOU

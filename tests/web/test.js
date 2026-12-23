@@ -61,6 +61,7 @@ async function main(b) {
   const mixed = await dates(); await p.click("#sort >> text=Newest first"); const sorted = await dates();
   ok("newest first", !falls(mixed) && falls(sorted) && sorted[0] === +today && await p.locator("#jobs h2").count() === 0 && (await p.innerText("#count")) === "70 jobs, newest posting first");
   await p.screenshot({path: shots + "/newest.png"}); await p.reload(); await p.waitForSelector("#jobs .job"); ok("the order stays after a reload", falls(await dates()) && await p.locator('#sort [aria-pressed="true"]').innerText() === "Newest first");
+  await p.evaluate(() => localStorage.setItem("job-radar.picked", '{"where":["XX"],"sort":"date"}')); await p.reload(); await p.waitForSelector("#jobs .job"); ok("a filter of another version hides nothing", await number(p) === 70);
   await p.click("#sort >> text=Best first"); ok("back to best first", await p.locator("#jobs h2").count() === 2);
   await p.click("#where >> text=India"); const n = await number(p); ok("filter place", n > 0 && n < 70);
   await p.click("#verdict >> text=Small gap"); const both = await number(p); ok("both filters", both < n);

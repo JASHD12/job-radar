@@ -58,7 +58,7 @@ for company, ads in saved.items():                               # the kit witho
         places[name] += [(bisect.bisect_left(line, f(r, m)) + bisect.bisect_right(line, f(r, m))) / 2 / len(line) for r, _ in ads]
 print(f"{len(jobs)} jobs of 30 days, {len(page)} on the page, {len(places['match'])} saved ads")
 for name, x in places.items():
-    print(f"{name:10} mean place {sum(x) / len(x):.2f} (1 = top) | in the best tenth {sum(v >= 0.9 for v in x) / len(x):.0%} | in the best third {sum(v >= 0.667 for v in x) / len(x):.0%}")
+    print(f"{name:10} mean place {sum(x) / len(x):.3f} (1 = top) | in the best tenth {sum(v >= 0.9 for v in x) / len(x):.1%} | in the best third {sum(v >= 0.667 for v in x) / len(x):.1%}")
 for r in page:
     r["m"], r["near"] = now.points(r)
 for n, r in enumerate(sorted(page, key=lambda r: (-r["m"], r["t"]))[:50], 1):

@@ -368,3 +368,15 @@ def test_companies_and_their_hidden_jobs(folder):
     assert [(x[0], x[3]) for x in acorn["hidden"]] == [("Data Engineer", "8+ years"), ("ML Engineer", "few of your skills"), ("Koch", page.TITLE["title"])]
     assert (birch["name"], birch["open"], birch["page"], birch["via"], birch["where"]) == ("Birch AG", 1, 1, ["freehire.me"], ["IN"])
     assert cedar["trouble"].startswith("cannot be read since") and cedar["open"] == 0 and elm["via"] == ["freehire.me"]
+
+
+def test_sitemap(web, folder):
+    top, names = "https://corporate.aboutyou.de/en/career", ("about-you-se-co-kg-senior-ai-engineer-recommendations-all-genders-hamburg-or-berlin-germany", "data-engineer-all-genders-hamburg-germany", "buyer-all-genders-hamburg-germany")
+    files = {"en.xml": "<urlset>" + "".join(f"<url><loc>{top}/{x}</loc><lastmod>2026-12-23</lastmod></url>" for x in ("benefits", *(f"jobs/{n}" for n in names))) + "</urlset>"}
+    page = f"<html><script>Fluent German required</script><nav>Fluent German required</nav><main><style>x</style><p>{AD}</p></main></html>"
+    calls = web(lambda url, _: files.get(url.rpartition("/")[2], page).encode())
+    r = sources.read_board(core.profile(core.read_kit(folder)), sources.Board("sm", "aboutyou", "ABOUT YOU", "all", "DE"), {}, set())
+    a, b, buyer = r.new
+    assert (a[0].where, a[0].date, a[0].url) == ("Hamburg or Berlin Germany", "", f"{top}/jobs/{names[0]}") and a[1:4] == ("DE", "Senior AI Engineer Recommendations", "ABOUT YOU")
+    assert b[1:3] == ("DE", "Data Engineer") and buyer[4] == "title" and r.complete and len(r.ids) == 3
+    assert "Python" in a[5] and "German" not in a[5] and calls[-1] != f"{top}/jobs/{names[2]}"              # only the job itself, and no page for a title that does not fit

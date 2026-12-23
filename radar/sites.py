@@ -1,5 +1,5 @@
 """Readers for more job systems and for company sites with an open list. sources.py uses them.
-XML or JSON in one file: Personio pe, feeds xf, Recruitee rc, Workable wk, Lever in Europe le. In pages: Workday wd, Oracle or, Eightfold ef, Amazon am, Apple ap."""
+XML or JSON in one file: Personio pe, feeds xf, Recruitee rc, Workable wk, Lever in Europe le. In pages: Workday wd, Oracle or, Eightfold ef, Amazon am, Apple ap. Job pages named in a sitemap: sm."""
 import datetime, email.utils, hashlib, itertools, json, pathlib, re, time, xml.etree.ElementTree as ET
 from urllib.parse import urlencode, urlsplit
 from . import core, sources
@@ -14,6 +14,7 @@ FEEDS = {"google": "https://www.google.com/about/careers/applications/jobs/feed.
             "adidas": "jobs.adidas-group.com", "dlr": "jobs.dlr.de", "basf": "basf.jobs", "boehringer": "jobs.boehringer-ingelheim.com", "rwe": "jobs.rwe.com"}.items()}}
 # Only companies whose cluster answers. wd1, wd3, wd5 and wd504 refused four searches in a row (429, December 22, 2026): left alone
 WORKDAY = dict(x.split("=") for x in """salesforce=salesforce.wd12/External_Career_Site expedia=expedia.wd108/search postman=postman.wd108/careers jiostar=jiostar.wd102/JioStar""".split())
+SITEMAPS = {"aboutyou": ("https://corporate.aboutyou.de/__sitemap__/en.xml", "/en/career/jobs/")}
 ORACLE = {"oracle": ("eeho.fa.us2.oraclecloud.com", "CX_45001"), "uber": ("iaziqy.fa.ocs.oraclecloud.com", "UberCareers"),
           "amex": ("egug.fa.us2.oraclecloud.com", "CX_1"), "dell": ("enterpriseplatform.dell.com", "CX_1001")}
 EIGHTFOLD = {"infineon": ("jobs.infineon.com", "infineon.com"), "morganstanley": ("morganstanley.eightfold.ai", "morganstanley.com"),
@@ -228,6 +229,20 @@ def apple(b):
     return [one("de"), one("in")]
 
 
+def sitemap(b):
+    """A company site that names every job page in its sitemap. Title and place stand in the address, the text on the page. All dates there are the day of the reading: not used."""
+    url, path = SITEMAPS[b]
+
+    def get(start):
+        jobs = []
+        for link in re.findall(rf"<loc>\s*(https://[^<\s]*{re.escape(path)}[^<\s]+)", sources.call("sm", url, raw=True)[0].decode("utf-8", "replace")):
+            title, _, where = link.rpartition("/")[2].removeprefix("about-you-se-co-kg-").partition("-all-genders")
+            title = " ".join(w.upper() if w in ("ai", "ml", "qa", "it", "sap", "erp", "crm", "b2b") else w.capitalize() for w in title.split("-"))
+            jobs.append(sources.Job("sm", b, short(link), b, title, where.replace("-", " ").strip().title().replace(" Or ", " or "), "", "", link, None))
+        return jobs, len(jobs), len(jobs)
+    return [get]
+
+
 def posting(x):
     """The job inside the data of an Apple page."""
     if isinstance(x, dict) and isinstance(x.get("minimumQualifications"), str):
@@ -269,7 +284,10 @@ def full_text(j):
     if j.system == "ef":
         host, domain = EIGHTFOLD[j.board.rpartition("-")[0]]
         return sources.call("ef", f"https://{host}/api/pcsx/position_details?position_id={j.id}&domain={domain}&hl=en")[0]["data"]["jobDescription"]
-    page = sources.call("ap", j.url, raw=True)[0].decode("utf-8", "replace")
+    page = sources.call(j.system, j.url, raw=True)[0].decode("utf-8", "replace")
+    if j.system == "sm":
+        page = re.sub(r"(?s)<(script|style|svg)\b.*?</\1>", " ", page)
+        return (re.search(r"(?s)<main\b.*?</main>", page) or [page])[0]
     x = posting(json.loads(json.loads(re.search(r'JSON\.parse\(("(?:\\.|[^"\\])*")\)', page)[1])))
     return "\n".join(f"<h3>{name}</h3>\n{x.get(field) or ''}" for name, field in (("", "jobSummary"), ("", "description"), ("Minimum qualifications", "minimumQualifications"), ("Preferred qualifications", "preferredQualifications")))
 
@@ -333,7 +351,7 @@ def arbeitnow(b):
 
 
 FILES = {"pe": personio, "xf": feed, "rc": recruitee, "wk": workable, "le": lever}
-PAGES = {"wd": workday, "or": oracle, "ef": eightfold, "am": amazon, "ap": apple, "an": arbeitnow, "fh": index}
+PAGES = {"wd": workday, "or": oracle, "ef": eightfold, "am": amazon, "ap": apple, "an": arbeitnow, "fh": index, "sm": sitemap}
 XML = {"pe", "xf"}
 
 
