@@ -1,7 +1,7 @@
 """One run: check the kit, read the boards that are due, judge new jobs, save, mail. The website shows what was saved."""
 import collections, concurrent.futures, datetime, hashlib, json, os, signal, threading, time, zoneinfo
 import yaml
-from . import core, health, kit, letter, mail, page, sources, state
+from . import core, health, kit, letter, mail, page, sites, sources, state
 from .state import State, age, stamp
 from .vault import Vault
 
@@ -110,6 +110,9 @@ class Run:
             self.st.write_json(name, value)
         self.st.write(page.NAME, page.text(self, [line_of(r, 0) for r in self.dropped()], self.problems(), rows), page.BLOCK)
         self.st.write(page.MORE, page.more(self, rows), page.BLOCK)
+        if age(self.run.get("companies") or "2000-01-01T00:00:00Z") > 3:            # a large file that nobody needs to the minute
+            self.run["companies"] = stamp()
+            self.st.write(page.FIRMS, page.companies(self, rows, sites.ours().values()), page.BLOCK)
         self.st.push()
 
     # ---- for lists and page ----

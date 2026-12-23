@@ -152,6 +152,7 @@ class World:
         shutil.copy(HERE.parent / "config.yaml", self.repo)
         (self.repo / "data").mkdir()
         (self.repo / "data/companies.txt").write_text("gh europe DE acme=Acme\ngh all - big=Big\n")
+        (self.repo / "data/index.txt").write_text("# head\nelm=Elm\n")
         (top / "box").mkdir()
         self.post("acme", 1, "Backend Engineer", "2026-12-20")
         self.post("acme", 2, "Sales Manager", "2026-12-20")

@@ -287,11 +287,16 @@ AREA = {"de": {"countries": "DE", "company_type_exclude": "outstaff,agency"}, "i
 WORK = {"software": "software_engineering,backend,frontend,fullstack,mobile", "cloud": "devops,sre,security,architecture,qa,embedded", "data": "data_engineering,data_science,data_analytics,ml_ai,ai_engineering"}
 
 
+def ours():
+    """slug at freehire.me -> our name for the company"""
+    return {s: name.replace("_", " ") for s, name in (x.split("=") for x in open(COMPANIES, encoding="utf-8").read().partition("\n")[2].split())}
+
+
 def index(b):
     """freehire.me: open jobs of many company portals. One board = one place and one kind of work, "de-data"."""
     land, _, work = b.partition("-")
-    ours = dict(x.split("=") for x in open(COMPANIES, encoding="utf-8").read().partition("\n")[2].split())
-    query = urlencode({**ASK, **AREA[land], "category": WORK[work], **({"company_slug": ",".join(ours)} if land == "in" else {})})
+    names = ours()
+    query = urlencode({**ASK, **AREA[land], "category": WORK[work], **({"company_slug": ",".join(names)} if land == "in" else {})})
 
     def get(start):
         data, jobs = sources.call("fh", f"{INDEX}?{query}&offset={start}")[0], []
@@ -303,7 +308,7 @@ def index(b):
                 continue                                                                                   # "eu": the other boards bring the jobs in Germany and India
             where = j.get("location") or ", ".join(j.get("cities") or [])
             sure = lands == {land} or land in lands and (core.vague(where) or re.search(rf"\b{land.upper()}\b", where))     # "Wroclaw" with Poland and Germany is not Germany
-            jobs.append(sources.Job("fh", b, short(j["public_slug"]), ours.get(j.get("company_slug"), j["company"]).replace("_", " "), j["title"], where, land if sure or land == "eu" and not lands else "",
+            jobs.append(sources.Job("fh", b, short(j["public_slug"]), names.get(j.get("company_slug"), j["company"]), j["title"], where, land if sure or land == "eu" and not lands else "",
                                     day(j.get("posted_at") or j.get("created_at")), j["apply_url"], j.get("description") or "", str((j.get("enrichment") or {}).get("employment_type") or "").replace("_", " ")))
         return jobs, len(data["data"]), data["meta"]["total"]
     return [get]

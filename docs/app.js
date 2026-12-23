@@ -218,6 +218,48 @@ function draw() {
   }
 }
 
+// ---- companies: loaded only when the section is opened ----
+let firms = null;
+function firmCard(f) {
+  const li = el("li"), d = el("details"), s = el("summary", `${f.name} `);
+  s.append(el("span", f.trouble || (f.open ? `${f.open} open, ${f.page} on your page` : "no open tech job found"), f.trouble ? "gaps" : "meta"));
+  d.append(s, labelled("Read through", f.via.join(", ")));
+  if (f.where.length) d.append(labelled("Places", f.where.map(w => PLACES[w]).join(", ")));
+  if (f.open) d.append(labelled("Ads in English that do not ask for German", String(f.english)));
+  if (safe(f.link)) { const p = el("p"); p.append(anchor("All jobs of this company", f.link)); d.append(p); }
+  if (f.hidden.length) {
+    const ul = el("ul"), more = f.open - f.page - f.hidden.length;
+    for (const [title, city, url, why] of f.hidden) {
+      const row = el("li");
+      row.append(safe(url) ? anchor(title, url) : title, `, ${city}. Hidden: ${why}`);
+      ul.append(row);
+    }
+    if (more > 0) ul.append(el("li", `and ${more} more`));
+    d.append(ul);
+  }
+  li.append(d);
+  return li;
+}
+function drawFirms() {
+  if (!firms) return;
+  const words = $("company").value.toLowerCase().split(/\s+/).filter(Boolean), has = text => words.every(w => text.toLowerCase().includes(w));
+  const named = firms.filter(f => has(f.name)), hits = [...named, ...firms.filter(f => !has(f.name) && f.hidden.some(h => has(`${f.name} ${h[0]}`)))];
+  $("company-count").textContent = !hits.length ? "Not on the list. Tell the agent who looks after Job Radar." : `${hits.length} ${hits.length === 1 ? "company" : "companies"}${hits.length > STEP ? `, the first ${STEP} are shown. Search for a name.` : ""}`;
+  $("company-list").replaceChildren(...hits.slice(0, STEP).map(firmCard));
+}
+async function loadFirms() {
+  if (!$("companies").open || firms) return;
+  $("company-count").textContent = "Loading…";
+  try {
+    const now = JSON.parse(await open("companies.page")).companies;
+    if (!key) return;                                            // locked in the meantime
+    firms = now;
+    drawFirms();
+  } catch (e) {
+    if (key) $("company-count").textContent = e instanceof NotThere ? "The list of companies comes with the next search." : "The list could not be loaded. Close and open this section to try again.";
+  }
+}
+
 async function status() {
   let text = list.kit ? `Kit from ${day(list.kit)}` : "No kit yet", late = false;
   try {
@@ -255,11 +297,12 @@ async function enter(k, remember) {
 }
 
 function lock() {
-  key = list = null;
+  key = list = firms = null;
   clearInterval(timer);
   $("jobs").replaceChildren(); $("held").replaceChildren(); $("count").textContent = $("status").textContent = $("ad-text").textContent = $("ad-title").textContent = "";
   for (const id of ["dropped", "boards"]) $(id).querySelector("ul").replaceChildren();
-  $("search").value = "";
+  $("search").value = $("company").value = $("company-count").textContent = "";
+  $("company-list").replaceChildren(); $("companies").open = false;
   $("gate").hidden = false; $("app").hidden = true; $("lock").hidden = true;
 }
 
@@ -277,6 +320,8 @@ $("unlock").addEventListener("submit", async event => {
   } catch (e) { lock(); $("problem").textContent = explain(e); }
 });
 $("lock").addEventListener("click", async () => { store.set("remember", false); lock(); await forgetKey(); $("password").focus(); });
+$("companies").addEventListener("toggle", loadFirms);
+$("company").addEventListener("input", drawFirms);
 $("search").addEventListener("input", () => { limit = STEP; draw(); });
 $("more").addEventListener("click", () => { limit += STEP; draw(); });
 $("ad-close").addEventListener("click", () => $("ad").close());

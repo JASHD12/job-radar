@@ -55,6 +55,14 @@ input[type=password], input[type=search] { width: 100%; min-height: 2.75rem; pad
 details { margin-top: 1.5rem; border-top: 1px solid var(--line); padding-top: .75rem; }
 summary { cursor: pointer; min-height: 2.25rem; }
 details li, details p { color: var(--soft); overflow-wrap: anywhere; }
+#company-count { margin: .75rem 0; }
+#company-list, #company-list ul { margin: 0; padding: 0; list-style: none; }
+#company-list details { margin: 0; padding: .375rem 0; }
+#company-list summary { color: var(--ink); font-weight: 600; }
+#company-list summary span { font-weight: 400; margin-left: .75rem; }
+#company-list p { margin: .25rem 0 0; }
+#company-list ul { padding: .25rem 0 .5rem 1rem; }
+#company-list ul li { margin-top: .375rem; }
 dialog { width: min(48rem, calc(100vw - 2rem)); max-height: 85vh; border: 1px solid var(--line); border-radius: .75rem; background: var(--card); color: var(--ink); padding: 1.25rem; }
 dialog[open] { display: flex; flex-direction: column; }
 dialog::backdrop { background: rgb(0 0 0 / .5); }

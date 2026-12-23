@@ -44,6 +44,12 @@
   <ol id="jobs"></ol>
   <button id="more" class="plain" type="button" hidden>Show more</button>
   <details><summary>What the number means</summary><p>0 to 100: how close the job is to the jobs you apply to. The title counts most, then the skills in the ad, then how well your kit proves them. A small gap costs 15 points, an unsure job 30. Every new kit changes the numbers by itself.</p></details>
+  <details id="companies"><summary>Companies: why is a job not on my page?</summary>
+    <p>Every company that is searched. The jobs here are open but hidden, each with its reason. The list is up to three hours old.</p>
+    <input id="company" type="search" placeholder="Search company or hidden job" aria-label="Search company">
+    <p id="company-count" aria-live="polite"></p>
+    <ul id="company-list"></ul>
+  </details>
   <details id="dropped" hidden><summary>Jobs dropped by their title</summary><p>Ten examples from the last week. If one was right for you, the title rules need a change.</p><ul></ul></details>
   <details id="boards" hidden><summary>Job boards with problems</summary><ul></ul></details>
 </main>

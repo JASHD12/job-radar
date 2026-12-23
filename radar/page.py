@@ -5,9 +5,15 @@ from .mail import line
 from .match import Match
 from .state import age, stamp
 
-NAME, MORE, BLOCK = "list.page", "more.page", 65536                                 # filled up to whole blocks: the size of the public file does not tell the number of jobs
+NAME, MORE, FIRMS, BLOCK = "list.page", "more.page", "companies.page", 65536                                 # filled up to whole blocks: the size of the public file does not tell the number of jobs
 FIT = {"strong": 0, None: 1, "possible": 1, "weak": 2}
 ORDER = {"good fit": 0, "gap": 1, "unsure": 2}
+TITLE = {"title": "the title is no software, data or AI work", "student": "student job", "contract": "contract or part-time job", "other technology": "the title names a technology that is not in your kit",
+         "spoken language": "the title asks for a language"}      # reasons of core.title_out()
+READER = {"gh": "Greenhouse", "as": "Ashby", "lv": "Lever", "le": "Lever", "sr": "SmartRecruiters", "wd": "Workday", "or": "Oracle", "ef": "Eightfold", "pe": "Personio", "rc": "Recruitee", "wk": "Workable",
+          "xf": "its own feed", "am": "its own site", "ap": "its own site", "an": "arbeitnow.com", "fh": "freehire.me"}
+BOARD = {"gh": "https://job-boards.greenhouse.io/{}", "as": "https://jobs.ashbyhq.com/{}", "lv": "https://jobs.lever.co/{}", "le": "https://jobs.eu.lever.co/{}", "sr": "https://careers.smartrecruiters.com/{}",
+         "pe": "https://{}.jobs.personio.de", "rc": "https://{}.recruitee.com", "wk": "https://apply.workable.com/{}"}
 
 
 def empty():
@@ -85,3 +91,45 @@ def text(run, dropped, boards, rows):
 def more(run, rows):
     """The jobs from lists of many companies, in a file of their own: they change once an hour, the others in every search"""
     return json.dumps({"jobs": [entry(run, k, r) for k, r in rows if k[:2] in sources.INDEXES]}, ensure_ascii=False, sort_keys=True)
+
+
+def companies(run, rows, asked=()):
+    """For the question "why is this job not on my page?": every company, how it is read, and why its open jobs are hidden.
+    asked: companies that we ask for at freehire.me, also without any job."""
+    from .run import plain
+    firms, groups, on_page = {}, {}, {run.group(r) for _, r in rows}
+    firm = lambda name: firms.setdefault(plain(name) or name, {"name": line(name, 60), "via": set(), "where": set(), "open": 0, "page": 0, "english": 0, "link": "", "trouble": "", "hidden": []})
+    copy = lambda k: k[:2] in sources.INDEXES
+    for n, b in run.list.items():
+        if not copy(n):
+            f, bad = firm(b.name or b.token), run.boards.get(n, {}).get("trouble")
+            f["via"].add(READER[b.system])
+            f["link"] = f["link"] or BOARD.get(b.system, "").format(b.token)
+            f["trouble"] = f["trouble"] or bad and f"cannot be read since {bad[:10]}" or ""
+    for name in asked:
+        firm(name)["via"].add(READER["fh"])
+    names = {}
+    for k in sorted(run.jobs, key=lambda k: (copy(k), k)):       # the company's own board first, then copies, as in shown()
+        r = run.jobs[k]
+        name = names.setdefault(plain(r["c"]), r["c"])
+        key = run.group({**r, "c": name} if copy(k) else r)
+        if key not in groups:
+            groups[key] = (k, name)
+        elif not r.get("gone") and run.jobs[groups[key][0]].get("gone") and not copy(k):
+            groups[key] = (k, name)                              # still open in another city
+    for key, (k, name) in groups.items():
+        r = run.jobs[k]
+        if r.get("gone") or f"{r['s']}/{r['b']}" not in run.list:
+            continue
+        f, why = firm(name), r.get("why") or []
+        f["via"].add(READER[r["s"]])
+        f["where"].add(r["w"])
+        f["open"] += 1
+        f["english"] += bool(r.get("v")) and not {"German required", "ad in German"} & set(why)
+        if key in on_page:
+            f["page"] += 1
+            continue
+        reason = TITLE.get(r["out"], r["out"]) if r.get("out") else ", ".join(why) or ("found over 30 days ago" if r.get("v") in ORDER and age(r["first"]) > 24 * run.cfg["page"]["days"] else "few of your skills")
+        f["hidden"].append((not r.get("v") or bool(r.get("out")), -(r.get("score") or 0), line(r["t"], 100), line(letter.city(r), 50), letter.link(r), line(reason, 120)))
+    out = [{**f, "via": sorted(f["via"]), "where": sorted(f["where"]), "hidden": [list(x[2:]) for x in sorted(f["hidden"])[:10]]} for f in firms.values()]
+    return json.dumps({"companies": sorted(out, key=lambda f: f["name"].lower())}, ensure_ascii=False, sort_keys=True)

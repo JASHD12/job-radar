@@ -311,3 +311,18 @@ def test_names_of_the_index():
     words = [x for line in open(sites.COMPANIES, encoding="utf-8") if not line.startswith("#") for x in line.split()]
     slugs = [x.partition("=")[0] for x in words]
     assert all(core.re.fullmatch(r"[a-z0-9-]+=\S+", x) for x in words) and len(slugs) == len(set(slugs)) > 300
+
+
+def test_companies_and_their_hidden_jobs(folder):
+    p, now = core.profile(core.read_kit(folder)), state.stamp()
+    job = {"t": "Backend Engineer", "w": "DE", "v": "good fit", "score": 50, "why": [], "has": [], "miss": [], "first": now, "where": "Berlin", "u": "https://example.com", "d": ""}
+    rows = [("gh/b/1", "Acorn", {}), ("gh/b/2", "Acorn", {"t": "Data Engineer", "v": "long shot", "why": ["8+ years"]}), ("gh/b/3", "Acorn", {"t": "Koch", "v": None, "out": "title"}), ("gh/b/4", "Acorn", {"t": "Cloud Engineer", "gone": "2026-01-01"}),
+            ("gh/b/5", "Acorn", {"t": "ML Engineer", "v": "unsure", "score": 3}), ("fh/x/1", "Acorn SE", {}), ("fh/x/2", "Acorn SE", {"t": "Cloud Engineer"}), ("fh/x/3", "Birch AG", {"w": "IN"})]
+    jobs = {k: {**job, "s": k[:2], "b": k.split("/")[1], "id": k[-1], "c": c, **more} for k, c, more in rows}
+    boards = {f"{s}/{b}": sources.Board(s, b, name, "all", "-") for s, b, name in (("gh", "b", "Acorn"), ("sr", "c", "Cedar"), ("fh", "x", ""))}
+    me = types.SimpleNamespace(p=p, cfg={"mail": {"daily_min_score": 30}, "page": {"days": 30}}, jobs=jobs, list=boards, boards={"sr/c": {"trouble": now}}, group=lambda r: "|".join(core.same_job(r["w"], r["c"], r["t"])))
+    acorn, birch, cedar, elm = json.loads(page.companies(me, page.shown(me), ["Elm"]))["companies"]
+    assert (acorn["open"], acorn["page"], acorn["english"], acorn["via"], acorn["link"]) == (4, 1, 3, ["Greenhouse"], "https://job-boards.greenhouse.io/b")      # the job closed at the company is not open in a copy
+    assert [(x[0], x[3]) for x in acorn["hidden"]] == [("Data Engineer", "8+ years"), ("ML Engineer", "few of your skills"), ("Koch", page.TITLE["title"])]
+    assert (birch["name"], birch["open"], birch["page"], birch["via"], birch["where"]) == ("Birch AG", 1, 1, ["freehire.me"], ["IN"])
+    assert cedar["trouble"].startswith("cannot be read since") and cedar["open"] == 0 and elm["via"] == ["freehire.me"]

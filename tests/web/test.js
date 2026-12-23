@@ -48,6 +48,14 @@ async function main(b) {
   ok("javascript link is no link", await p.locator('#jobs a[href^="javascript"]').count() === 0 && await p.locator("#jobs a.main").count() === 69);
   const second = p.locator("#jobs a", {hasText: "Open at Greenhouse"}); ok("second way to a posting", await second.count() === 1 && await second.getAttribute("href") === "https://job-boards.greenhouse.io/embed/job_app?for=x&token=id2");
   const city = p.locator("#jobs p a"); ok("second city has its own link", await city.count() === 1 && await city.innerText() === "Pune, India" && await city.getAttribute("href") === "https://example.com/70");
+  await p.click("#companies > summary"); await p.waitForSelector("#company-list > li"); ok("companies", (await p.innerText("#company-count")) === "8 companies");
+  const firm = p.locator("#company-list > li"); await p.fill("#company", "staff engineer"); ok("a hidden job finds its company", await firm.count() === 1); await firm.locator("summary").click();
+  const why = flat(await firm.innerText()); ok("reason of a hidden job " + why, /^Birch Example \d+ open, \d+ on your page Read through: Ashby/.test(why) && why.includes("Staff Engineer, ") && why.includes("Hidden: 8+ years") && why.includes("Hidden: the title is no software"));
+  ok("html in a hidden title stays text", await firm.locator("img").count() === 0 && await firm.locator('a[href^="javascript"]').count() === 0 && await firm.locator('a[href="https://example.com/80"]').count() === 1);
+  await p.fill("#company", "rowan"); ok("a board with problems says so", flat(await firm.innerText()).includes("cannot be read since"));
+  await p.fill("#company", "hazel"); ok("a company without a job", flat(await firm.innerText()).includes("no open tech job found"));
+  await p.fill("#company", "nobody"); ok("an unknown company", await firm.count() === 0 && (await p.innerText("#company-count")).startsWith("Not on the list")); await p.fill("#company", "");
+  await firm.first().locator("summary").click(); await p.locator("#companies").screenshot({path: shots + "/firms.png"}); await p.click("#companies > summary");
   const today = new Date(new Date().toDateString()), date = s => { const d = new Date(`${s} ${today.getFullYear()}`); if (d > today) d.setFullYear(d.getFullYear() - 1); return +d; };
   const dates = async () => (await jobs.evaluateAll(x => x.map(e => e.querySelector(".meta").textContent.match(/(?:posted|found) (\d+ \w+)/)[1]))).map(date), falls = d => d.every((x, i) => !i || x <= d[i - 1]);
   const mixed = await dates(); await p.click("#sort >> text=Newest first"); const sorted = await dates();

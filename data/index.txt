@@ -21,7 +21,7 @@ gokwik-commerce-solutions=GoKwik goldman-sachs=Goldman_Sachs hdpc-fa-us2-oraclec
 harmonic=Harmonic hero-motocorp=Hero_MotoCorp hilton=Hilton hitachi=Hitachi hitachi-energy=Hitachi_Energy hiver=Hiver honeywell=Honeywell honeywell-international=Honeywell
 honeywell-technologies=Honeywell houzz=Houzz hp=HP hewlett-packard-hp=HP hpe=HPE hewlett-packard-enterprise=HPE hsbc=HSBC apply-careers-hsbc-com=HSBC ibm=IBM ibs-software=IBS_Software icertis=Icertis
 icims=iCIMS idemia=IDEMIA idfcfirstbankcareers-phenompro-com=IDFC_First_Bank idfc-first-bank=IDFC_First_Bank imc-trading=IMC_Trading indigochart=IndiGo indrive=inDrive infor=Infor ing-hubs=ING
-inmobi=InMobi innovaccer-analytics=Innovaccer intel=Intel intuit=Intuit itilite=itilite johnson-johnson=J&J jabil=Jabil jefferies=Jefferies jones-lang-lasalle-jll=JLL johnson-controls=Johnson_Controls
+inmobi=InMobi innovaccer-analytics=Innovaccer intel=Intel intuit=Intuit itilite=itilite johnson-johnson=Johnson_&_Johnson jabil=Jabil jefferies=Jefferies jones-lang-lasalle-jll=JLL johnson-controls=Johnson_Controls
 jp-morgan-chase=JPMorganChase chase=JPMorganChase jpmc=JPMorganChase juspay=Juspay keysight-technologies=Keysight kla=KLA kotak=Kotak kotak-mahindra-bank=Kotak the-kraft-heinz-company=Kraft_Heinz
 kraft-heinz=Kraft_Heinz kredx=KredX lam-research=Lam_Research opportunities-lamresearch-com=Lam_Research lattice-semiconductor=Lattice lenskart-com=Lenskart light-wonder=Light_&_Wonder
 lnw=Light_&_Wonder eli-lilly=Lilly eli-lilly-and-company=Lilly linde=Linde lbg=Lloyds lookout=Lookout lotusflare=LotusFlare lowes=Lowe's lpl-financial-global-capability-center=LPL_Financial lseg=LSEG
