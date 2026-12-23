@@ -24,7 +24,7 @@ def shown(run):
         return []
     m, groups, match, best = run.cfg["mail"], collections.defaultdict(list), Match(run.p, run.jobs.values()), {}
     for k, r in run.jobs.items():
-        if r.get("v") in ORDER and not r.get("out") and not r.get("gone") and age(r["first"]) <= 24 * run.cfg["page"]["days"]:
+        if r.get("v") in ORDER and not r.get("out") and not r.get("gone") and f"{r['s']}/{r['b']}" in run.list and age(r["first"]) <= 24 * run.cfg["page"]["days"]:
             if r["v"] == "good fit" or r["score"] >= m["daily_min_score"] or r["why"] == ["no text"]:
                 n, near = match.points(r)
                 best[k] = {**r, "match": n, "near": near}

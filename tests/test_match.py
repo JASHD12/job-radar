@@ -77,8 +77,8 @@ def test_one_entry_for_all_postings_of_a_job(folder):
     p = core.profile(core.read_kit(folder))
 
     def entry(**postings):
-        jobs = {k: {**job, "id": k, "where": f"City {k}, Germany", "u": f"https://example.com/{k}", **v} for k, v in postings.items()}
-        (_, rec), = page.shown(types.SimpleNamespace(p=p, cfg={"mail": {"daily_min_score": 30}, "page": {"days": 30}}, jobs=jobs, group=lambda r: "one"))
+        jobs = {k: {**job, "s": "gh", "b": "a", "id": k, "where": f"City {k}, Germany", "u": f"https://example.com/{k}", **v} for k, v in postings.items()}
+        (_, rec), = page.shown(types.SimpleNamespace(p=p, cfg={"mail": {"daily_min_score": 30}, "page": {"days": 30}}, jobs=jobs, list={"gh/a"}, group=lambda r: "one"))
         return rec
     rec = entry(a={"ai": {"fit": "weak"}}, b={})
     assert rec["ai"] == {"fit": "weak"} and rec["more"] == [("City b, Germany", "https://example.com/b")]          # one AI answer counts for all cities
@@ -104,6 +104,19 @@ def test_closed_job_opens_again(world):
     w.radar(), w.radar()
     assert w.page()["jobs"] == []
     w.jobs["acme"][1] = job
+    w.radar()
+    assert [j["title"] for j in w.page()["jobs"]] == ["Backend Engineer"]
+
+
+def test_a_company_that_left_the_list_leaves_the_page(world):
+    w = world
+    ready(w)
+    companies = w.repo / "data/companies.txt"
+    before = companies.read_text()
+    companies.write_text("\n".join(x.replace(" acme=Acme", "") for x in before.splitlines()) + "\n")
+    w.radar()
+    assert w.page()["jobs"] == []
+    companies.write_text(before)                                 # back again: so are its jobs
     w.radar()
     assert [j["title"] for j in w.page()["jobs"]] == ["Backend Engineer"]
 

@@ -43,4 +43,4 @@ am major - amazon=Amazon
 ap major - apple=Apple
 or major - oracle=Oracle uber=Uber amex=American_Express dell=Dell
 ef major - infineon-de=Infineon infineon-in=Infineon morganstanley-in=Morgan_Stanley morganstanley-de=Morgan_Stanley nvidia-in=NVIDIA nvidia-de=NVIDIA paypal-in=PayPal paypal-de=PayPal
-wd major - salesforce=Salesforce walmart=Walmart expedia=Expedia postman=Postman jiostar=JioStar
+wd major - salesforce=Salesforce expedia=Expedia postman=Postman jiostar=JioStar

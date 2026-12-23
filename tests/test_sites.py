@@ -241,4 +241,4 @@ def test_workday_counts_per_cluster(monkeypatch):
         with pytest.raises(error):
             sources.call("wd", f"https://{host}.myworkdayjobs.com/x", body={"limit": 20})
     assert len(asked) == 2 and list(sources.paused) == ["wd5.myworkdayjobs.com"]                                 # b was not asked any more
-    assert [sites.line(*x) for x in (("wd", "expedia"), ("wd", "postman"), ("wd", "walmart"), ("gh", "x"))] == ["wd wd108", "wd wd108", "wd wd504", "gh"]
+    assert [sites.line(*x) for x in (("wd", "expedia"), ("wd", "postman"), ("wd", "salesforce"), ("gh", "x"))] == ["wd wd108", "wd wd108", "wd wd12", "gh"]
