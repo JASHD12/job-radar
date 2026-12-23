@@ -338,6 +338,7 @@ XML = {"pe", "xf"}
 
 
 # ---- for the mode doctor ----
+NO_FILE = {"api.ashbyhq.com"}                                    # answers 401 to every address that it does not know, also to robots.txt (December 23, 2026): there is no such file
 _rules = {}
 
 
@@ -350,7 +351,7 @@ def allowed(url):
         try:
             text = sources.call("", base + "/robots.txt", raw=True)[0].decode("utf-8", "replace")
         except sources.urllib.error.HTTPError as e:
-            text = "User-agent: *\nDisallow: /" if e.code in (401, 403) else ""
+            text = "User-agent: *\nDisallow: /" if e.code in (401, 403) and u.netloc not in NO_FILE else ""
         for x in text.splitlines():
             k, _, v = x.split("#")[0].partition(":")
             k, v = k.strip().lower(), v.strip()

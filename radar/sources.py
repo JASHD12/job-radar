@@ -1,4 +1,4 @@
-"""Readers for the open job systems. Greenhouse gh, Ashby as, Lever lv, SmartRecruiters sr. The others are in sites.py."""
+"""Readers for the open job systems. Greenhouse gh, Ashby as, Lever lv. The others are in sites.py."""
 import collections, gzip, json, re, threading, time, urllib.error, urllib.request
 from urllib.parse import urlsplit
 from . import core
@@ -7,10 +7,9 @@ from .core import clean, place, strings, title_out, vague
 Job = collections.namedtuple("Job", "system board id company title where country date url text kind", defaults=[""])
 Board = collections.namedtuple("Board", "system token name group home")
 NOT_FULL = re.compile(r"(?i)\b(intern(?:ship)?|contract(?:or)?|part[\s_-]?time|temporary|freelance\w*|apprentic\w*|working student)\b")   # for Job.kind
-SPACING = {"gh": 0.13, "as": 0.2, "lv": 1.0, "sr": 0.17, "pe": 0.4, "xf": 1.0, "rc": 1.0, "wk": 1.0, "le": 1.0, "wd": 3.0, "or": 1.0, "ef": 1.5, "am": 3.0, "ap": 1.0, "an": 2.0, "fh": 0.6}        # seconds between two calls to one host
+SPACING = {"gh": 0.13, "as": 0.2, "lv": 1.0, "pe": 0.4, "xf": 1.0, "rc": 1.0, "wk": 1.0, "le": 1.0, "wd": 3.0, "or": 1.0, "ef": 1.5, "am": 3.0, "ap": 1.0, "an": 2.0, "fh": 0.6}        # seconds between two calls to one host
 INDEXES = {"an": 10, "fh": 40}                                   # lists with jobs of many companies -> days to remember a job that is not in the answer any more
-ONE_HOST = {"gh", "as", "lv", "sr", "le", "pe", "wk"}                              # all companies of these systems share one host
-PAGE = 100                                                       # SmartRecruiters
+ONE_HOST = {"gh", "as", "lv", "le", "pe", "wk"}                  # all companies of these systems share one host
 _lock, _next, paused = threading.Lock(), collections.defaultdict(float), {}
 strict = None                                                    # the mode doctor puts sites.allowed here
 
@@ -25,7 +24,7 @@ class Paused(Exception):
 
 def call(system, url, etag=None, body=None, raw=False):
     """-> (answer, etag). The answer is None when nothing changed since that etag. body: data to post. raw: bytes instead of JSON."""
-    if strict and system in {**sites.FILES, **sites.PAGES} and not strict(url):
+    if strict and system and not strict(url):                    # without a system: robots.txt itself, and the link that look() has checked already
         raise Refused
     host = system if system in ONE_HOST else urlsplit(url).netloc.partition(".")[2] if system == "wd" else urlsplit(url).netloc        # Workday counts per cluster: wd3, wd5
     if host in paused:
@@ -50,13 +49,12 @@ def call(system, url, etag=None, body=None, raw=False):
         raise
 
 
-# ---- one list address per board, SmartRecruiters has two ----
+# ---- one list address per board ----
 def addresses(system, b):
     if system in sites.FILES:
         return sites.addresses(system, b)
     return {"gh": [f"https://boards-api.greenhouse.io/v1/boards/{b}/jobs"], "as": [f"https://api.ashbyhq.com/posting-api/job-board/{b}"],
-            "lv": [f"https://api.lever.co/v0/postings/{b}?mode=json"],
-            "sr": [f"https://api.smartrecruiters.com/v1/companies/{b}/postings?country={c}&limit={PAGE}" for c in ("de", "in")]}[system]
+            "lv": [f"https://api.lever.co/v0/postings/{b}?mode=json"]}[system]
 
 
 def greenhouse(b, data):
@@ -91,10 +89,7 @@ def lever(b, data):
                   time.strftime("%Y-%m-%d", time.gmtime((j.get("createdAt") or 0) / 1000)), j["hostedUrl"], text, c.get("commitment") or "")
 
 
-def smartrecruiters(b, data, land):
-    for j in data["content"]:
-        yield Job("sr", b, j["id"], (j.get("company") or {}).get("name") or b, j["name"], (j.get("location") or {}).get("city") or "", land,
-                  (j.get("releasedDate") or "")[:10], f"https://jobs.smartrecruiters.com/{b}/{j['id']}", None, (j.get("typeOfEmployment") or {}).get("id") or "")
+OPEN = {"gh": greenhouse, "as": ashby, "lv": lever}               # one robots.txt for all companies of a system
 
 
 def full_text(j):
@@ -102,10 +97,7 @@ def full_text(j):
         return clean(j.text)
     if j.system in sites.PAGES:
         return clean(sites.full_text(j))
-    if j.system == "gh":
-        return clean(call("gh", f"https://boards-api.greenhouse.io/v1/boards/{j.board}/jobs/{j.id}")[0].get("content"))
-    parts = (call("sr", f"https://api.smartrecruiters.com/v1/companies/{j.board}/postings/{j.id}")[0].get("jobAd") or {}).get("sections") or {}
-    return clean("\n".join(f"{x.get('title') or ''}\n{x.get('text') or ''}" for x in parts.values() if isinstance(x, dict)))
+    return clean(call("gh", f"https://boards-api.greenhouse.io/v1/boards/{j.board}/jobs/{j.id}")[0].get("content"))
 
 
 def companies(path):
@@ -127,19 +119,7 @@ def listing(board, etags, known, stop=float("inf")):
     new = {u: tag for u, (_, tag) in zip(urls, got) if tag}
     if board.system in sites.FILES:
         return list(sites.FILES[board.system](board.token, *(data for data, _ in got))), new or {"no tag": ""}, True
-    if board.system != "sr":
-        jobs = list({"gh": greenhouse, "as": ashby, "lv": lever}[board.system](board.token, got[0][0]))
-        return jobs, new, True
-    jobs, complete = [], True
-    for land, url, (data, _) in zip(("de", "in"), urls, got):
-        page, start = list(smartrecruiters(board.token, data, land)), 0
-        jobs += page
-        while len(page) == PAGE and page[-1].id not in known and start < 3000:       # the list is sorted by date: go on until something is known
-            start += PAGE
-            page = list(smartrecruiters(board.token, call("sr", f"{url}&offset={start}")[0], land))
-            jobs += page
-        complete = complete and len(page) < PAGE
-    return jobs, new, complete
+    return list(OPEN[board.system](board.token, got[0][0])), new, True
 
 
 def whole(s):

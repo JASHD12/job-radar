@@ -24,10 +24,7 @@ lv all DE finn=FINN justwatch=JustWatch emma-sleep=Emma crytek=Crytek freiheit-2
 lv all - sonarsource=Sonar octoenergy=Octopus_Energy mendix=Mendix pigment=Pigment
 lv all - palantir=Palantir veeva=Veeva insiderone=Insider_One zeta=Zeta nium=Nium saviynt=Saviynt jumpcloud=JumpCloud coupa=Coupa mindtickle=Mindtickle gohighlevel=HighLevel sysdig=Sysdig
 lv all IN paytm=Paytm paytmpayments=Paytm meesho=Meesho cred=CRED
-sr all DE ScalableGmbH=Scalable_Capital ABOUTYOUGmbH=ABOUT_YOU Flink3=Flink ZooplusSE=zooplus Autodoc3=AUTODOC Akirolabs=akirolabs SennderGmbH=sennder
-sr all DE DeliveryHero=Delivery_Hero BoschGroup=Bosch Continental SIXT Nagarro1=Nagarro Bertelsmann-Jobs=Bertelsmann SAPITBusinessSysteme=SAP metromakro=METRO
-sr all - HitachiSolutions=Hitachi_Solutions Wise linkedin3=LinkedIn Grab Experian NielsenIQ WesternDigital=Western_Digital aristanetworks=Arista CheckPointSoftwareTechnologies2=Check_Point Endava Intuitive
-sr all IN Freshworks Swiggy PHONEPELIMITED=PhonePe t-systemsictindiapvtltd1=T-Systems
+# SmartRecruiters is left alone: robots.txt of its API refuses every program but LinkedIn's, and its API policy prohibits systematic reading (23 December 2026)
 # ---- the systems of sites.py. Host names of xf, wd, or and ef stand there ----
 pe all DE personio=Personio 1komma5grad=1KOMMA5° everphone=Everphone merantix=Merantix merantix-momentum=Merantix_Momentum cloover=Cloover tawo-gmbh=TAWO liveeo-gmbh=LiveEO mercanis=Mercanis q-ant-gmbh=Q.ANT rulemapping=Rulemapping carbmee=carbmee flex-capital-management-gmbh=FLEX_Capital baupal-gmbh=baupal green-fusion=Green_Fusion semron=SEMRON real-digital=Kaufland_e-commerce legalhero=Legal_Hero pair=PAIR_Finance polarise=Polarise spread-gmbh=SPREAD traide-ai=traide_AI juna-ai=juna.ai kugu=KUGU workist-gmbh=Workist vivid=Vivid 7learnings=7Learnings studysmarter=StudySmarter miles-mobility=MILES reverion=Reverion unternehmertum=UnternehmerTUM planqc-gmbh=planqc autarcenergy=autarc exmox-gmbh=exmox metergrid
 pe all DE cylib-gmbh=cylib filics=FILICS magazino=Magazino ottonova terralayr capmo=Capmo entrix=Entrix wandelbots=Wandelbots adsquare userlane=Userlane getquin verivox=Verivox auxmoney-gmbh=auxmoney accure=ACCURE demodesk-gmbh=Demodesk smartbroker=Smartbroker wire-1=Wire kipu-quantum=Kipu_Quantum node-energy=node.energy octonomy-ai=octonomy climedo=Climedo twaice=TWAICE banxware=Banxware gemesys=GEMESYS gridx=gridX reflex-aerospace-gmbh=Reflex_Aerospace topi
@@ -52,9 +49,6 @@ gh europe - baringa=Baringa
 as all - aerovect=AeroVect almetra=Almetra augustus=Augustus bjakcareer=BJAK blp-digital=BLP_Digital everfield=Everfield inworld-ai=Inworld kayak=KAYAK mimica=Mimica namespace=Namespace owkin=Owkin pandektes=Pandektes se3=SE3 searchapi=SearchApi superhuman%20platform%20inc=Superhuman tenex=TENEX.AI trm-labs=TRM_Labs
 as all DE factor-eleven=Factor_Eleven liqid-lig=LIQID phlair=Phlair sunday-natural=Sunday_Natural zeal-network=Zeal_Network
 lv all - paralleldomain=Parallel_Domain xsolla=Xsolla zurichinstruments=Zurich_Instruments
-sr all - repriskag=RepRisk sportradar=Sportradar statkraft1=Statkraft ubisoft2=Ubisoft
-sr all DE aumovio=Aumovio axelspringernewsmedianational=Axel_Springer beumergroup1=BEUMER_Group brainlab=Brainlab redcare-pharmacy=Redcare_Pharmacy repagroup=REPA_GROUP rolandberger=Roland_Berger
-sr europe - alten=ALTEN sigmasoftware2=Sigma_Software soprasteria1=Sopra_Steria
 gh all - alpaca=Alpaca bvnk=BVNK calif=Calif cloudbeds=Cloudbeds hops=Hops a3c41b8b71eff8c4=Ivanti jwp=JWX keensoftwarehouseas=Keen_Software_House kswh=KSWH alemnafora=Naphora_Games nearai=Near_AI nuitee=Nuitée picarroinc=Picarro rapidsos=RapidSOS saasgroup=saas.group sportygroup=Sporty_Group timeleft=Timeleft
 gh europe - nix=N-iX orioninnovation=Orion_Innovation
 as all - chromatic=Chromatic crackenagi=Cracken cyberhaven=Cyberhaven datafold=Datafold duna=Duna dune=Dune eneba=Eneba enode=Enode gr8-tech=GR8_Tech livekit=LiveKit matter-labs=Matter_Labs nevis=Nevis_Wealth percona=Percona playson=Playson polygon-labs=Polygon_Labs rerun=Rerun resend=Resend revenuecat=RevenueCat solidgate=Solidgate
@@ -69,8 +63,6 @@ as all - allica-bank=Allica_Bank blitzy=Blitzy cartesia=Cartesia certa=Certa cer
 as all IN bolna=Bolna_AI glomo=Glomo signoz=SigNoz smallest=Smallest uptimeai=UptimeAI
 lv all - achievers=Achievers aeratechnology=Aera_Technology ampd-energy=Ampd_Energy appzen=AppZen asapp-2=ASAPP cambiumnetworks=Cambium_Networks dexcarehealth=DexCare dnb=Dun_&_Bradstreet entrata=Entrata everbridge=Everbridge floqast=FloQast modeln=Model_N moonpay=MoonPay netomi=Netomi neuron7=Neuron_7 onit=Onit pditechnologies=PDI_Technologies spreetail=Spreetail vendavo=Vendavo wmg=Warner_Music_Group
 lv all IN 100ms=100MS dozee=Dozee hevodata=Hevo_Data
-sr all - assent=Assent avaloq1=Avaloq carousellgroup=Carousell continentalgroupsectorcontitech=ContiTech ergomed=Ergomed eurofins=Eurofins eversana1=EVERSANA ifs1=IFS increasingly=Increasingly informagroupplc=Informa integrichain1=IntegriChain iqeq=IQ-EQ mattelinc=Mattel microstrategy1=MicroStrategy mirantis=Mirantis necsws=NECSWS nexthink=Nexthink thenielsencompany=Nielsen outpostvfx=Outpost_VFX qadinc=QAD renesaselectronics=Renesas_Electronics shippeo=Shippeo smithsgroup2=Smiths_Group syngentagroup=Syngenta_Group toplegal=top.legal wabtec=Wabtec xplor=Xplor
-sr all IN brainwonders=Brainwonders drreddyslaboratorieslimited=Dr._Reddy's hammoq=Hammoq ixigo mastersindiaprivatelimited=Masters_India
 rc all - flextrade=FlexTrade infoprolearning=Infopro_Learning paralucent=Paralucent tether=Tether
 xf all - 73strings=73_Strings atlasconsolidatedpteltd=HugoHub elsa=ELSA
 # ---- lists with jobs of many companies ----

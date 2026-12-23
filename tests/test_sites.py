@@ -1,5 +1,5 @@
 """Every reader of sites.py with a made-up answer. No network."""
-import json, time, types
+import io, json, threading, time, types
 import pytest
 from radar import core, page, run, sites, sources, state
 from test_all import AD, folder
@@ -222,6 +222,34 @@ def test_robots(monkeypatch):
         sources.call("xf", "https://a.example/feed.xml")
 
 
+def test_doctor_asks_every_robots_txt(monkeypatch):
+    """Official APIs too, also when the last search read the board: one of them refused, and nobody noticed."""
+    robots = {"boards-api.greenhouse.io": b"User-agent: *\nDisallow: /embed/", "api.lever.co": b"User-agent: FriendlyBot\nAllow: /v0/\nUser-agent: *\nDisallow: /", "api.ashbyhq.com": 401, "apply.workable.com": 403}
+    asked, files = [], {}
+
+    class Answer(io.BytesIO):
+        headers = {}
+
+    def urlopen(ask, timeout):
+        asked.append(ask.full_url)
+        host, _, path = ask.full_url.removeprefix("https://").partition("/")
+        answer = robots[host] if path == "robots.txt" else b'{"jobs": []}'
+        threading.Event().wait(0.02)                             # long enough for the other boards to come too
+        if isinstance(answer, int):
+            raise sources.urllib.error.HTTPError(ask.full_url, answer, "", {}, None)
+        return Answer(answer)
+    monkeypatch.setattr(sources.urllib.request, "urlopen", urlopen)
+    monkeypatch.setattr(sources.time, "sleep", lambda s: None)
+    monkeypatch.setattr(sources, "strict", None)                 # doctor() sets it
+    monkeypatch.setattr(sites, "_rules", {})
+    read = {"next": state.stamp(state.now() + run.datetime.timedelta(minutes=9))}
+    st = types.SimpleNamespace(read_json=lambda *_: {f"{s}/{b}": read for s in ("gh", "lv") for b in "abcdefgh"}, write=files.__setitem__, push=lambda *_: None)
+    run.doctor(st, [sources.Board(s, b, "", "all", "-") for s, tokens in (("gh", "abcdefgh"), ("as", "a"), ("lv", "abcdefgh"), ("wk", "a")) for b in tokens])
+    rows = {(x[0], x[2].strip(), x[4]) for x in (row.split("\t") for row in files["doctor.tsv"].splitlines())}
+    assert rows == {("gh", "ok", "the last search read it"), ("as", "ok", ""), ("lv", "Refused", ""), ("wk", "Refused", "")}                 # 401 at Ashby says nothing, 403 elsewhere is a refusal
+    assert sorted(asked) == sorted([f"https://{host}/robots.txt" for host in robots] + ["https://api.ashbyhq.com/posting-api/job-board/a"])   # every file once, and no list that is closed or just read
+
+
 def test_second_link():
     job = {"s": "gh", "b": "acorn", "id": "12", "u": "https://acorn.example/jobs/12"}
     assert page.second(job) == "https://job-boards.greenhouse.io/embed/job_app?for=acorn&token=12"
@@ -293,6 +321,8 @@ def test_the_company_knows_its_jobs_better_than_a_job_board(folder):
     assert titles(("an", "Acorn SE", {}), ("gh", "Acorn", {"gone": "2026-01-01"})) == []           # closed at the company: closed everywhere
     assert titles(("an", "Acorn SE", {"t": "Data Engineer"}), ("gh", "Acorn", {})) == [("an", "Acorn", "Data Engineer"), ("gh", "Acorn", "Backend Engineer")]
     assert titles(("an", "Birch AG", {"first": days(15)}), ("gh", "Acorn", {"first": days(15)})) == [("gh", "Acorn", "Backend Engineer")]       # nobody says when the first one was closed
+    assert titles(("an", "Acorn SE", {}), ("lv", "Acorn", {})) == [("an", "Acorn", "Backend Engineer")]                                        # the company left the list: an old record hides nothing
+    assert titles(("an", "Acorn SE", {}), ("lv", "Acorn", {"gone": "2026-01-01"})) == []           # but it knew that this job was closed
 
 
 def test_freehire(web, folder):
@@ -328,10 +358,11 @@ def test_companies_and_their_hidden_jobs(folder):
     p, now = core.profile(core.read_kit(folder)), state.stamp()
     job = {"t": "Backend Engineer", "w": "DE", "v": "good fit", "score": 50, "why": [], "has": [], "miss": [], "first": now, "where": "Berlin", "u": "https://example.com", "d": ""}
     rows = [("gh/b/1", "Acorn", {}), ("gh/b/2", "Acorn", {"t": "Data Engineer", "v": "long shot", "why": ["8+ years"]}), ("gh/b/3", "Acorn", {"t": "Koch", "v": None, "out": "title"}), ("gh/b/4", "Acorn", {"t": "Cloud Engineer", "gone": "2026-01-01"}),
-            ("gh/b/5", "Acorn", {"t": "ML Engineer", "v": "unsure", "score": 3}), ("fh/x/1", "Acorn SE", {}), ("fh/x/2", "Acorn SE", {"t": "Cloud Engineer"}), ("fh/x/3", "Birch AG", {"w": "IN"})]
+            ("gh/b/5", "Acorn", {"t": "ML Engineer", "v": "unsure", "score": 3}), ("fh/x/1", "Acorn SE", {}), ("fh/x/2", "Acorn SE", {"t": "Cloud Engineer"}), ("fh/x/3", "Birch AG", {"w": "IN"}),
+            ("lv/old/1", "Birch AG", {"w": "IN"})]                # a board that left the list
     jobs = {k: {**job, "s": k[:2], "b": k.split("/")[1], "id": k[-1], "c": c, **more} for k, c, more in rows}
-    boards = {f"{s}/{b}": sources.Board(s, b, name, "all", "-") for s, b, name in (("gh", "b", "Acorn"), ("sr", "c", "Cedar"), ("fh", "x", ""))}
-    me = types.SimpleNamespace(p=p, cfg={"mail": {"daily_min_score": 30}, "page": {"days": 30}}, jobs=jobs, list=boards, boards={"sr/c": {"trouble": now}}, group=lambda r: "|".join(core.same_job(r["w"], r["c"], r["t"])))
+    boards = {f"{s}/{b}": sources.Board(s, b, name, "all", "-") for s, b, name in (("gh", "b", "Acorn"), ("lv", "c", "Cedar"), ("fh", "x", ""))}
+    me = types.SimpleNamespace(p=p, cfg={"mail": {"daily_min_score": 30}, "page": {"days": 30}}, jobs=jobs, list=boards, boards={"lv/c": {"trouble": now}}, group=lambda r: "|".join(core.same_job(r["w"], r["c"], r["t"])))
     acorn, birch, cedar, elm = json.loads(page.companies(me, page.shown(me), ["Elm"]))["companies"]
     assert (acorn["open"], acorn["page"], acorn["english"], acorn["via"], acorn["link"]) == (4, 1, 3, ["Greenhouse"], "https://job-boards.greenhouse.io/b")      # the job closed at the company is not open in a copy
     assert [(x[0], x[3]) for x in acorn["hidden"]] == [("Data Engineer", "8+ years"), ("ML Engineer", "few of your skills"), ("Koch", page.TITLE["title"])]

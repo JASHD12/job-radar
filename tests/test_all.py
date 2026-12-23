@@ -89,7 +89,7 @@ def test_kit_command_names_only_a_german_city(w, where, options):
     ("gh", "DE", "Hybrid ; Munich, Germany", "Munich, Germany"),
     ("lv", "DE", "Lisbon ; Lisbon ; Frankfurt", "Frankfurt"),
     ("as", "DE", "Metzingen / Riederich ; Bielefeld ; Germany ; Germany", "Metzingen / Riederich"),                # a small German town stays
-    ("sr", "DE", "Pößneck", "Pößneck"),
+    ("gh", "DE", "Pößneck", "Pößneck"),
     ("as", "DE", "Germany (remote) ; Berlin Office ; Germany ; Germany", "Germany (remote)"),                      # it names Germany already
     ("as", "DE", "DE Remote ; Berlin ; Germany ; Germany", "DE Remote"),
     ("gh", "DE", "Berlin, Germany", "Berlin, Germany"),
@@ -119,17 +119,6 @@ def test_group_europe_leaves_jobs_in_india_out(monkeypatch, folder):
     p = core.profile(core.read_kit(folder))
     got = lambda group: [spot for _, spot, *_ in sources.read_board(p, sources.Board("gh", "x", "X", group, "-"), {}, set()).new]
     assert got("all") == ["DE", "IN", "EU"] and got("europe") == ["DE", "EU"]
-
-
-def test_smartrecruiters_pages(monkeypatch):
-    def call(system, url, etag=None):
-        start = int(url.partition("&offset=")[2] or 0)
-        n = 250 if "country=de" in url else 3
-        return {"content": [{"id": f"{url[url.index('country=') + 8:][:2]}{i}", "name": "Engineer"} for i in range(start, min(n, start + 100))]}, "t"
-    monkeypatch.setattr(sources, "call", call)
-    board = sources.Board("sr", "x", "X", "all", "DE")
-    assert [len(sources.listing(board, {}, known)[0]) for known in (set(), {"de99"}, {"de199"})] == [253, 103, 203]
-    assert sources.listing(board, {}, set())[2] and not sources.listing(board, {}, {"de99"})[2]
 
 
 def test_company_list():

@@ -199,7 +199,7 @@ class Run:
             if time.time() > stop:
                 return name, None
             b, again = self.boards.get(name, {}), self.status.get("again", {}).get(name, ())
-            full = dry or age(b.get("full")) > self.cfg["full_hours"].get(name[:2], 24)
+            full = dry or age(b.get("full")) > 24                # once a day all pages: only then closed jobs are noticed
             return name, (full, sources.read_board(self.p, self.list[name], {} if full else b.get("etags", {}), known[name], since, again, stop))
         known = {n: set() if dry else set(self.st.seen(*n.split("/", 1))) for n in names}
         groups = collections.defaultdict(list)
@@ -301,7 +301,7 @@ class Run:
         wait = max(self.cfg["due_minutes"][name[:2]], 60 if refused else 0)
         b.update(bad=0, read=b.get("read") or t, next="" if at_once else stamp(state.now() + datetime.timedelta(minutes=wait)))
         if r.state == "ok":
-            unsure = (name[:2] == "sr" or paged) and r.complete and any(s[1] == "1" for s in seen.values())       # the next reading must be complete too
+            unsure = paged and r.complete and any(s[1] == "1" for s in seen.values())       # the next reading must be complete too
             b["etags"] = {} if late or unsure else r.etags
             if full and not late and (r.complete or name[:2] != "fh"):           # a list cut by the time limit is read in full again, or closed jobs would stay
                 b["full"] = t
@@ -613,10 +613,12 @@ def doctor(st, boards):
     just_read = {n for n, b in st.read_json("boards.json", {}).items() if b.get("next", "") > stamp() and not b.get("trouble")}
 
     def one(b):
-        if f"{b.system}/{b.token}" in just_read:                 # not twice in 15 minutes
-            return f"{b.system}\t{b.token}\tok\t\tthe last search read it"
         try:
-            jobs, _, _ = sources.listing(b, {}, _All())
+            # one robots.txt for hundreds of companies: worth a look every time, also when the last search read them
+            closed = b.system in sources.OPEN and not all(map(sources.sites.allowed, sources.addresses(b.system, b.token)))
+            if f"{b.system}/{b.token}" in just_read and not closed:                # not twice in 15 minutes
+                return f"{b.system}\t{b.token}\tok\t\tthe last search read it"
+            jobs, _, _ = sources.listing(b, {}, _All())          # asks no address that robots.txt refuses
             if b.system in {**sources.sites.FILES, **sources.sites.PAGES} and jobs:
                 near = [j for j in jobs if core.place(j.where, j.country, b.home)]
                 looks.append(f"{sources.sites.look(b, (near or jobs)[0])} | {len(near)} of {len(jobs)} near")
@@ -624,6 +626,11 @@ def doctor(st, boards):
         except Exception as e:
             return f"{b.system}\t{b.token}\t{type(e).__name__} {getattr(e, 'code', '')}\t0\t"
     sources.strict = sources.sites.allowed
+    for system in sources.OPEN:                                  # before all boards start, or eight of them would ask for the same file at once
+        try:
+            sources.sites.allowed(sources.addresses(system, "x")[0])
+        except Exception:                                        # every board will show the error
+            pass
     groups, looks = collections.defaultdict(list), []
     for b in boards:
         groups[b.system].append(b)

@@ -10,14 +10,19 @@ FIT = {"strong": 0, None: 1, "possible": 1, "weak": 2}
 ORDER = {"good fit": 0, "gap": 1, "unsure": 2}
 TITLE = {"title": "the title is no software, data or AI work", "student": "student job", "contract": "contract or part-time job", "other technology": "the title names a technology that is not in your kit",
          "spoken language": "the title asks for a language"}      # reasons of core.title_out()
-READER = {"gh": "Greenhouse", "as": "Ashby", "lv": "Lever", "le": "Lever", "sr": "SmartRecruiters", "wd": "Workday", "or": "Oracle", "ef": "Eightfold", "pe": "Personio", "rc": "Recruitee", "wk": "Workable",
+READER = {"gh": "Greenhouse", "as": "Ashby", "lv": "Lever", "le": "Lever", "wd": "Workday", "or": "Oracle", "ef": "Eightfold", "pe": "Personio", "rc": "Recruitee", "wk": "Workable",
           "xf": "its own feed", "am": "its own site", "ap": "its own site", "an": "arbeitnow.com", "fh": "freehire.me"}
-BOARD = {"gh": "https://job-boards.greenhouse.io/{}", "as": "https://jobs.ashbyhq.com/{}", "lv": "https://jobs.lever.co/{}", "le": "https://jobs.eu.lever.co/{}", "sr": "https://careers.smartrecruiters.com/{}",
+BOARD = {"gh": "https://job-boards.greenhouse.io/{}", "as": "https://jobs.ashbyhq.com/{}", "lv": "https://jobs.lever.co/{}", "le": "https://jobs.eu.lever.co/{}",
          "pe": "https://{}.jobs.personio.de", "rc": "https://{}.recruitee.com", "wk": "https://apply.workable.com/{}"}
 
 
 def empty():
     return json.dumps({"jobs": [], "kit": "", "held": "", "dropped": [], "boards": [], "ai": False})
+
+
+def listed(run, rec):
+    """Is its board still in data/companies.txt?"""
+    return f"{rec['s']}/{rec['b']}" in run.list
 
 
 def rank(rec):
@@ -33,7 +38,7 @@ def shown(run):
     for k in sorted(run.jobs, key=lambda k: (copy(k), k)):
         firms.setdefault(plain(run.jobs[k]["c"]), run.jobs[k]["c"])                                        # "Acorn SE" in such a list is "Acorn" on ours
     own = [r for k, r in run.jobs.items() if not copy(k)]
-    known = {run.group(r) for r in own}
+    known = {run.group(r) for r in own if r.get("gone") or listed(run, r)}                                 # a company that left the list knows only which jobs were closed
     market = [r for r in own if r["first"][:10] < stamp()[:10]] or own                                     # the points stay the same all day, and copies do not move them
     m, groups, match, best = run.cfg["mail"], collections.defaultdict(list), Match(run.p, market), {}
     for k, r in run.jobs.items():
@@ -41,7 +46,7 @@ def shown(run):
             r = {**r, "c": firms[plain(r["c"])]}
             if run.group(r) in known or k[:2] == "an" and age(r["first"]) > 24 * 14:
                 continue                                         # the company's own board knows better, also when the job is closed
-        if r.get("v") in ORDER and not r.get("out") and not r.get("gone") and f"{r['s']}/{r['b']}" in run.list and age(r["first"]) <= 24 * run.cfg["page"]["days"]:
+        if r.get("v") in ORDER and not r.get("out") and not r.get("gone") and listed(run, r) and age(r["first"]) <= 24 * run.cfg["page"]["days"]:
             if r["v"] == "good fit" or r["score"] >= m["daily_min_score"] or r["why"] == ["no text"]:
                 n, near = match.points(r)
                 best[k] = {**r, "match": n, "near": near}
@@ -112,6 +117,8 @@ def companies(run, rows, asked=()):
     for k in sorted(run.jobs, key=lambda k: (copy(k), k)):       # the company's own board first, then copies, as in shown()
         r = run.jobs[k]
         name = names.setdefault(plain(r["c"]), r["c"])
+        if not r.get("gone") and not listed(run, r):
+            continue
         key = run.group({**r, "c": name} if copy(k) else r)
         if key not in groups:
             groups[key] = (k, name)
@@ -119,7 +126,7 @@ def companies(run, rows, asked=()):
             groups[key] = (k, name)                              # still open in another city
     for key, (k, name) in groups.items():
         r = run.jobs[k]
-        if r.get("gone") or f"{r['s']}/{r['b']}" not in run.list:
+        if r.get("gone"):
             continue
         f, why = firm(name), r.get("why") or []
         f["via"].add(READER[r["s"]])
