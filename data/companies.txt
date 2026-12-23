@@ -38,7 +38,8 @@ wk all DE joinbeam=Beam
 le all DE unzer=Unzer innogames=InnoGames
 xf all - iqm=IQM
 xf all DE teamviewer=TeamViewer bmw=BMW volkswagen=Volkswagen zf=ZF rohde-schwarz=Rohde_&_Schwarz adesso gft=GFT 1und1=1&1 hensoldt=HENSOLDT schaeffler=Schaeffler adidas dlr=DLR
-xf all - google=Google servicenow=ServiceNow nutanix=Nutanix
+xf all - google=Google servicenow=ServiceNow nutanix=Nutanix sap=SAP basf=BASF boehringer=Boehringer_Ingelheim rwe=RWE jnj=Johnson_&_Johnson
+gh all - auto1group=AUTO1_Group
 am all - amazon=Amazon
 ap all - apple=Apple
 or all - oracle=Oracle uber=Uber amex=American_Express dell=Dell

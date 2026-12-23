@@ -6,12 +6,12 @@ from . import core, sources
 
 LANDS = {"de": "Germany", "in": "India"}
 FEEDS = {"google": "https://www.google.com/about/careers/applications/jobs/feed.xml", "servicenow": "https://careers.servicenow.com/jobs/xml/?rss=true",
-         "nutanix": "https://careers.nutanix.com/en/jobs/xml/?rss=true",
+         "nutanix": "https://careers.nutanix.com/en/jobs/xml/?rss=true", "sap": "https://jobs.sap.com/jobs/xml/?rss=true", "jnj": "https://careers.jnj.com/jobs/xml/?rss=true",
          **{t: f"https://{t}.teamtailor.com/jobs.rss" for t in ("teamviewer", "iqm", "blocks", "heydata", "mangopay", "paysend", "spacelift", "stillfrontgroup", "viragames", "volue", "73strings", "atlasconsolidatedpteltd",
                                                                        "elsa")},
          **{t: f"https://{host}/googlefeed.xml" for t, host in {"bmw": "jobs.bmwgroup.com", "volkswagen": "jobs.volkswagen-group.com", "zf": "jobs.zf.com", "rohde-schwarz": "job.rohde-schwarz.com",
             "adesso": "jobs.adesso-group.com", "gft": "jobs.gft.com", "1und1": "career.1and1.org", "hensoldt": "jobs.hensoldt.net", "schaeffler": "jobs.schaeffler.com",
-            "adidas": "jobs.adidas-group.com", "dlr": "jobs.dlr.de"}.items()}}
+            "adidas": "jobs.adidas-group.com", "dlr": "jobs.dlr.de", "basf": "basf.jobs", "boehringer": "jobs.boehringer-ingelheim.com", "rwe": "jobs.rwe.com"}.items()}}
 # Only companies whose cluster answers. wd1, wd3, wd5 and wd504 refused four searches in a row (429, December 22, 2026): left alone
 WORKDAY = dict(x.split("=") for x in """salesforce=salesforce.wd12/External_Career_Site expedia=expedia.wd108/search postman=postman.wd108/careers jiostar=jiostar.wd102/JioStar""".split())
 ORACLE = {"oracle": ("eeho.fa.us2.oraclecloud.com", "CX_45001"), "uber": ("iaziqy.fa.ocs.oraclecloud.com", "UberCareers"),
