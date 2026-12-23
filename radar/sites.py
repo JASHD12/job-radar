@@ -284,7 +284,7 @@ ASK = {"source_type": "ats,company", "posting_language": "en", "open_within_days
        "sort": "created_at", "order": "desc", "description_format": "text", "limit": 100}
 AREA = {"de": {"countries": "DE", "company_type_exclude": "outstaff,agency"}, "in": {"countries": "IN"},
         "eu": {"regions": "eu,global", "work_mode": "remote", "company_type_exclude": "outsource,outstaff,agency"}}
-WORK = {"software": "software_engineering,backend,frontend,fullstack,mobile", "cloud": "devops,sre,security,architecture,qa,embedded", "data": "data_engineering,data_science,data_analytics,ml_ai,ai_engineering"}
+WORK = {"software": "software_engineering", "web": "backend,frontend,fullstack,mobile", "cloud": "devops,sre,security,architecture,qa,embedded", "data": "data_engineering,data_science,data_analytics,ml_ai,ai_engineering"}
 
 
 def ours():
@@ -296,7 +296,7 @@ def index(b):
     """freehire.me: open jobs of many company portals. One board = one place and one kind of work, "de-data"."""
     land, _, work = b.partition("-")
     names = ours()
-    query = urlencode({**ASK, **AREA[land], "category": WORK[work], **({"company_slug": ",".join(names)} if land == "in" else {})})
+    query = urlencode({**ASK, **AREA[land], "category": WORK[work], **({"company_slug": ",".join(names)} if land == "in" else {})}, safe=",")
 
     def get(start):
         data, jobs = sources.call("fh", f"{INDEX}?{query}&offset={start}")[0], []
