@@ -142,14 +142,13 @@ def test_match(folder):
 
 
 def test_all_pages_once_a_day(monkeypatch, folder):
-    def call(system, url, etag=None):
-        start = int(url.partition("&offset=")[2] or 0)
-        n = 150 if "country=de" in url else 0
-        return {"content": [{"id": f"de{i}", "name": "Sales Manager"} for i in range(start, min(n, start + 100))]}, "t"
+    def call(system, url):
+        start = int(url.partition("&start=")[2].partition("&")[0])
+        return {"data": {"count": 150, "positions": [{"id": f"de{i}", "name": "Sales Manager", "locations": ["Berlin, Germany"], "postedTs": 1797897600} for i in range(start, min(150, start + 10))]}}, None
     monkeypatch.setattr(sources, "call", call)
-    p, board, known = core.profile(core.read_kit(folder)), sources.Board("sr", "x", "X", "all", "DE"), {f"de{i}" for i in range(150)}
-    full, quick = sources.read_board(p, board, {}, known), sources.read_board(p, board, {"x": "t"}, known)
-    assert (full.complete, len(full.ids), quick.complete, len(quick.ids)) == (True, 150, False, 100)
+    p, board, known = core.profile(core.read_kit(folder)), sources.Board("ef", "infineon-de", "X", "all", "DE"), {f"de{i}" for i in range(150)}
+    full, quick = sources.read_board(p, board, {}, known), sources.read_board(p, board, {"no tag": ""}, known)
+    assert (full.complete, len(full.ids), quick.complete, len(quick.ids)) == (True, 150, False, 10)
 
 
 def test_timer(monkeypatch):

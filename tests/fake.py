@@ -6,7 +6,7 @@ world = json.loads(pathlib.Path(sys.argv[1]).read_text())
 box = pathlib.Path(world["mailbox"])
 
 
-def call(system, url, etag=None):
+def call(system, url, etag=None, raw=False):                     # raw: only robots.txt, and this world has none
     if url not in world["web"]:
         raise urllib.error.HTTPError(url, 404, "", {}, None)
     data = world["web"][url]
