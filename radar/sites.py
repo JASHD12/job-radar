@@ -1,7 +1,7 @@
 """Readers for more job systems and for company sites with an open list. sources.py uses them.
 XML or JSON in one file: Personio pe, feeds xf, Recruitee rc, Workable wk, Lever in Europe le. In pages: Workday wd, Oracle or, Eightfold ef, Amazon am, Apple ap."""
-import datetime, email.utils, hashlib, itertools, json, re, time, xml.etree.ElementTree as ET
-from urllib.parse import urlsplit
+import datetime, email.utils, hashlib, itertools, json, pathlib, re, time, xml.etree.ElementTree as ET
+from urllib.parse import urlencode, urlsplit
 from . import core, sources
 
 LANDS = {"de": "Germany", "in": "India"}
@@ -237,7 +237,7 @@ def posting(x):
 
 def listing(system, b, known, stop):
     """All lists of one board. Half of the time is for the pages, the rest for the texts: so every search gets further."""
-    stop, got = stop if system in ("am", "an") else time.time() + (stop - time.time()) / 2, []       # these bring the texts with the list
+    stop, got = stop if system in ("am", "an", "fh") else time.time() + (stop - time.time()) / 2, []       # these bring the texts with the list
     for get in PAGES[system](b):
         try:
             got.append(turn(get, known, stop))
@@ -275,8 +275,38 @@ def full_text(j):
 
 
 # ---- lists with jobs of many companies: sources.INDEXES ----
-RECRUITERS = re.compile(r"(?i)^\W*(?:jobgether|clera|onhires|weekday|toogeza|progress partners|distro|smart working solutions|remote people|hire ?hangar|clanx|pavago|avomind|gramian|turing|cynet (?:corp|systems))\b")
+RECRUITERS = re.compile(r"(?i)^\W*(?:jobgether|clera|onhires|weekday|toogeza|progress partners|distro|smart working solutions|remote people|hire ?hangar|clanx|pavago|avomind|gramian|turing|idelsoft|arting digital|talentuch|techsa|teamative|resourceful talent|sourcefit|helpware|omniit|20four7va|bilge adam|cynet (?:corp|systems))\b")
 short = lambda name: hashlib.sha1(name.encode()).hexdigest()[:12]                                          # their names are long, and thousands are remembered
+
+COMPANIES = pathlib.Path(__file__).parent.parent / "data/index.txt"
+INDEX = "https://freehire.me/api/v1/agent/jobs/search"
+ASK = {"source_type": "ats,company", "posting_language": "en", "open_within_days": 30, "via_recruiter": "false", "employment_type_exclude": "internship,contract,freelance,part_time",
+       "sort": "created_at", "order": "desc", "description_format": "text", "limit": 100}
+AREA = {"de": {"countries": "DE", "company_type_exclude": "outstaff,agency"}, "in": {"countries": "IN"},
+        "eu": {"regions": "eu,global", "work_mode": "remote", "company_type_exclude": "outsource,outstaff,agency"}}
+WORK = {"software": "software_engineering,backend,frontend,fullstack,mobile", "cloud": "devops,sre,security,architecture,qa,embedded", "data": "data_engineering,data_science,data_analytics,ml_ai,ai_engineering"}
+
+
+def index(b):
+    """freehire.me: open jobs of many company portals. One board = one place and one kind of work, "de-data"."""
+    land, _, work = b.partition("-")
+    ours = dict(x.split("=") for x in open(COMPANIES, encoding="utf-8").read().partition("\n")[2].split())
+    query = urlencode({**ASK, **AREA[land], "category": WORK[work], **({"company_slug": ",".join(ours)} if land == "in" else {})})
+
+    def get(start):
+        data, jobs = sources.call("fh", f"{INDEX}?{query}&offset={start}")[0], []
+        if data["meta"].get("ignored_params") or data["meta"].get("ignored_values"):
+            raise LookupError("a filter is not known any more")                                            # the answer would be all jobs of the world
+        for j in data["data"]:
+            lands = {str(c).lower() for c in j.get("countries") or []}
+            if RECRUITERS.search(j["company"]) or land == "eu" and lands & {"de", "in"} or not str(j.get("apply_url")).startswith("https://"):
+                continue                                                                                   # "eu": the other boards bring the jobs in Germany and India
+            where = j.get("location") or ", ".join(j.get("cities") or [])
+            sure = lands == {land} or land in lands and (core.vague(where) or re.search(rf"\b{land.upper()}\b", where))     # "Wroclaw" with Poland and Germany is not Germany
+            jobs.append(sources.Job("fh", b, short(j["public_slug"]), ours.get(j.get("company_slug"), j["company"]).replace("_", " "), j["title"], where, land if sure or land == "eu" and not lands else "",
+                                    day(j.get("posted_at") or j.get("created_at")), j["apply_url"], j.get("description") or "", str((j.get("enrichment") or {}).get("employment_type") or "").replace("_", " ")))
+        return jobs, len(data["data"]), data["meta"]["total"]
+    return [get]
 
 
 def arbeitnow(b):
@@ -293,7 +323,7 @@ def arbeitnow(b):
 
 
 FILES = {"pe": personio, "xf": feed, "rc": recruitee, "wk": workable, "le": lever}
-PAGES = {"wd": workday, "or": oracle, "ef": eightfold, "am": amazon, "ap": apple, "an": arbeitnow}
+PAGES = {"wd": workday, "or": oracle, "ef": eightfold, "am": amazon, "ap": apple, "an": arbeitnow, "fh": index}
 XML = {"pe", "xf"}
 
 

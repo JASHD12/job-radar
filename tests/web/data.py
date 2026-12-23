@@ -27,7 +27,7 @@ class Run:
     applied_to = staticmethod(lambda rec: "Data Engineer" if rec["c"].startswith("Birch") else "")
     group = staticmethod(lambda rec: rec["id"])
     run = {"first_done": ago(47)}
-    jobs, list = {}, {"as/x", "gh/x"}
+    jobs, list = {}, {"as/x", "gh/x", "fh/in-data"}
 
 
 (out / "texts").mkdir(parents=True, exist_ok=True)
@@ -41,7 +41,10 @@ for i in range(70):
     if i != 3:
         (out / f"texts/{v.code(f'as/x/{i}')}.page").write_bytes(v.page_seal(b"Backend Engineer\nWe build software. <script>window.hacked=1</script>\n" * 20))
 Run.jobs["as/x/70"] = {**Run.jobs["as/x/1"], "where": "Pune, India", "u": "https://example.com/70"}                     # the same job in a second city
-text = page.text(Run(), ["Sales Engineer · Acorn Example · Germany"], ["gh/acme: error 404 since 2026-12-20, may have moved"])
+Run.jobs["fh/in-data/1"] = {**Run.jobs["as/x/8"], "s": "fh", "b": "in-data", "id": "1", "t": "Data Engineer from a list", "c": "Pine Example"}      # a job of the second file
+rows = page.shown(Run())
+text = page.text(Run(), ["Sales Engineer · Acorn Example · Germany"], ["gh/acme: error 404 since 2026-12-20, may have moved"], rows)
+(out / "more.page").write_bytes(v.page_seal(page.more(Run(), rows).encode(), page.BLOCK))
 (out / "list.page").write_bytes(v.page_seal(text.encode(), page.BLOCK))
 old = json.loads(text)                                           # the list as it was before December 23, 2026: the page must open it too
 for j in old["jobs"]:

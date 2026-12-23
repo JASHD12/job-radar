@@ -231,9 +231,10 @@ async function status() {
 }
 
 async function refresh() {
-  const text = await open("list.page");
+  const [text, more] = await Promise.all([open("list.page"), open("more.page").catch(e => { if (e instanceof NotThere) return "{\"jobs\":[]}"; throw e; })]);      // more: from lists with jobs of many companies
   if (!key) return;                                              // locked in the meantime
-  const now = JSON.parse(text);
+  const now = JSON.parse(text), place = j => ({strong: 0, weak: 2}[j.ai?.fit] ?? 1);
+  now.jobs = [...now.jobs, ...JSON.parse(more).jobs].sort((a, b) => place(a) - place(b) || b.score - a.score);
   if (JSON.stringify(now) !== JSON.stringify(list)) { list = now; draw(); }
   await status();
 }

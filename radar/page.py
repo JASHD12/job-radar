@@ -5,7 +5,7 @@ from .mail import line
 from .match import Match
 from .state import age, stamp
 
-NAME, BLOCK = "list.page", 65536                                 # filled up to whole blocks: the size of the public file does not tell the number of jobs
+NAME, MORE, BLOCK = "list.page", "more.page", 65536                                 # filled up to whole blocks: the size of the public file does not tell the number of jobs
 FIT = {"strong": 0, None: 1, "possible": 1, "weak": 2}
 ORDER = {"good fit": 0, "gap": 1, "unsure": 2}
 
@@ -76,7 +76,12 @@ def entry(run, k, rec):
             "url": link if link.startswith("https://") else "", "ai": {"fit": ai["fit"], "summary": line(ai["summary"], 300), "gaps": [line(w, 80) for w, _ in ai["gaps"]]} if ai else None}
 
 
-def text(run, dropped, boards):
-    return json.dumps({"jobs": [entry(run, k, r) for k, r in shown(run)], "kit": (run.status.get("since") or "")[:10], "held": run.status.get("held") or "",
+def text(run, dropped, boards, rows):
+    return json.dumps({"jobs": [entry(run, k, r) for k, r in rows if k[:2] not in sources.INDEXES], "kit": (run.status.get("since") or "")[:10], "held": run.status.get("held") or "",
                        "dropped": dropped, "boards": boards, "ai": bool(run.client),
                        "ai_silent": bool(run.client and run.status.get("ai_bad") and age(run.status["ai_bad"]) > 3)}, ensure_ascii=False, sort_keys=True)
+
+
+def more(run, rows):
+    """The jobs from lists of many companies, in a file of their own: they change once an hour, the others in every search"""
+    return json.dumps({"jobs": [entry(run, k, r) for k, r in rows if k[:2] in sources.INDEXES]}, ensure_ascii=False, sort_keys=True)

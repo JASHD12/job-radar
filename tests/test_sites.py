@@ -282,3 +282,32 @@ def test_the_company_knows_its_jobs_better_than_a_job_board(folder):
     assert titles(("an", "Acorn SE", {}), ("gh", "Acorn", {"gone": "2026-01-01"})) == []           # closed at the company: closed everywhere
     assert titles(("an", "Acorn SE", {"t": "Data Engineer"}), ("gh", "Acorn", {})) == [("an", "Acorn", "Data Engineer"), ("gh", "Acorn", "Backend Engineer")]
     assert titles(("an", "Birch AG", {"first": days(15)}), ("gh", "Acorn", {"first": days(15)})) == [("gh", "Acorn", "Backend Engineer")]       # nobody says when the first one was closed
+
+
+def test_freehire(web, folder):
+    row = lambda n, title, company="Acorn", where="", lands=("de",), **more: {"public_slug": f"job-{n}", "title": title, "company": company, "company_slug": company.lower(), "location": where, "cities": ["Berlin"], "countries": list(lands),
+                                                                              "created_at": DAY(1), "apply_url": f"https://freehire.me/api/v1/go/{n}", "description": AD, "enrichment": {"employment_type": "full_time"}, **more}
+    rows, meta = [], {}
+    calls = web(lambda url, _: {"data": rows, "meta": {"total": len(rows), **meta}})
+    p, board = core.profile(core.read_kit(folder)), lambda b: sources.Board("fh", b, "", "all", "-")
+    found = lambda b: [(j.id, spot, firm) for j, spot, title, firm, *_ in sources.read_board(p, board(b), {}, set()).new]
+    ids = lambda *n: [sites.short(f"job-{i}") for i in n]
+    rows[:] = [row(1, "Backend Engineer"), row(2, "Data Engineer", "Jobgether"), row(3, "Cloud Engineer", apply_url="http://x.example"), row(4, "Data Engineer", where="Wroclaw", lands=("de", "pl")),
+               row(5, "Platform Engineer", where="Remote", lands=("de", "pl")), row(6, "Machine Learning Engineer", where="Aurich, DE, 26607", lands=("de", "us")), row(7, "Koch")]
+    assert found("de-software") == [(i, "DE", "Acorn") for i in ids(1, 5, 6)]                        # no recruiter, no open link, not Wroclaw
+    assert "countries=DE" in calls[0] and "company_slug" not in calls[0] and "category=software_engineering" in calls[0]
+    rows[:] = [row(1, "Backend Engineer", "Adobe", "Noida", ("in",))]
+    assert found("in-cloud") == [(ids(1)[0], "IN", "Adobe")] and "company_slug=" in calls[-1] and "adobe" in calls[-1]
+    rows[:] = [row(1, "Backend Engineer", "Apply-careers-hsbc-com", "Pune", ("in",))]
+    assert found("in-cloud") == [(ids(1)[0], "IN", "HSBC")]                                          # our name for it
+    rows[:] = [row(1, "Backend Engineer", where="Remote - Europe", lands=("fr", "pl")), row(2, "Backend Engineer", where="Remote - Europe", lands=("fr", "de"))]
+    assert found("eu-data") == [(ids(1)[0], "EU", "Acorn")]                                          # the second one comes with the list of Germany
+    meta["ignored_params"] = ["category"]
+    r = sources.read_board(p, board("de-data"), {}, set())
+    assert (r.state, r.error) == ("error", "LookupError")
+
+
+def test_names_of_the_index():
+    words = [x for line in open(sites.COMPANIES, encoding="utf-8") if not line.startswith("#") for x in line.split()]
+    slugs = [x.partition("=")[0] for x in words]
+    assert all(core.re.fullmatch(r"[a-z0-9-]+=\S+", x) for x in words) and len(slugs) == len(set(slugs)) > 300

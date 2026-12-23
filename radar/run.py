@@ -101,13 +101,15 @@ class Run:
                 self.st.delete(name)
         alive = {self.st.text_name(k) for k, r in self.jobs.items() if r.get("v") and age(r["first"]) <= 24 * keep["texts"]}
         waiting = {self.st.text_name(k) for k, i in self.items.items() if i["state"] == "pending" and k in self.jobs}
-        on_page = {self.st.text_name(k) for k, _ in page.shown(self)}
+        rows = page.shown(self)
+        on_page = {self.st.text_name(k) for k, _ in rows}
         for name in self.st.names("texts"):
             if name not in alive | waiting | on_page:
                 self.st.delete(name)
         for name, value in (("status.enc", self.status), ("run.json", self.run), ("boards.json", self.boards), ("alerts.enc", self.items)):
             self.st.write_json(name, value)
-        self.st.write(page.NAME, page.text(self, [line_of(r, 0) for r in self.dropped()], self.problems()), page.BLOCK)
+        self.st.write(page.NAME, page.text(self, [line_of(r, 0) for r in self.dropped()], self.problems(), rows), page.BLOCK)
+        self.st.write(page.MORE, page.more(self, rows), page.BLOCK)
         self.st.push()
 
     # ---- for lists and page ----
@@ -200,7 +202,7 @@ class Run:
         groups = collections.defaultdict(list)
         for n in names:
             groups[sources.sites.line(*n.split("/", 1))].append(n)
-        pools = [concurrent.futures.ThreadPoolExecutor(1 if system[:2] in ("ef", "wd") else 8) for system in groups]        # Eightfold and Workday are slow: one list after the other, or none gets to its end
+        pools = [concurrent.futures.ThreadPoolExecutor(1 if system[:2] in ("ef", "wd", "fh") else 8) for system in groups]        # Eightfold and Workday are slow: one list after the other, or none gets to its end
         try:
             for f in concurrent.futures.as_completed([pool.submit(one, n) for pool, g in zip(pools, groups.values()) for n in g]):
                 if f.result()[1] and f.result()[1][1].state != "cut":          # cut: it counts as not reached and comes first in the next search
@@ -298,7 +300,7 @@ class Run:
         if r.state == "ok":
             unsure = (name[:2] == "sr" or paged) and r.complete and any(s[1] == "1" for s in seen.values())       # the next reading must be complete too
             b["etags"] = {} if late or unsure else r.etags
-            if full and not late:
+            if full and not late and (r.complete or name[:2] != "fh"):           # a list cut by the time limit is read in full again, or closed jobs would stay
                 b["full"] = t
 
     def due(self):

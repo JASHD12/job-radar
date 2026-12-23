@@ -1,0 +1,49 @@
+# short name of a company at freehire.me=our name for it   (_ in a name is a space). In India only these companies are asked for: no recruiters, no outsourcing firms
+ab-global=AB_Global ab-inbev=AB_InBev abb=ABB abbott=Abbott abnormal-ai=Abnormal_AI accops=Accops aci-worldwide=ACI_Worldwide acv-auctions=ACV_Auctions adobe=Adobe adp=ADP aerospike=Aerospike
+air-liquide=Air_Liquide airbus=Airbus airtel=Airtel akamai=Akamai akamai-technologies=Akamai align-technology=Align_Technology allianz=Allianz alstom=Alstom alteryx=Alteryx amadeus=Amadeus
+advanced-micro-devices=AMD american-express=American_Express ameriprise-financial=Ameriprise amgen=Amgen analog-devices=Analog_Devices aon=Aon apollo-io=Apollo.io applied-materials=Applied_Materials
+aptiv=Aptiv aptos=Aptos arcesium=Arcesium arctic-wolf=Arctic_Wolf aristocrat-leisure=Aristocrat arm=Arm arrow-electronics=Arrow careers-arrow-com=Arrow arrow=Arrow aspen-tech=Aspen_Tech
+assaabloy-jobs2web-com=ASSA_ABLOY astrazeneca=AstraZeneca athena-health=athenahealth atlassian=Atlassian autodesk=Autodesk automation-anywhere=Automation_Anywhere avnet=Avnet axiom=Axiom
+bajaj-auto=Bajaj_Auto baker-hughes=Baker_Hughes barclays=Barclays bayer=Bayer becton-dickinson-company=BD bentleysystems-wd5-myworkdayjobs-com-bentley=Bentley bharatpe=BharatPe birdeye=Birdeye
+blackbaud=Blackbaud blackhawk-network=Blackhawk_Network blackline=BlackLine blackrock=BlackRock blackstone=Blackstone careers-blueyonder-com=Blue_Yonder jda=Blue_Yonder bmc=BMC bny=BNY boeing=Boeing
+the-boeing-company=Boeing booking-holdings=Booking.com boston-scientific=Boston_Scientific broadcom=Broadcom broadridge=Broadridge browserstack=BrowserStack bt-group=BT bullhorn=Bullhorn
+cadence=Cadence candescent=Candescent cargill=Cargill caterpillar=Caterpillar cba=CBA cerence=Cerence charles-schwab=Charles_Schwab check-point-software-technologies=Check_Point
+osv-chegg-wd5-myworkdayjobs-com-chegg=Chegg chess-com=Chess.com chevron=Chevron ciena=Ciena the-cigna-group=Cigna cigna-group=Cigna cisco=Cisco citi=Citi clarivate=Clarivate cleartrip=Cleartrip
+cloud-software-group=Cloud_Software_Group cohesity=Cohesity colt-group=Colt comcast=Comcast conde-nast=Condé_Nast copeland=Copeland cornerstone=Cornerstone careers-corning-com=Corning corning=Corning
+cotiviti=Cotiviti coupang-internal=Coupang crowdstrike=CrowdStrike cummins=Cummins cvent=Cvent d-matrix=d-Matrix daimler-truck=Daimler_Truck danaher=Danaher dassault-systemes=Dassault_Systèmes
+dayforce=Dayforce dazn=DAZN dbs=DBS decentro=Decentro dell-technologies=Dell db=Deutsche_Bank dexcom=Dexcom dhl=DHL diebold-nixdorf=Diebold_Nixdorf disney=Disney the-walt-disney-company=Disney
+dover=Dover dream11=Dream11 drivewealth=DriveWealth dtcc=DTCC duckcreek=Duck_Creek e6data=e6data eaton=Eaton ebay=eBay edgeverve-systems=EdgeVerve elevance-health=Elevance_Health elsevier=Elsevier
+emerson-electric=Emerson equifax=Equifax equinix=Equinix ericsson=Ericsson euronet-worldwide=Euronet everseen=Everseen expedia-group=Expedia experian=Experian extreme-networks=Extreme_Networks
+exxon-mobil=ExxonMobil f5=F5 factset=FactSet fedex=FedEx fidelity-investments=Fidelity finix=Finix fidelity-national-information-services=FIS careers-fisglobal-com=FIS fiserv=Fiserv flexera=Flexera
+ford-motor-company=Ford ford-global=Ford forescout=Forescout forterro=Forterro fortinet=Fortinet fortive=Fortive franklin-templeton=Franklin_Templeton freshworks=Freshworks fynd=Fynd gartner=Gartner
+ge-aerospace=GE_Aerospace ge-healthcare=GE_HealthCare ge-vernova=GE_Vernova general-mills=General_Mills genesys=Genesys gilead-sciences=Gilead globalfoundries=GlobalFoundries
+gokwik-commerce-solutions=GoKwik goldman-sachs=Goldman_Sachs hdpc-fa-us2-oraclecloud-com-cx-3002=Goldman_Sachs gsk=GSK guidewire=Guidewire haleon=Haleon hansen-technologies=Hansen_Technologies
+harmonic=Harmonic hero-motocorp=Hero_MotoCorp hilton=Hilton hitachi=Hitachi hitachi-energy=Hitachi_Energy hiver=Hiver honeywell=Honeywell honeywell-international=Honeywell
+honeywell-technologies=Honeywell houzz=Houzz hp=HP hewlett-packard-hp=HP hpe=HPE hewlett-packard-enterprise=HPE hsbc=HSBC apply-careers-hsbc-com=HSBC ibm=IBM ibs-software=IBS_Software icertis=Icertis
+icims=iCIMS idemia=IDEMIA idfcfirstbankcareers-phenompro-com=IDFC_First_Bank idfc-first-bank=IDFC_First_Bank imc-trading=IMC_Trading indigochart=IndiGo indrive=inDrive infor=Infor ing-hubs=ING
+inmobi=InMobi innovaccer-analytics=Innovaccer intel=Intel intuit=Intuit itilite=itilite johnson-johnson=J&J jabil=Jabil jefferies=Jefferies jones-lang-lasalle-jll=JLL johnson-controls=Johnson_Controls
+jp-morgan-chase=JPMorganChase chase=JPMorganChase jpmc=JPMorganChase juspay=Juspay keysight-technologies=Keysight kla=KLA kotak=Kotak kotak-mahindra-bank=Kotak the-kraft-heinz-company=Kraft_Heinz
+kraft-heinz=Kraft_Heinz kredx=KredX lam-research=Lam_Research opportunities-lamresearch-com=Lam_Research lattice-semiconductor=Lattice lenskart-com=Lenskart light-wonder=Light_&_Wonder
+lnw=Light_&_Wonder eli-lilly=Lilly eli-lilly-and-company=Lilly linde=Linde lbg=Lloyds lookout=Lookout lotusflare=LotusFlare lowes=Lowe's lpl-financial-global-capability-center=LPL_Financial lseg=LSEG
+lytx-careers=Lytx lyzr-ai=Lyzr maersk=Maersk mahindra-mahindra=Mahindra makemytrip=MakeMyTrip marsh=Marsh marsh-mclennan=Marsh mastercard=Mastercard maxlinear=MaxLinear mcafee=McAfee
+mcdonalds=McDonald's medtronic=Medtronic mercedes-benz=Mercedes-Benz mercedes-benz-group=Mercedes-Benz merck-kgaa-darmstadt-germany=Merck_KGaA careers-merckgroup-com=Merck_KGaA meta=Meta micron=Micron
+micron-technology=Micron microsoft=Microsoft millennium-management=Millennium miq=MiQ mitel=Mitel mdlz=Mondelez recruiting-mdlz-com=Mondelez moneygram=MoneyGram moodys=Moody's morningstar=Morningstar
+msci=MSCI jobs-msd-com=MSD msd-phenompro-com=MSD merck=MSD n-able=N-able nasdaq=Nasdaq natwest-group=NatWest navex=NAVEX ncr-voyix=NCR_Voyix nemetschek-india=Nemetschek netapp=NetApp netflix=Netflix
+nextracker=Nextracker nike=Nike nokia=Nokia nomura=Nomura northern-trust=Northern_Trust novartis=Novartis novo-nordisk=Novo_Nordisk nurix=Nurix nvent=NVent nvidia=NVIDIA o9-solutions=o9_Solutions
+okta=Okta onetrust-llc-sandbox=OneTrust onetrust=OneTrust open-text=OpenText tech-uhc=Optum tech-optum-health-technology=Optum tech-optumrx=Optum tech-optum-ai=Optum tech-optum-international=Optum
+tech-optum-financial-services=Optum optum-health-financial-tech=Optum tech-oi-tech-engineering=Optum tech-oi-provider-tech-services=Optum tech-chief-digital-office=Optum
+tech-global-tech-services=Optum palo-alto-networks=Palo_Alto_Networks palo-alto-networks-india=Palo_Alto_Networks palo-alto-networks-india-technologies=Palo_Alto_Networks payu=PayU pearson=Pearson
+pepsico=PepsiCo pharmeasy=PharmEasy philips=Philips royal-philips=Philips pitney-bowes=Pitney_Bowes planview=Planview platform9-systems=Platform9 policybazaar=Policybazaar
+powerschool-group=PowerSchool procore=Procore careers-procore-com=Procore procter-gamble=Procter_&_Gamble procter-gamble-p-g=Procter_&_Gamble prudential=Prudential ptc=PTC pure-storage=Pure_Storage
+q2ebanking=Q2 qualcomm=Qualcomm qualys=Qualys qube-research-technologies=Qube_Research rakuten=Rakuten ralliant=Ralliant relx=RELX resideo=Resideo rialtic=Rialtic rippling=Rippling roche=Roche
+rockwell-automation=Rockwell_Automation rolls-royce=Rolls-Royce careers-royalenfield-com=Royal_Enfield rsm=RSM s-p-global=S&P_Global spgi=S&P_Global careers-spglobal-com=S&P_Global samsung=Samsung
+sas=SAS sbi-card=SBI_Card schneider-electric=Schneider_Electric seismic=Seismic semtech=Semtech servicetitan=ServiceTitan shell=Shell siemens-healthineers=Siemens_Healthineers si-five=SiFive
+signify=Signify simplisafe=SimpliSafe singlestore-linkedin=SingleStore sita-switzerland=SITA slb=SLB soti-wd3-myworkdayjobs-com-referral-job-posting-site=SOTI sprinklr=Sprinklr sprinto=Sprinto
+ss-c-technologies=SS&C jobs-standardchartered-com=Standard_Chartered staples=Staples state-street=State_Street stonex-group=StoneX stryker=Stryker greenlightplanet=Sun_King greenlight-planet=Sun_King
+suse=SUSE swiss-re=Swiss_Re symphonyai=SymphonyAI symplr=Symplr synchronoss-technologies=Synchronoss target=Target te-connectivity=TE_Connectivity teladoc=Teladoc tesco=Tesco
+texas-instruments=Texas_Instruments texas-instruments-india=Texas_Instruments thales=Thales the-hartford=The_Hartford thermo-fisher-scientific=Thermo_Fisher thomson-reuters=Thomson_Reuters tjx=TJX
+tomtom=TomTom trading-technologies=Trading_Technologies tranzact=Tranzact trinet=TriNet jobs-trinet-com-trinet-com=TriNet trust-wallet=Trust_Wallet udaan=Udaan ukg=UKG ul-solutions=UL_Solutions
+ultraviolette-automotive=Ultraviolette uniphore=Uniphore united-airlines=United_Airlines valeo=Valeo vanguard=Vanguard vantiva=Vantiva verint=Verint verisk=Verisk verizon-communications=Verizon
+vertafore=Vertafore vertexinc=Vertex viasat=Viasat visa=Visa visa-wd5-myworkdayjobs-com-visa-talent-portal=Visa vodafone=Vodafone volvo-group=Volvo vontier=Vontier wabtec=Wabtec walmart=Walmart
+wells-fargo=Wells_Fargo wex=WEX whatfix=Whatfix workday=Workday workindia=WorkIndia wtw=WTW xtx-markets=XTX_Markets xylem=Xylem yahoo=Yahoo zebra=Zebra zeiss=ZEISS zeotap=Zeotap zepto=Zepto
+zeronorth=ZeroNorth jobs-zf-com=ZF zimmer-biomet=Zimmer_Biomet zomato=Zomato zomato1=Zomato zuper=Zuper
