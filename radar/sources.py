@@ -176,7 +176,7 @@ def read_board(p, board, etags, known, since="", again=(), stop=float("inf")):
                     spot = place(offices(j)[:3000], "", board.home)
                     if not spot:
                         r.outside.append(j.id)                   # its page was read: do not read it again in every run
-                if not spot or spot == "IN" and board.group == "startup":        # startups count only in Germany and remote in Europe
+                if not spot or spot == "IN" and board.group == "europe":         # outsourcing firms count only in Germany and remote in Europe
                     continue
                 if j.date and j.date < since:
                     r.old.append(j.id)

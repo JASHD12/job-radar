@@ -21,7 +21,7 @@ def web(monkeypatch):
     return use
 
 
-def read(system, token, known=(), etags=None, group="major", home="-"):
+def read(system, token, known=(), etags=None, group="all", home="-"):
     jobs, tags, whole = sources.listing(sources.Board(system, token, "X", group, home), etags or {}, known)
     return jobs, tags, whole
 
@@ -41,7 +41,7 @@ def test_personio(web, folder):
     assert whole and tags == {"no tag": ""} and spot(a) == "DE" and a.date == "2026-12-20" and (a.title, a.url) == ("Backend Engineer", "https://acorn.jobs.personio.de/job/1?language=en")
     assert "Your profile\n" in sources.full_text(a) and "3+ years of Python" in sources.full_text(a) and "München" in a.where
     assert b.title == "Softwareentwickler" and b.url.endswith("language=de") and "Du kannst Python" in b.text        # exists only in German
-    r = sources.read_board(core.profile(core.read_kit(folder)), sources.Board("pe", "acorn", "Acorn", "startup", "DE"), {}, set())
+    r = sources.read_board(core.profile(core.read_kit(folder)), sources.Board("pe", "acorn", "Acorn", "all", "DE"), {}, set())
     assert {j.id: why for j, _, _, _, why, _ in r.new} == {"1": None, "2": None, "3": "contract", "4": "contract"}
 
 
@@ -170,7 +170,7 @@ def test_a_long_list_gets_further_every_time(web, folder, monkeypatch):
     web(answer)
     p, seen = core.profile(core.read_kit(folder)), set()
     for turn in 1, 2, 3:
-        r = sources.read_board(p, sources.Board("ef", "infineon-in", "X", "major", "-"), {}, seen, stop=clock[0] + 100)
+        r = sources.read_board(p, sources.Board("ef", "infineon-in", "X", "all", "-"), {}, seen, stop=clock[0] + 100)
         assert (r.state, r.complete) == ("ok", False) and 3 <= len(r.new) <= 6 and r.late
         seen |= {j.id for j, *_ in r.new}
     assert len(seen) >= 9
@@ -189,7 +189,7 @@ def test_a_few_missing_texts_do_not_load_all_pages_again(web, folder):
             raise sources.Paused
         return {"data": {"jobDescription": "Java"}}
     web(answer)
-    r = sources.read_board(core.profile(core.read_kit(folder)), sources.Board("ef", "infineon-in", "X", "major", "-"), {}, set())
+    r = sources.read_board(core.profile(core.read_kit(folder)), sources.Board("ef", "infineon-in", "X", "all", "-"), {}, set())
     assert (r.state, r.refused, len(r.new), len(r.late)) == ("ok", True, 2, 3)
 
     class Memory:
@@ -206,7 +206,7 @@ def test_a_few_missing_texts_do_not_load_all_pages_again(web, folder):
 
 def test_no_time_left_is_no_error(web, folder):
     web(lambda url, _: {"hits": 0, "jobs": []})
-    r = sources.read_board(core.profile(core.read_kit(folder)), sources.Board("am", "amazon", "Amazon", "major", "-"), {}, set(), stop=0)
+    r = sources.read_board(core.profile(core.read_kit(folder)), sources.Board("am", "amazon", "Amazon", "all", "-"), {}, set(), stop=0)
     assert (r.state, r.error) == ("cut", "")
 
 

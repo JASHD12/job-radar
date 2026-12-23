@@ -7,7 +7,8 @@ from . import core, sources
 LANDS = {"de": "Germany", "in": "India"}
 FEEDS = {"google": "https://www.google.com/about/careers/applications/jobs/feed.xml", "servicenow": "https://careers.servicenow.com/jobs/xml/?rss=true",
          "nutanix": "https://careers.nutanix.com/en/jobs/xml/?rss=true",
-         **{t: f"https://{t}.teamtailor.com/jobs.rss" for t in ("teamviewer", "iqm")},
+         **{t: f"https://{t}.teamtailor.com/jobs.rss" for t in ("teamviewer", "iqm", "blocks", "heydata", "mangopay", "paysend", "spacelift", "stillfrontgroup", "viragames", "volue", "73strings", "atlasconsolidatedpteltd",
+                                                                       "elsa")},
          **{t: f"https://{host}/googlefeed.xml" for t, host in {"bmw": "jobs.bmwgroup.com", "volkswagen": "jobs.volkswagen-group.com", "zf": "jobs.zf.com", "rohde-schwarz": "job.rohde-schwarz.com",
             "adesso": "jobs.adesso-group.com", "gft": "jobs.gft.com", "1und1": "career.1and1.org", "hensoldt": "jobs.hensoldt.net", "schaeffler": "jobs.schaeffler.com",
             "adidas": "jobs.adidas-group.com", "dlr": "jobs.dlr.de"}.items()}}

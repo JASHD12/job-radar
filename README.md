@@ -2,7 +2,7 @@
 
 Reads the official job lists of more than 400 companies every 15 to 20 minutes, slower ones every hour or two, compares every new job with a private skills file (the "kit") and shows the good matches on a website that opens only with a password.
 
-- Places: Germany and India, startups only in Germany, plus remote jobs open to Europe.
+- Places: Germany and India, plus remote jobs open to Europe. Outsourcing firms without their jobs in India.
 - Sources: the public job lists of Greenhouse, Ashby, Lever, SmartRecruiters and the systems in `radar/sites.py`, plus the open lists of some company sites. The companies are in `data/companies.txt`.
 - This repository is public, the personal part is not: kit, matches and job texts are encrypted with the password `RADAR_KEY`. Results appear only on the locked website and, if you want, by e-mail.
 

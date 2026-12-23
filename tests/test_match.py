@@ -58,7 +58,7 @@ def test_what_is_new_on_the_page(world, tmp_path):
     w = world
     w.post("acme", 9, "Kafka Engineer", text=AD + "\n<li>8+ years of professional experience</li>")
     ready(w)
-    (w.repo / "data/companies.txt").write_text("gh startup DE acme=Acme late=Late\ngh major - big=Big\n")
+    (w.repo / "data/companies.txt").write_text("gh europe DE acme=Acme late=Late\ngh all - big=Big\n")
     w.post("late", 1, "Data Engineer", "2026-12-10")
     w.radar()
     new = lambda: {j["title"]: not j["open"] for j in w.page()["jobs"]}
@@ -147,7 +147,7 @@ def test_all_pages_once_a_day(monkeypatch, folder):
         n = 150 if "country=de" in url else 0
         return {"content": [{"id": f"de{i}", "name": "Sales Manager"} for i in range(start, min(n, start + 100))]}, "t"
     monkeypatch.setattr(sources, "call", call)
-    p, board, known = core.profile(core.read_kit(folder)), sources.Board("sr", "x", "X", "major", "DE"), {f"de{i}" for i in range(150)}
+    p, board, known = core.profile(core.read_kit(folder)), sources.Board("sr", "x", "X", "all", "DE"), {f"de{i}" for i in range(150)}
     full, quick = sources.read_board(p, board, {}, known), sources.read_board(p, board, {"x": "t"}, known)
     assert (full.complete, len(full.ids), quick.complete, len(quick.ids)) == (True, 150, False, 100)
 

@@ -101,7 +101,7 @@ def test_card_shows_the_german_place(s, w, where, shown):
 
 
 def test_one_broken_ad_does_not_stop_the_board(monkeypatch, folder):
-    p, board = core.profile(core.read_kit(folder)), sources.Board("gh", "x", "X", "startup", "DE")
+    p, board = core.profile(core.read_kit(folder)), sources.Board("gh", "x", "X", "all", "DE")
 
     def call(system, url, etag=None):
         if url.endswith("/2"):
@@ -113,13 +113,21 @@ def test_one_broken_ad_does_not_stop_the_board(monkeypatch, folder):
     r.new[0][2].encode()
 
 
+def test_group_europe_leaves_jobs_in_india_out(monkeypatch, folder):
+    jobs = [{"id": i, "title": "Backend Engineer", "first_published": "2026-12-20", "location": {"name": w}, "absolute_url": "https://example.com"} for i, w in enumerate(("Berlin, Germany", "Pune, India", "Remote, Europe"))]
+    monkeypatch.setattr(sources, "call", lambda system, url, etag=None: ({"jobs": jobs} if url.endswith("/jobs") else {"content": "x"}, None))
+    p = core.profile(core.read_kit(folder))
+    got = lambda group: [spot for _, spot, *_ in sources.read_board(p, sources.Board("gh", "x", "X", group, "-"), {}, set()).new]
+    assert got("all") == ["DE", "IN", "EU"] and got("europe") == ["DE", "EU"]
+
+
 def test_smartrecruiters_pages(monkeypatch):
     def call(system, url, etag=None):
         start = int(url.partition("&offset=")[2] or 0)
         n = 250 if "country=de" in url else 3
         return {"content": [{"id": f"{url[url.index('country=') + 8:][:2]}{i}", "name": "Engineer"} for i in range(start, min(n, start + 100))]}, "t"
     monkeypatch.setattr(sources, "call", call)
-    board = sources.Board("sr", "x", "X", "major", "DE")
+    board = sources.Board("sr", "x", "X", "all", "DE")
     assert [len(sources.listing(board, {}, known)[0]) for known in (set(), {"de99"}, {"de199"})] == [253, 103, 203]
     assert sources.listing(board, {}, set())[2] and not sources.listing(board, {}, {"de99"})[2]
 
@@ -127,7 +135,7 @@ def test_smartrecruiters_pages(monkeypatch):
 def test_company_list():
     boards = sources.companies(HERE.parent / "data/companies.txt")
     assert len(boards) == len({(b.system, b.token) for b in boards}) > 300
-    assert {b.group for b in boards} == {"startup", "major"} and {b.home for b in boards} <= {"DE", "IN", "EU", "-"} and {b.system for b in boards} == set(sources.SPACING)
+    assert {b.group for b in boards} == {"all", "europe"} and {b.home for b in boards} <= {"DE", "IN", "EU", "-"} and {b.system for b in boards} == set(sources.SPACING)
 
 
 class World:
@@ -143,7 +151,7 @@ class World:
             shutil.copytree(HERE.parent / name, self.repo / name, ignore=shutil.ignore_patterns("__pycache__"))
         shutil.copy(HERE.parent / "config.yaml", self.repo)
         (self.repo / "data").mkdir()
-        (self.repo / "data/companies.txt").write_text("gh startup DE acme=Acme\ngh major - big=Big\n")
+        (self.repo / "data/companies.txt").write_text("gh europe DE acme=Acme\ngh all - big=Big\n")
         (top / "box").mkdir()
         self.post("acme", 1, "Backend Engineer", "2026-12-20")
         self.post("acme", 2, "Sales Manager", "2026-12-20")
@@ -414,7 +422,7 @@ def test_broken_text_and_strange_times(world):
 def test_later_board_and_wrong_password(world):
     ready(world)
     w = world
-    (w.repo / "data/companies.txt").write_text("gh startup DE acme=Acme late=Late\ngh major - big=Big\n")
+    (w.repo / "data/companies.txt").write_text("gh europe DE acme=Acme late=Late\ngh all - big=Big\n")
     w.post("late", 1, "Data Engineer", "2026-12-10")
     w.radar()
     assert w.mails() == []

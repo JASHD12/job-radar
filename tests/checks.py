@@ -137,7 +137,7 @@ def rules():
         return lever if system == "lv" else {"content": pad, "jobs": [{"id": i, "title": "Backend Engineer", "location": {"name": "Berlin"}, "absolute_url": ""} for i in (1, 2, 3)]}
     real, r.get = r.get, answer
     for system, new, error in ("lv", 3, ""), ("gh", 2, "x: OSError 404"):
-        got = r.read_board(P, system, ("x", "X", "startup", "DE"), "")
+        got = r.read_board(P, system, ("x", "X", "all", "DE"), "")
         yield f"one broken ad does not stop the board, {system}", (len(got[2]), got[3]), (new, error)
     r.get = real
 
