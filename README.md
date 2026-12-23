@@ -1,9 +1,9 @@
 # Job Radar
 
-Reads the official job lists of more than 400 companies every 15 to 20 minutes, slower ones every hour or two, compares every new job with a private skills file (the "kit") and shows the good matches on a website that opens only with a password.
+Reads the official job lists of more than 800 companies every 15 to 20 minutes, slower ones every hour or two, and two open job lists for companies without such a list, compares every new job with a private skills file (the "kit") and shows the good matches on a website that opens only with a password.
 
 - Places: Germany and India, plus remote jobs open to Europe. Outsourcing firms without their jobs in India.
-- Sources: the public job lists of Greenhouse, Ashby, Lever, SmartRecruiters and the systems in `radar/sites.py`, plus the open lists of some company sites. The companies are in `data/companies.txt`.
+- Sources: the public job lists of Greenhouse, Ashby, Lever, SmartRecruiters and the systems in `radar/sites.py`, plus the open lists of some company sites. The companies are in `data/companies.txt`. Two lists hold jobs of many companies: [arbeitnow.com](https://www.arbeitnow.com) (Germany) and [freehire.me](https://freehire.me) (career portals that no reader here can read, never copies from job platforms). In India only the companies in `data/index.txt` are asked for there. A job that the company's own list knows is never shown from these two.
 - This repository is public, the personal part is not: kit, matches and job texts are encrypted with the password `RADAR_KEY`. Results appear only on the locked website and, if you want, by e-mail.
 
 ## Branches
@@ -38,7 +38,7 @@ Reads the official job lists of more than 400 companies every 15 to 20 minutes, 
 
 `docs/` is a plain page without any job in it. It loads the encrypted list from the branch `state` and opens it in your browser. The password is never sent or stored. "Remember on this device" keeps a key in the browser that cannot be exported; "Lock" deletes it.
 
-The number of a job says how close it is to the jobs the owner of the kit applies to (`radar/match.py`). It is learned from the kit, so a new kit changes the order by itself. A job stands under "Applied" when the kit has an application at that company and a saved ad with nearly the same text. A job that is open in several cities is one entry with a link to every posting. The marks "Applied" and "Hidden" that you set yourself are saved only in that browser. A new result can take five minutes to appear, because GitHub keeps files that long in its cache.
+The number of a job says how close it is to the jobs the owner of the kit applies to (`radar/match.py`). It is learned from the kit, so a new kit changes the order by itself. A job stands under "Applied" when the kit has an application at that company and a saved ad with nearly the same text. A job that is open in several cities is one entry with a link to every posting. The section "Companies" at the end of the page names every company that is searched, how it is read, and why an open job is hidden. The marks "Applied" and "Hidden" that you set yourself are saved only in that browser. A new result can take five minutes to appear, because GitHub keeps files that long in its cache.
 
 All websites of one GitHub account share the storage of the browser. Do not publish code from strangers on another website of this account.
 
