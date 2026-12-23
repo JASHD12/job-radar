@@ -328,6 +328,8 @@ FULL = re.compile(rf"(?i)\b(?:{_full}{_or}{_part}|{_part}{_or}{_full}|(?:permane
 LANGUAGE = re.compile(r"(?i)\b(german|french|dutch|spanish|italian|polish|portuguese|turkish|japanese|korean|mandarin|arabic|swedish|danish|"
                       r"norwegian|finnish|czech)\b(?!y)")
 UNSURE = re.compile(r"(?i)\b(qa|quality assurance|sdet|test(?:ing)?|validation|verification|security)\b")
+TEST_WORK = re.compile(r"(?i)\b\d{1,2}\s*(?:\+|(?:-|–|to)\s*\d{1,2})?\s*\+?\s*(?:years?|yrs)\b(?:\s+of)?(?:\s+[\w-]+){0,2}?(?:\s+experience)?\s+(?:in|with|of|as an?)\s+(?:(?:software|manual|automated)\s+){0,2}"
+                       r"(?:test(?:ing|er)?|test automation|automation testing|quality (?:engineering|assurance)|qa|sdet)\b")       # a test job under a normal title
 TOP = re.compile(r"(?i)\b(staff|principal|head of|director|distinguished|fellow)\b")
 SENIOR = re.compile(r"(?i)\b(senior|sr\.?|(?:team)?lead|teamleit\w*|architect|expert|iii|iv)\b")
 MTS = re.compile(r"(?i)\bmembers? of (?:the )?technical staff\b|\bMTS\b")          # the normal engineer title at AI labs
@@ -360,7 +362,8 @@ GERMAN = re.compile(rf"(?i)\b(?:{LV})\b[^.;\n]{{0,45}}{DE}|{DE}[^.;\n]{{0,45}}\b
                     r"\b(?:gut|sicher|solid|fundiert|exzellent|ausgezeichnet|hervorragend)e?[nrs]?\s+(?:[\w-]+\s+){0,3}deutsch(?:kenntnisse|-\s*und\s+englisch)|"
                     r"\b(?:in|of|both|speak|write|written|spoken)\s+(?:both\s+)?(?:english\s*(?:and|&)\s*german|german\s*(?:and|&)\s*english)\b"
                     r"(?!\s*(?:-|class|lesson|course|team|market|speaking|version|website|colleague))|"
-                    r"\bauf\s+(?:englisch\s+und\s+(?:auf\s+)?deutsch|deutsch\s+und\s+(?:auf\s+)?englisch)\b")
+                    r"\bauf\s+(?:englisch\s+und\s+(?:auf\s+)?deutsch|deutsch\s+und\s+(?:auf\s+)?englisch)\b|"
+                    r"\b(?:auf|in)\s+(?:deutsch|englisch)(?:e[rn])?\s+(?:als|wie)\s+auch\s+(?:(?:auf|in)\s+)?(?:deutsch|englisch)(?:e[rn]\s+sprache)?\b")
 OPTIONAL_WORD = re.compile(r"(?i)\b(plus(?!\s+(?:\w+\s+){0,3}(?:german|deutsch))|nice to have|advantage|bonus|not required|not a must|optional|beneficial|helpful|von vorteil|"
                            r"wünschenswert|willingness to learn|and/or|(?:or|oder) englis(?:h|ch)|englis(?:h|ch) (?:or|oder)|no german)\b")
 SOFT = re.compile(r"(?i)\b(?:prefer\w*|ideal(?:ly)?(?!\W+(?:candidate|applicant|profile|person|fit))|desir\w*|welcome|asset|basic|nice|not (?:\w+ ){0,2}(?:required|mandatory|necessary|needed|requirement)|"
@@ -485,7 +488,7 @@ def judge(p, title, text, where, company=""):
         (block if asked - p["years"] >= 2.5 else small).append(f"{asked}+ years")
     elif wished and wished - p["years"] >= 2.5:                  # "Ideally 8+ years"
         small.append(f"{wished}+ years wished")
-    level = MTS.sub(" ", title)
+    level = re.sub(r"(?i)\b(senior|sr\.?)\s*/\s*staff\b", "Senior", MTS.sub(" ", title))         # "Senior/Staff" is open to both
     if TOP.search(level):
         block.append("top level")
     elif SENIOR.search(level) and not BOTH.search(level) and not asked:
@@ -516,7 +519,7 @@ def judge(p, title, text, where, company=""):
         small.append("title names " + ", ".join(missing))
     if block or len(small) > 2:
         return "long shot", points, block + small, own, gap
-    if UNSURE.search(title):
+    if UNSURE.search(title) or TEST_WORK.search(need):
         return "unsure", points, ["test or security role"] + small, own, gap
     if sum(p["proof"][s] == 1 and p["df"][s] <= 0.8 * p["n"] for s in own) < 5:       # a word in over 80% of ads proves nothing
         return "unsure", points, ["few proven skills"] + small, own, gap
