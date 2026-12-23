@@ -46,14 +46,19 @@ Run.jobs["as/x/70"] = {**Run.jobs["as/x/1"], "where": "Pune, India", "u": "https
 Run.jobs["fh/in-data/1"] = {**Run.jobs["as/x/8"], "s": "fh", "b": "in-data", "id": "1", "t": "Data Engineer from a list", "c": "Pine Example"}      # a job of the second file
 Run.jobs["as/x/80"] = {**Run.jobs["as/x/1"], "t": "<img src=x onerror=window.hacked=1> Staff Engineer", "v": "long shot", "why": ["8+ years"], "score": 70, "id": "id80", "u": "https://example.com/80"}
 Run.jobs["as/x/81"] = {**Run.jobs["as/x/1"], "t": "Sales Manager", "v": None, "out": "title", "id": "id81", "u": "javascript:alert(1)"}
-rows = page.shown(Run())
+for i in range(15):                                              # abroad: 12 jobs of one company, two ads that offer help with a visa, one company on the public list
+    firm, city, more = ("Oak Example", "Dublin, Ireland", {}) if i < 12 else ("Elm Example", "Zurich, Switzerland", {"visa": "help"}) if i < 14 else ("Pine Example", "London, UK", {})
+    Run.jobs[f"as/x/far{i}"] = {**Run.jobs["as/x/1"], "id": f"far{i}", "t": f"Backend Engineer abroad {i}", "c": firm, "w": "AB", "where": city, "u": f"https://example.com/far{i}", "v": "good fit", "why": [], "first": ago(48), "ai": None, **more}
+page.sponsors = lambda: {"UK": {"pineexample"}}
+rows, far = page.shown(Run()), page.shown(Run(), True)
+(out / "abroad.page").write_bytes(v.page_seal(page.abroad(Run(), page.few(far), len(far)).encode(), page.BLOCK))
 text = page.text(Run(), ["Sales Engineer · Acorn Example · Germany"], ["gh/acme: error 404 since 2026-12-20, may have moved"], rows)
 (out / "companies.page").write_bytes(v.page_seal(page.companies(Run(), rows, ["Hazel Example"]).encode(), page.BLOCK))
 (out / "more.page").write_bytes(v.page_seal(page.more(Run(), rows).encode(), page.BLOCK))
 (out / "list.page").write_bytes(v.page_seal(text.encode(), page.BLOCK))
 old = json.loads(text)                                           # the list as it was before December 23, 2026: the page must open it too
 for j in old["jobs"]:
-    for name in ("known", "missing", "like", "applied", "more", "risen", "open", "second", "cv"):
+    for name in ("known", "missing", "like", "applied", "more", "risen", "open", "second", "cv", "visa"):
         del j[name]
 (out / "old.page").write_bytes(v.page_seal(json.dumps(old).encode(), page.BLOCK))
 (out / "silent.page").write_bytes(v.page_seal(json.dumps({**json.loads(text), "ai_silent": True}).encode(), page.BLOCK))

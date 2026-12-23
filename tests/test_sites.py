@@ -78,8 +78,9 @@ def test_small_systems(web):
 def test_amazon(web):
     row = lambda i, land: {"id_icims": i, "title": "Software Engineer", "job_path": f"/en/jobs/{i}", "posted_date": "December  2, 2026", "city": "Berlin", "country_code": land, "description": "We", "basic_qualifications": "- 3+ years<br/>- Python", "preferred_qualifications": "Kafka",
                            "is_intern": i == 11, "locations": [json.dumps({"city": c, "normalizedCountryCode": l}) for c, l in (("Seattle", "USA"), ("Berlin", "DEU"))] if i == 10 else []}
-    web(lambda url, _: {"hits": 2, "jobs": [row(10, "DEU"), row(11, "DEU")]} if "DEU" in url else {"hits": 0, "jobs": []})
-    (a, b), tags, whole = read("am", "amazon")
+    calls = web(lambda url, _: {"hits": 2, "jobs": [row(10, "DEU"), row(11, "DEU")]} if "DEU" in url else {"hits": 1, "jobs": [{**row(12, "GBR"), "city": "London", "locations": [json.dumps({"city": "London", "normalizedCountryCode": "GBR"})]}]} if "GBR" in url else {"hits": 0, "jobs": []})
+    (a, b, c), tags, whole = read("am", "amazon")
+    assert len(calls) == 3 and "country_code[]=GBR" in calls[-1] and (c.where, spot(c)) == ("London, United Kingdom", "AB")
     assert whole and a.where.startswith("Berlin, Germany ; ") and spot(a) == "DE" and a.date == "2026-12-02" and a.url == "https://www.amazon.jobs/en/jobs/10" and b.kind == "intern"
     assert "Basic qualifications\n- 3+ years" in sources.full_text(a) and "3+ years" in core.musts(sources.full_text(a)) and "Kafka" not in core.musts(sources.full_text(a))
 
@@ -98,7 +99,7 @@ def test_oracle(web):
     jobs, _, whole = read("or", "oracle")
     assert whole and len(jobs) == 250 and {spot(j) for j in jobs} == {"IN"} and "Facet=77" in calls[-1]
     assert "Qualifications" in sources.full_text(jobs[0]) and "Java" in sources.full_text(jobs[0])
-    assert [spot(j) for j in read("or", "uber")[0][:2]] == [None, "IN"] and "LocationsFacet" not in calls[-1]
+    assert [spot(j) for j in read("or", "uber")[0][:2]] == ["AB", "IN"] and "LocationsFacet" not in calls[-1]
 
 
 def test_eightfold(web):
@@ -343,6 +344,13 @@ def test_freehire(web, folder):
     assert found("in-cloud") == [(ids(1)[0], "IN", "HSBC")]                                          # our name for it
     rows[:] = [row(1, "Backend Engineer", where="Remote - Europe", lands=("fr", "pl")), row(2, "Backend Engineer", where="Remote - Europe", lands=("fr", "de"))]
     assert found("eu-data") == [(ids(1)[0], "EU", "Acorn")]                                          # the second one comes with the list of Germany
+    rows[:] = [row(1, "Backend Engineer", "Oracle", "London", ("gb",)), row(2, "Backend Engineer", "Adobe", "Derby", ("gb",)), row(3, "Backend Engineer", "Adobe", "London, Berlin", ("de", "gb")), row(4, "Backend Engineer", "Adobe", "Dubai", ("ae", "in"))]
+    r = sources.read_board(p, board("ab-software"), {}, set())
+    assert [(j.id, spot, firm, j.where) for j, spot, title, firm, *_ in r.new] == [(ids(1)[0], "AB", "Oracle", "London"), (ids(2)[0], "AB", "Adobe", "Derby ; United Kingdom")]      # the others come with the lists of Germany and India
+    asked = lambda url: set(url.partition("company_slug=")[2].partition("&")[0].split(","))
+    assert "countries=GB,IE" in calls[-1] and {"oracle", "adobe"} <= asked(calls[-1])
+    rows[:] = []
+    assert not found("in-software") and "adobe" in asked(calls[-1]) and "oracle" not in asked(calls[-1])               # "+": its own list is read for India
     meta["ignored_params"] = ["category"]
     r = sources.read_board(p, board("de-data"), {}, set())
     assert (r.state, r.error) == ("error", "LookupError")
@@ -350,8 +358,9 @@ def test_freehire(web, folder):
 
 def test_names_of_the_index():
     words = [x for line in open(sites.COMPANIES, encoding="utf-8") if not line.startswith("#") for x in line.split()]
-    slugs = [x.partition("=")[0] for x in words]
-    assert all(core.re.fullmatch(r"[a-z0-9-]+=\S+", x) for x in words) and len(slugs) == len(set(slugs)) > 300
+    slugs = [x.partition("=")[0].lstrip("+") for x in words]
+    assert all(core.re.fullmatch(r"\+?[a-z0-9-]+=\S+", x) for x in words) and len(slugs) == len(set(slugs)) > 300
+    assert len(sites.ours("in")) == sum(x[0] != "+" for x in words) < len(sites.ours()) == len(words)
 
 
 def test_companies_and_their_hidden_jobs(folder):

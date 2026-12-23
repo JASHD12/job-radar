@@ -15,13 +15,13 @@ SOMEONE = {**P, "years": 3.0, "german": "a2", "permit": True, "master": False}  
 
 PLACES = [  # free text, country field, home country -> expected
     ("Remote", "", "DE", "DE"), ("Headquarter", "", "DE", "DE"), ("", "", "DE", "DE"), ("N/A", "", "DE", "DE"), ("Remote", "", "-", None), ("Remote", "", "IN", "IN"),
-    ("Remote ; ", "", "DE", "DE"), ("Remote", "US", "DE", None), ("Rio de Janeiro", "", "DE", None), ("Pas-de-Calais, France", "", "DE", None), ("In-Office", "", "-", None),
+    ("Remote ; ", "", "DE", "DE"), ("Remote", "US", "DE", None), ("Rio de Janeiro", "", "DE", None), ("Pas-de-Calais, France", "", "DE", "AB"), ("In-Office", "", "-", None),
     ("Hybrid ; Munich, Germany", "", "-", "DE"), ("Remote", "", "EU", "EU"), ("EMEA ; ", "", "-", "EU"), ("Europe or US", "", "-", "EU"), ("Remote ; Europe ; Switzerland", "", "-", "EU"),
-    ("Novi Sad, Serbia, EMEA", "", "-", None), ("London ; Southern Europe", "", "-", None), ("Global Office, Dublin", "", "-", None), ("Muenchen", "", "-", "DE"), ("Würzburg", "", "-", "DE"),
+    ("Novi Sad, Serbia, EMEA", "", "-", None), ("London ; Southern Europe", "", "-", "AB"), ("Global Office, Dublin", "", "-", "AB"), ("Muenchen", "", "-", "DE"), ("Würzburg", "", "-", "DE"),
     ("Remote in the US", "", "DE", None), ("Evansville, IN", "", "DE", None), ("Wilmington, DE", "", "DE", None), ("Remote - IN; Remote - MI", "", "-", None),
     ("Mohali, IND", "", "-", "IN"), ("IND Remote", "", "-", "IN"), ("Bengaluru", "in", "-", "IN"), ("Mannheim", "de", "-", "DE"), ("Kleinkleckersdorf", "de", "-", "DE"),
     ("Vijaywada, Andhra Pradesh", "", "-", "IN"), ("Gift City", "", "-", "IN"), ("Remote - EMEA", "", "-", "EU"), ("Home based - Worldwide", "", "-", "EU"),
-    ("Europe (Remote)", "", "-", "EU"), ("Remote Globally", "", "-", "EU"), ("Wroclaw", "", "DE", None), ("Malmö", "", "DE", None), ("London, UK ; Berlin, DE", "", "-", "DE"),
+    ("Europe (Remote)", "", "-", "EU"), ("Remote Globally", "", "-", "EU"), ("Wroclaw", "", "DE", "AB"), ("Malmö", "", "DE", "AB"), ("London, UK ; Berlin, DE", "", "-", "DE"),
     ("Berlin; Bengaluru", "", "-", "DE"), ("Remote, Germany", "", "-", "DE"), ("Hybrid", "", "DE", "DE"), ("Remote", "DE", "-", "DE"), ("Lahore, Punjab, Pakistan", "", "-", None),
     ("Indianapolis", "", "-", None), ("Indiana", "", "-", None), ("Surat Thani", "", "-", None), ("Remote Europe", "", "-", "EU"), ("Remote (Germany)", "", "-", "DE"),
     ("Fully Remote", "", "DE", "DE"), ("Remote / Hybrid", "", "DE", "DE"), ("Remote-first", "", "DE", "DE"), ("HQ / Remote", "", "DE", "DE")]
@@ -31,6 +31,13 @@ PLACES += [(x, "", "-", want) for want, texts in {                 # American to
     "DE": ["New York ; Berlin", "Berlin, New York", "San Francisco, CA; Berlin", "Austin, TX, Berlin", "Munich, DE", "Germany, United States",
          "Berlin, Germany, United States", "Berlin, Germany | Atlanta, GA"],
     "IN": ["Chennai, TN", "Goa, GA", "Bhubaneswar, OR", "Bangalore, IN", "Sunnyvale, CA; Bengaluru, KA", "India, United States"]}.items() for x in texts]
+PLACES += [(x, "", "-", want) for want, texts in {                 # the rest of Europe and the Emirates, and towns of the same name far away
+    "AB": ["London", "London, England, United Kingdom", "London, UK ; New York, NY", "Zürich", "Kraków, Poland", "Göteborg", "Łódź", "Genève", "Cluj-Napoca, Romania", "Dubai - United Arab Emirates", "Abu Dhabi", "Remote, UK", "Remote - Poland",
+           "Remote ; United Kingdom", "Vienna, Austria", "Oxford", "EMEA - London", "Copenhagen ; Remote", "Porto, Portugal"],
+    None: ["London, Ontario", "London, ON, Canada", "New London", "Dublin, OH", "Dublin, Ohio, United States", "Dublin, CA", "Warsaw, IN", "Porto Alegre, Brazil", "Athens, GA", "Manchester, NH", "Birmingham, AL", "Sydney, New South Wales", "New England",
+           "Paris, TX", "Vienna, VA", "Bergen County, NJ", "Malta, NY", "Istanbul", "IT"],
+    "DE": ["London ; Berlin, Germany", "Berlin or London"], "IN": ["London ; Bengaluru"], "EU": ["London ; Remote, Europe"]}.items() for x in texts]
+PLACES += [("Derby", "gb", "-", "AB"), ("Al Quoz", "ae", "-", "AB"), ("Remote", "PL", "-", "AB"), ("Springfield", "us", "-", None)]
 TITLES = {  # expected reason -> titles
     None: "Backend Engineer ; AI Deployment Strategist ; Robot Learning Engineer ; Engineer II ; Senior Engineer ; Member of Technical Staff, Inference ; Platform Engineer Go/Java ; "
           "Rust Developer ; C# / .NET Developer ; C++ Software Engineer ; Kotlin Backend Engineer ; Junior Kotlin / Java Software Engineer - Custody ; Softwareentwickler (m/w/d) ; "
@@ -103,6 +110,13 @@ ADS += [("Software Engineer", line, "DE", want) for want, lines in {
                   "You will be part of research; a PhD is required", "8+ years in software engineering", "eight (8) years of professional experience", "We're looking for someone with 6+ years of experience",
                   "Nice to have\nJava\nYour profile\n8+ years of experience", "Ideally you know Kafka.\nFluent German", "Nice to have\nFluent German required", "Preferred skills:\nAt least 8+ years of experience",
                   "Ideal candidate:\n8+ years of experience", "Nice to have\nJava\nExperience\n8+ years of experience", "Desire to learn\n8+ years of experience", "We cannot offer visa sponsorship. Active security clearance needed"]}.items() for line in lines]
+
+ADS += [("Software Engineer", line, "AB", want) for want, lines in {
+    "good fit": ["You like good code", "We sponsor visas", "Relocation support and visa help", "Proof of eligibility to work is needed", "Applicants must already be authorized to work in the country in which they apply", "No visa sponsorship in the US",
+                 "French is a plus", "Knowledge of Polish or another language is an advantage", "The French market is our second largest", "Fluent English"],
+    "gap": ["5+ years of experience"],
+    "long shot": ["We cannot offer visa sponsorship", "You must have the right to work in the UK", "You need to be eligible to work in Ireland", "Fluent French required", "Fluent in English and Dutch", "Native or fluent Spanish speaker", "You speak Dutch",
+                  "Fluent German required", "Active security clearance needed", "Nous construisons des logiciels pour les gens et nous aimons le bon travail. " * 30]}.items() for line in lines]
 
 
 def rules():

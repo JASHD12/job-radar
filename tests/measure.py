@@ -21,9 +21,11 @@ store = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else None
 if store and store.exists():
     rows = json.loads(store.read_text(encoding="utf-8"))
 else:
-    boards = collections.defaultdict(list)
+    boards, place = collections.defaultdict(list), sources.place
+    sources.place = lambda *a: None if (spot := place(*a)) == "AB" else spot                               # jobs abroad have no part in this order: their ads are not even read
     for b in sources.companies("data/companies.txt"):
-        boards[b.system].append(b)
+        if not b.token.startswith("ab-"):
+            boards[b.system].append(b)
     pools = [concurrent.futures.ThreadPoolExecutor(8) for _ in boards]
     read = [f.result() for f in [pool.submit(sources.read_board, p, b, {}, set(), since) for pool, x in zip(pools, boards.values()) for b in x]]
     rows = [(w, t, c, text) for r in read for _, w, t, c, _, text in r.new]

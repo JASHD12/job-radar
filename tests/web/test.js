@@ -9,10 +9,11 @@ const ok = (name, good) => { if (!good) bad++; console.log(good ? "ok  " : "BAD 
 const flat = s => s.replace(/\s+/g, " ").trim();
 
 async function world(browser, options = {}, change = {}) {
-  const c = await browser.newContext({ignoreHTTPSErrors: true, acceptDownloads: true, ...options}), other = [], errors = [];
+  const c = await browser.newContext({ignoreHTTPSErrors: true, acceptDownloads: true, ...options}), other = [], errors = [], asked = [];
   await c.route("**/*", r => {
     const u = r.request().url(), headers = {"access-control-allow-origin": "*"};
     const f = u.startsWith(SITE) ? path.join(DOCS, u.slice(SITE.length).split("?")[0] || "index.html") : u.startsWith(STATE) ? path.join(data, u.slice(STATE.length)) : other.push(u) && null;
+    if (u.startsWith(STATE)) asked.push(path.basename(f));
     const body = f && (change[path.basename(f)]?.() ?? (fs.existsSync(f) ? fs.readFileSync(f) : null));
     return body ? r.fulfill({body, contentType: TYPES[path.extname(f)] || "application/octet-stream", headers}) : r.fulfill({status: 404, body: "", headers});
   });
@@ -20,7 +21,7 @@ async function world(browser, options = {}, change = {}) {
   p.on("pageerror", e => errors.push(e.message));
   p.on("console", m => { if (m.type() === "error" && !/404/.test(m.text())) errors.push(m.text()); });
   await p.goto(SITE);
-  return {c, p, other, errors};
+  return {c, p, other, errors, asked};
 }
 async function enter(p, password, remember) {
   await p.fill("#password", password);
@@ -31,7 +32,7 @@ const number = async p => parseInt(await p.innerText("#count"));
 const views = async p => flat(await p.innerText("#mark"));
 
 async function main(b) {
-  const {c, p, other, errors} = await world(b, {viewport: {width: 1200, height: 900}}), jobs = p.locator("#jobs > .job"), first = jobs.first();
+  const {c, p, other, errors, asked} = await world(b, {viewport: {width: 1200, height: 900}}), jobs = p.locator("#jobs > .job"), first = jobs.first();
   ok("locked page shows no job", !(await p.innerText("body")).includes("Engineer"));
   await enter(p, PW + "x"); await p.waitForSelector("text=does not open the list"); ok("wrong password", await p.isHidden("#app"));
   await enter(p, PW, true); await p.waitForSelector("#jobs .job");
@@ -49,7 +50,7 @@ async function main(b) {
   ok("javascript link is no link", await p.locator('#jobs a[href^="javascript"]').count() === 0 && await p.locator("#jobs a.main").count() === 69);
   const second = p.locator("#jobs a", {hasText: "Open at Greenhouse"}); ok("second way to a posting", await second.count() === 1 && await second.getAttribute("href") === "https://job-boards.greenhouse.io/embed/job_app?for=x&token=id2");
   const city = p.locator("#jobs p a"); ok("second city has its own link", await city.count() === 1 && await city.innerText() === "Pune, India" && await city.getAttribute("href") === "https://example.com/70");
-  await p.click("#companies > summary"); await p.waitForSelector("#company-list > li"); ok("companies", (await p.innerText("#company-count")) === "8 companies");
+  await p.click("#companies > summary"); await p.waitForSelector("#company-list > li"); ok("companies", (await p.innerText("#company-count")) === "10 companies");
   const firm = p.locator("#company-list > li"); await p.fill("#company", "staff engineer"); ok("a hidden job finds its company", await firm.count() === 1); await firm.locator("summary").click();
   const why = flat(await firm.innerText()); ok("reason of a hidden job " + why, /^Birch Example \d+ open, \d+ on your page Read through: Ashby/.test(why) && why.includes("Staff Engineer, ") && why.includes("Hidden: 8+ years") && why.includes("Hidden: the title is no software"));
   ok("html in a hidden title stays text", await firm.locator("img").count() === 0 && await firm.locator('a[href^="javascript"]').count() === 0 && await firm.locator('a[href="https://example.com/80"]').count() === 1);
@@ -72,6 +73,15 @@ async function main(b) {
   ok("filter ready CV, also after a reload", ml > 0 && ml < 70 && await number(p) === ml && (await jobs.allInnerTexts()).every(x => flat(x).includes("Ready CV in your kit: Machine Learning Engineer, ")) && await p.locator("#role button").count() === 2);
   await p.click("#role >> text=Machine Learning Engineer"); await p.fill("#search", "cedar kafka"); ok("search", await number(p) === 14);
   await p.fill("#search", "zzz"); ok("nothing found", (await p.innerText("#count")).startsWith("No job matches")); await p.fill("#search", "");
+  const far = p.locator("#where >> text=Rest of Europe, Dubai"), files = () => asked.filter(f => f === "abroad.page").length, line = () => p.innerText("#count");
+  ok("jobs abroad are not even loaded", files() === 0 && !(await views(p)).includes("83") && await p.isHidden("#visa")); await far.click(); await p.waitForSelector("text=at most ten per company");
+  ok("jobs abroad " + await line(), await line() === "13 jobs, best first. Abroad the best 13 of 15 are here, at most ten per company" && files() === 1 && await views(p) === "To do 83 New 10 Applied 1 Hidden 0");
+  const card = flat(await jobs.filter({hasText: "Pine Example"}).innerText()); ok("sponsor on the card", card.includes("London") && card.includes("on the public list of visa sponsors (UK)") && card.includes("Software Engineer, global"));
+  await p.screenshot({path: shots + "/abroad.png"}); await p.click("text=Visa help"); ok("filter visa help", await number(p) === 3 && (await jobs.allInnerTexts()).every(x => /visa/.test(x)));
+  await p.click("#where >> text=Germany"); ok("the visa filter hides nothing in Germany", await number(p) > 3); await p.click("#where >> text=Germany");
+  await p.reload(); await p.waitForSelector("text=at most ten per company"); ok("the filters abroad stay after a reload", await number(p) === 3 && files() === 2);
+  await p.click("text=Visa help"); await p.click("#mark >> text=New"); ok("nothing new abroad: " + await line(), (await line()).startsWith("No job matches these filters. Abroad the best 13")); await p.click("#mark >> text=To do");
+  await far.click(); ok("without the filter the list is as before", await number(p) === 70 && await views(p) === "To do 70 New 10 Applied 1 Hidden 0" && await p.isHidden("#visa"));
   await first.getByRole("button", {name: "Mark as applied"}).click(); await first.getByRole("button", {name: "Hide"}).click(); ok("marks", /^To do 68 New \d+ Applied 2 Hidden 1$/.test(await views(p)));
   await p.click("#mark >> text=Applied"); await jobs.filter({hasText: "Backend Engineer 6"}).getByRole("button", {name: "Applied"}).click(); await p.click("#mark >> text=To do");
   ok("an application of the kit can be put back", /^To do 69 New \d+ Applied 1 Hidden 1$/.test(await views(p)));
@@ -82,7 +92,9 @@ async function main(b) {
   ok("password not stored", !(await p.evaluate(() => JSON.stringify(localStorage))).includes("only-for"));
   ok("key cannot be exported", await p.evaluate(() => new Promise(r => { const o = indexedDB.open("job-radar", 1); o.onsuccess = () => { const g = o.result.transaction("keys").objectStore("keys").get("page"); g.onsuccess = () => { o.result.close(); r(g.result.extractable); }; }; })) === false);
   ok("no sideways scroll", await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth)); await p.screenshot({path: shots + "/desktop.png"});
+  await far.click(); await p.waitForSelector("text=at most ten per company"); const loaded = files();
   await p.click("#lock"); ok("lock", await p.isVisible("#gate") && !(await p.innerText("body")).includes("Engineer"));
+  await enter(p, PW); await p.waitForSelector("text=at most ten per company"); ok("the lock empties the jobs abroad too", files() === loaded + 1); await p.click("#lock");
   await p.reload(); await p.waitForTimeout(500); ok("still locked after a reload", await p.isVisible("#gate")); await p.screenshot({path: shots + "/gate.png"});
   ok("no script from ads ran", !(await p.evaluate(() => window.hacked))); ok("no other address called " + other, other.length === 0); ok("no errors " + errors.join(" | "), errors.length === 0);
   await c.close();
@@ -98,6 +110,11 @@ async function late(b) {                                          // a list in t
   await enter(old.p, PW); await old.p.waitForSelector("#jobs .job"); await old.p.waitForSelector("#status.late");
   ok("old list opens", await number(old.p) === 71 && old.errors.length === 0); ok("late search is told", (await old.p.innerText("#status")).startsWith("Last search 5 h ago, the timer does not run."));
   ok("no filter without ready CVs", await old.p.isHidden("#role"));
+  await old.p.click("#where >> text=Rest of Europe, Dubai"); await old.p.waitForSelector("text=at most ten per company"); ok("jobs abroad next to an old list", await number(old.p) === 13 && old.errors.length === 0);
+  let times = 0; const none = await world(b, {}, {"abroad.page": () => ["", Buffer.from("broken")][times++]}); await enter(none.p, PW); await none.p.waitForSelector("#jobs .job");
+  const chip = none.p.locator("#where >> text=Rest of Europe, Dubai"); await chip.click(); await none.p.waitForSelector("text=come with the next search"); ok("no file yet", (await none.p.innerText("#count")) === "The jobs abroad come with the next search.");
+  await none.p.reload(); await enter(none.p, PW); await none.p.waitForSelector("text=could not be loaded"); await chip.click(); await chip.click(); await none.p.waitForSelector("text=at most ten per company");
+  ok("a broken file can be loaded again", await number(none.p) === 13 && none.errors.length === 0); await none.c.close();
   const silent = await world(b, {}, {"list.page": () => fs.readFileSync(path.join(data, "silent.page"))}); await enter(silent.p, PW); await silent.p.waitForSelector("#jobs .job");
   ok("notice when Claude is silent", await silent.p.isVisible("#silent") && silent.errors.length === 0); await silent.c.close();
   ok("no notice without need", await old.p.isHidden("#silent") && await old.p.isHidden("#held"));

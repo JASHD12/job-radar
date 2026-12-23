@@ -1,4 +1,4 @@
-# Fixed in the code, a change here does nothing: places DE, IN, EU (remote and open to Europe), the group europe without IN, limits of the kit check
+# Fixed in the code, a change here does nothing: places DE, IN, EU (remote and open to Europe), AB (rest of Europe and the Emirates, only under its own filter), the group europe without IN and AB, limits of the kit check
 due_minutes: {gh: 15, as: 15, lv: 15, wd: 90, or: 30, am: 30, le: 30, ap: 60, ef: 60, pe: 60, rc: 60, wk: 60, xf: 120, an: 60, fh: 60, sm: 240}
 seconds: {boards: 90, judge_again: 30, ai: 60}
 first: {days: 30, list: 40, ai: 60}

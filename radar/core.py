@@ -293,7 +293,9 @@ def gate(new, old, ads):
 
 
 # ---- 2. Rules ----
-COUNTRY = {"de": "Germany", "deu": "Germany", "in": "India", "ind": "India"}      # only for real country fields
+COUNTRY = {c: name for name, codes in (x.split("=") for x in ("Germany=de deu;India=in ind;United Kingdom=gb gbr uk;Ireland=ie irl;Switzerland=ch che;Netherlands=nl nld;Poland=pl pol;Estonia=ee est;Latvia=lv lva;"
+           "Lithuania=lt ltu;Austria=at aut;Sweden=se swe;Denmark=dk dnk;Norway=no nor;Finland=fi fin;Iceland=is isl;Spain=es esp;Portugal=pt prt;France=fr fra;Italy=it ita;Belgium=be bel;Luxembourg=lu lux;"
+           "Czechia=cz cze;Slovakia=sk svk;Hungary=hu hun;Romania=ro rou;Bulgaria=bg bgr;Croatia=hr hrv;Slovenia=si svn;Greece=gr grc;Cyprus=cy cyp;Malta=mt mlt;United Arab Emirates=ae are").split(";")) for c in codes.split()}      # only for real country fields
 # written without umlauts: place() reads "München", "Muenchen" and "Munchen" as "munchen". `land` = the country or a region, everything else is a city
 GERMANY = re.compile(r"(?i)\b(?:(?P<land>germany|deutschland\w*|bundesweit|dach|bavaria|bayern|hessen?|saxony|sachsen|thuringia|thuringen|brandenburg|saarland|"
                      r"nrw|nordrhein|north rhine|rheinland|rhineland|wurttemberg|schleswig|niedersachsen|mecklenburg|(?-i:DEU|GER))|berlin|munich|munchen|hamburg|"
@@ -414,6 +416,42 @@ PERMIT = re.compile(r"(?i)no (?:visa )?sponsorship|without (?:(?:the|need|for|an
                     r"citizen(?:ship)? (?:is )?required|must be an? (?:us|u\.s\.|eu|german|uk) citizen")
 
 
+LANDS = {name.lower() for name in COUNTRY.values()} - {"malta"}          # "Malta, NY"
+RIGHT = (r"(?:right[\s-]to[\s-]work|work(?:ing)?\s(?:permit|visa|authori[sz]ation|rights?)|authori[sz]ed\sto\swork|eligible\sto\swork|(?:able|entitled|permitted|allowed)\sto\s(?:legally\s)?work\s(?:in|within)\b)")
+NEEDS = re.compile(rf"(?i)\b(?:must|need\sto|have\sto|required\sto|only\sconsider\w*)\b[^.;\n]{{0,80}}\b{RIGHT}")
+ANYWHERE = re.compile(r"(?i)\b(?:in\s(?:the|that|this)\s(?:country|location)|proof\sof)\b")          # "authorized to work in the country in which they apply": every ad of some companies says it
+IN_USA = re.compile(r"(?i)\b(?:in|within|to)\s(?:the\s)?(?-i:US|U\.S\.|USA|United States)")
+HELP = re.compile(r"(?i)\bvisas?\b[^.;\n]{0,40}\b(?:sponsor\w*|support\w*|assist\w*|help)|\b(?:sponsor\w*|support\w*|assist\w*|help)\b[^.;\n]{0,40}\bvisas?\b|"
+                  r"\brelocation\b[^.;\n]{0,30}\b(?:support|package|assist\w*|bonus|help|budget|allowance)|\b(?:support|help|assist\w*)\b[^.;\n]{0,30}\brelocat\w+")
+NAMES = (r"(?:french|dutch|flemish|spanish|catalan|italian|polish|portuguese|swedish|danish|norwegian|finnish|czech|slovak|hungarian|romanian|bulgarian|greek|croatian|slovenian?|estonian|latvian|lithuanian|turkish|"
+         r"arabic|hebrew|russian|ukrainian|mandarin|japanese|korean)")
+LEVEL = r"(?:fluen\w*|native\w*|bilingual|mother[\s-]tongue|proficien\w+|speak\w*|(?:communicat\w+|language|verbal|written)\s+skills|[bc][12])"
+OTHER = re.compile(rf"(?i)\b{LEVEL}\b[^.;\n]{{0,70}}\b{NAMES}\b(?!\s*(?:-|market|customer|client|team|compan|law|contract|sme|office|text|regulat|econom))|"
+                   rf"\b{NAMES}\b[\s-]*(?:(?:and|or|&|/|,)\s*(?:english|{NAMES})\s*)?(?:language\s*)?\b{LEVEL}\b")
+NO_NEED = re.compile(r"(?i)\b(plus|nice to have|advantage\w*|bonus|not (?:\w+ ){0,2}(?:required|a must|mandatory|necessary|needed)|optional|beneficial|helpful|prefer\w*|asset|desir\w*|ideal\w*|welcome|e\.g|for example|such as|"
+                     r"or english|english or|(?:other|additional|another|more|second)\b[^.\n]{0,25}\blanguages?)\b")
+ENGLISH_WORD = re.compile(r"(?i)\b(the|and|to|of|for|with|you|we|our|is|are|on|your|will|or|that|have|at|by|in|as|be)\b")
+
+
+def visa(text):
+    """"no" = the ad refuses a visa or asks for the right to work, "help" = it offers help, "" = it says nothing"""
+    said = ""
+    for line in re.split(r"\n|(?<=[.!?])\s+", text):
+        no = PERMIT.search(line)
+        if IN_USA.search(line):                                  # "no visa candidates in the US" says nothing about London
+            continue
+        if no and not re.search(r"(?i)clearance|citizen|sicherheit", no.group(0)) or NEEDS.search(line) and not ANYWHERE.search(line):
+            return "no"
+        if HELP.search(line) and not re.search(r"(?i)\b(?:not|without|no|may include)\b", line):
+            said = "help"
+    return said
+
+
+def language(need):
+    """Does the ad ask for a language that is neither English nor German? `need`: the ad without its optional part"""
+    return any((m := OTHER.search(x)) and not NO_NEED.search(x[max(0, m.start() - 70):m.end() + 70]) for x in re.split(r"\n|(?<=[.!?;])\s+", need))
+
+
 def clean(s):
     s = html.unescape(html.unescape(s or ""))
     return re.sub(r"<[^<>]+>", " ", re.sub(r"<(?:br|/?(?:p|li|ul|ol|h\d|div|tr)\b)[^<>]*>", "\n", s))              # one line per item: musts() needs the headings
@@ -440,6 +478,27 @@ def american(codes):
 
 
 US_DE, US_IN = american(STATE_CODES), american([c for c in STATE_CODES if c not in INDIAN_TOO])
+# the rest of the EU, Norway, Iceland, Switzerland, the United Kingdom and the Emirates: "AB", on the page only under its own filter. Written without accents
+ABROAD = re.compile(r"(?i)\b(?:(?P<UK>united kingdom|great britain|(?<!new )england|scotland|northern ireland|(?<!south )wales|(?-i:UK|GB|GBR)|(?<!new )london|edinburgh|glasgow|manchester|birmingham|bristol|leeds|oxford|"
+                    r"belfast|cardiff)|(?P<NL>netherlands|holland|amsterdam|rotterdam|the hague|den haag|eindhoven|utrecht|delft)|ireland|dublin|cork|galway|limerick|switzerland|schweiz|suisse|zurich|geneva|geneve|lausanne|basel|"
+                    r"zug|lugano|poland|polska|warsaw|warszawa|krakow|cracow|wroclaw|gdansk|poznan|katowice|lodz|estonia|tallinn|tartu|latvia|riga|lithuania|vilnius|kaunas|austria|osterreich|vienna|wien|graz|linz|salzburg|"
+                    r"innsbruck|sweden|stockholm|gothenburg|goteborg|malmo|lund|denmark|copenhagen|kobenhavn|aarhus|norway|oslo|bergen|trondheim|finland|helsinki|espoo|tampere|iceland|reykjavik|spain|espana|madrid|barcelona|"
+                    r"valencia|malaga|portugal|lisbon|lisboa|porto(?!\s+(?:alegre|velho|seguro))|braga|france|paris|lyon|toulouse|grenoble|nantes|lille|bordeaux|sophia antipolis|italy|italia|milan|milano|rome|turin|torino|"
+                    r"bologna|belgium|brussels|ghent|antwerp|leuven|luxembourg|czechia|czech republic|prague|praha|brno|slovakia|bratislava|hungary|budapest|romania|bucharest|cluj|iasi|timisoara|bulgaria|sofia|croatia|zagreb|"
+                    r"slovenia|ljubljana|greece|athens|cyprus|limassol|nicosia|malta|united arab emirates|(?-i:UAE)|dubai|abu dhabi)\b")
+US_AB = american(STATE_CODES + ["IN"])                           # "Warsaw, IN"
+CANADA = re.compile(r"(?i)[^,;|/]+,\s*(?:ontario|quebec|british columbia|alberta|(?-i:ON|BC|QC|AB))\b")       # "London, Ontario"
+
+
+def flat(where):
+    """The places without American and Canadian towns, without accents"""
+    x = CANADA.sub(" ", US_AB.sub(lambda m: m.group(0) if m.group("town").strip().lower() in LANDS else " ", where)).translate(str.maketrans("łŁøØ", "lLoO"))
+    return "".join(c for c in unicodedata.normalize("NFKD", x) if not unicodedata.combining(c))
+
+
+def abroad(where):
+    x = flat(where)
+    return ABROAD.search(x) or ABROAD.search(re.sub(r"(?i)(?<=[aou])e", "", x))
 
 
 def place(where, country="", home=""):
@@ -453,7 +512,8 @@ def place(where, country="", home=""):
     plain = "".join(c for c in unicodedata.normalize("NFKD", german) if not unicodedata.combining(c))
     plain = re.sub(r"(?i)(?<=[aou])e", "", plain)
     return ("DE" if GERMANY.search(f"{german} ; {plain}") else "IN" if INDIA.search(indian)
-            else "EU" if REMOTE_EU.search(where) or any(WIDE.fullmatch(x) for x in re.split(r"[;|]", where)) else None)      # "Europe" alone means remote
+            else "EU" if REMOTE_EU.search(where) or any(WIDE.fullmatch(x) for x in re.split(r"[;|]", where))      # "Europe" alone means remote
+            else "AB" if abroad(where) else None)
 
 
 def named(p, title, company=""):
@@ -554,8 +614,11 @@ def judge(p, title, text, where, company=""):
     secret = [x for x in told if re.search(r"clearance|citizen|sicherheit", x)]
     if secret:
         block.append(secret[0])
-    elif told and p["permit"] and where != "IN":
+    elif told and p["permit"] and where not in ("IN", "AB"):
         small.append("no visa sponsorship")
+    if where == "AB":
+        block += ["no visa"] if p["permit"] and visa(text) == "no" else []
+        block += ["ad not in English"] if len(ENGLISH_WORD.findall(text)) < 0.12 * len(text.split()) else ["another language required"] if language(need) else []
     in_title, in_name = (f" {' '.join(words(x))} " for x in (title, company))
     missing = {n.lower() for t, n in p["tools"].items() if f" {' '.join(t)} " in in_title and f" {' '.join(t)} " not in in_name}
     missing = sorted(missing | {n for n, proof in named(p, title, company).items() if proof < 0.7})
@@ -573,7 +636,7 @@ def judge(p, title, text, where, company=""):
 SEX = r"(?:(?:all\s)?genders?|gn|[mwfdxi*]|div\w*|non-binary|human|mensch)"
 GENDER = re.compile(rf"(?i)[(\[]\s*{SEX}(?:[/|,.;:&*\s-]*{SEX})*\s*[)\]]|(?<!\w)[mwfd]\s*/\s*[mwfd](?:\s*/\s*[dxi*])?(?!\w)|\ball genders\b")
 CITY = (r"(?:berlin|munich|münchen|hamburg|cologne|köln|frankfurt|stuttgart|pune|bengaluru|bangalore|hyderabad|gurgaon|gurugram|noida|mumbai|"
-        r"chennai|germany|deutschland|india|europe|emea|eu|remote|hybrid)")
+        r"chennai|germany|deutschland|india|europe|emea|eu|remote|hybrid|london|dublin|cork|zurich|zürich|geneva|lausanne|basel|zug|amsterdam|rotterdam|eindhoven|utrecht|warsaw|krakow|kraków|cracow|wroclaw|wrocław|gdansk|gdańsk|tallinn|riga|vilnius|kaunas|vienna|stockholm|gothenburg|copenhagen|aarhus|oslo|helsinki|madrid|barcelona|valencia|malaga|lisbon|porto|paris|lyon|milan|rome|brussels|ghent|luxembourg|prague|brno|bratislava|budapest|bucharest|cluj|sofia|zagreb|ljubljana|athens|limassol|nicosia|dubai|abu dhabi|uk|united kingdom|ireland|switzerland|netherlands|poland|estonia|latvia|lithuania|austria|sweden|denmark|norway|finland|spain|portugal|france|italy|belgium|czechia|hungary|romania|bulgaria|greece|cyprus|uae)")
 CITY_END = re.compile(rf"(?i)(?:\s[-–|@]|[,(\[])\s*{CITY}(?:[\s,/(&|)\]-]+{CITY})*[\s)\]]*$")
 
 

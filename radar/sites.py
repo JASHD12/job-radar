@@ -44,7 +44,7 @@ def before(days):
 
 def spots(pairs, land=""):
     """[(place, country)] -> "Berlin, Germany ; Pune, India", places in the country that was asked for first: the page shows the first one."""
-    out = [", ".join(dict.fromkeys(x for x in (city, LANDS.get(str(c).lower()[:2] if len(str(c)) in (2, 3) else "", c)) if x)) for city, c in pairs]
+    out = [", ".join(dict.fromkeys(x for x in (city, core.COUNTRY.get(str(c).lower(), c)) if x)) for city, c in pairs]
     return " ; ".join(sorted(dict.fromkeys(x for x in out if x), key=lambda x: LANDS.get(land, "-") not in x))
 
 
@@ -81,9 +81,9 @@ def feed(b, raw):
         elif t.get("location"):                                  # SuccessFactors: "München, BY, DE, 80809", and the same again behind the title
             parts = [x.strip() for x in t["location"].split(",")]
             code = next((x for x in reversed(parts[1:]) if re.fullmatch("[A-Z]{2}", x)), "").lower()
-            if code and code not in LANDS:
+            if code and code not in core.COUNTRY:
                 continue
-            title, land, where = title.removesuffix(f"({t['location']})").strip(), code, f"{parts[0]}, {LANDS[code]}" if code else t["location"]
+            title, land, where = title.removesuffix(f"({t['location']})").strip(), code, f"{parts[0]}, {core.COUNTRY[code]}" if code else t["location"]
         else:
             where = spots([(get("city"), get("country"))])
         yield sources.Job("xf", b, get("jobid", "id", "requisitionid", "guid"), b, title, where, land, day(get("published", "date", "pubdate")), get("url", "link"), get("description"), get("jobtype"))
@@ -139,7 +139,7 @@ def amazon(b):
                                         "intern" if j.get("is_intern") else j.get("job_schedule_type") or ""))
             return jobs, len(data["jobs"]), data["hits"]
         return get
-    return [one("DEU", "de"), one("IND", "in")]
+    return [one("DEU", "de"), one("IND", "in"), one("&normalized_country_code[]=".join("GBR IRL POL LUX ESP ROU NLD CHE FRA ITA SWE AUT PRT CZE ARE BEL DNK FIN EST".split()), "")]
 
 
 def posted(text):
@@ -160,7 +160,7 @@ def oracle(b):
         data = ask(f"limit=200,offset={start},sortBy=POSTING_DATES_DESC{facet}")
         rows = data.get("requisitionList") or []
         return [sources.Job("or", b, str(j["Id"]), b, j["Title"], spots([(x, "") for x in [j.get("PrimaryLocation")] + [y.get("Name") for y in j.get("secondaryLocations") or []]]),
-                            lands(j) if lands(j) in LANDS else "", day(j.get("PostedDate")), f"https://{host}/hcmUI/CandidateExperience/en/sites/{site}/job/{j['Id']}", None, "") for j in rows], len(rows), data["TotalJobsCount"]
+                            lands(j) if lands(j) in core.COUNTRY else "", day(j.get("PostedDate")), f"https://{host}/hcmUI/CandidateExperience/en/sites/{site}/job/{j['Id']}", None, "") for j in rows], len(rows), data["TotalJobsCount"]
     countries = [x["Id"] for x in ask("facetsList=LOCATIONS,limit=1").get("locationsFacet") or [] if x.get("Name") in LANDS.values()]
     return [lambda start, n=n: get(start, f",selectedLocationsFacet={n}") for n in countries] or [get]            # Uber has no filter for a country: the whole list
 
@@ -301,20 +301,22 @@ INDEX = "https://freehire.me/api/v1/agent/jobs/search"
 ASK = {"source_type": "ats,company", "posting_language": "en", "open_within_days": 30, "via_recruiter": "false", "employment_type_exclude": "internship,contract,freelance,part_time",
        "sort": "created_at", "order": "desc", "description_format": "text", "limit": 100}
 AREA = {"de": {"countries": "DE", "company_type_exclude": "outstaff,agency"}, "in": {"countries": "IN"},
-        "eu": {"regions": "eu,global", "work_mode": "remote", "company_type_exclude": "outsource,outstaff,agency"}}
+        "eu": {"regions": "eu,global", "work_mode": "remote", "company_type_exclude": "outsource,outstaff,agency"},
+        "ab": {"countries": "GB,IE,CH,NL,PL,EE,LV,LT,AT,SE,DK,NO,FI,ES,PT,FR,IT,BE,LU,CZ,HU,RO,BG,GR,AE", "company_type_exclude": "outsource,outstaff,agency"}}
 WORK = {"software": "software_engineering", "web": "backend,frontend,fullstack,mobile", "cloud": "devops,sre,security,architecture,qa,embedded", "data": "data_engineering,data_science,data_analytics,ml_ai,ai_engineering"}
 
 
-def ours():
-    """slug at freehire.me -> our name for the company"""
-    return {s: name.replace("_", " ") for s, name in (x.split("=") for x in open(COMPANIES, encoding="utf-8").read().partition("\n")[2].split())}
+def ours(land="ab"):
+    """slug at freehire.me -> our name for the company. "+": its own board is read here for Germany and India, so it is asked for only abroad"""
+    rows = (x.split("=") for x in open(COMPANIES, encoding="utf-8").read().partition("\n")[2].split())
+    return {s.lstrip("+"): name.replace("_", " ") for s, name in rows if land == "ab" or s[0] != "+"}
 
 
 def index(b):
     """freehire.me: open jobs of many company portals. One board = one place and one kind of work, "de-data"."""
     land, _, work = b.partition("-")
     names = ours()
-    query = urlencode({**ASK, **AREA[land], "category": WORK[work], **({"company_slug": ",".join(names)} if land == "in" else {})}, safe=",")
+    query = urlencode({**ASK, **AREA[land], "category": WORK[work], **({"company_slug": ",".join(ours(land))} if land in ("in", "ab") else {})}, safe=",")
 
     def get(start):
         data, jobs = sources.call("fh", f"{INDEX}?{query}&offset={start}")[0], []
@@ -322,11 +324,14 @@ def index(b):
             raise LookupError("a filter is not known any more")                                            # the answer would be all jobs of the world
         for j in data["data"]:
             lands = {str(c).lower() for c in j.get("countries") or []}
-            if RECRUITERS.search(j["company"]) or land == "eu" and lands & {"de", "in"} or not str(j.get("apply_url")).startswith("https://"):
+            if RECRUITERS.search(j["company"]) or land in ("eu", "ab") and lands & {"de", "in"} or not str(j.get("apply_url")).startswith("https://"):
                 continue                                                                                   # "eu": the other boards bring the jobs in Germany and India
             where = j.get("location") or ", ".join(j.get("cities") or [])
             sure = lands == {land} or land in lands and (core.vague(where) or re.search(rf"\b{land.upper()}\b", where))     # "Wroclaw" with Poland and Germany is not Germany
-            jobs.append(sources.Job("fh", b, short(j["public_slug"]), names.get(j.get("company_slug"), j["company"]), j["title"], where, land if sure or land == "eu" and not lands else "",
+            code = next((c for c in sorted(lands) if c in core.COUNTRY), "") if land == "ab" else land if sure or land == "eu" and not lands else ""
+            if land == "ab" and code and not core.abroad(where):                                           # "Derby" alone says little on the page
+                where = f"{where} ; {core.COUNTRY[code]}" if lands <= set(core.COUNTRY) else core.COUNTRY[code]
+            jobs.append(sources.Job("fh", b, short(j["public_slug"]), names.get(j.get("company_slug"), j["company"]), j["title"], where, code,
                                     day(j.get("posted_at") or j.get("created_at")), j["apply_url"], j.get("description") or "", str((j.get("enrichment") or {}).get("employment_type") or "").replace("_", " ")))
         return jobs, len(data["data"]), data["meta"]["total"]
     return [get]

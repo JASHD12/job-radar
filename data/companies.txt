@@ -1,5 +1,5 @@
 # system group home token[=Name] ...   (_ in a name is a space)
-# group  all = Germany, India and remote Europe    europe = the same without its jobs in India (outsourcing firms)
+# group  all = Germany, India, remote Europe, and the rest of Europe with the Emirates under a filter of its own    europe = only Germany and remote Europe (outsourcing firms)
 # home   the country meant when a job says only "Remote" or "Headquarter"; EU = all of Europe; - = drop such jobs
 # ---- answered live on 22 December 2026 ----
 gh all DE n26=N26 traderepublicbank=Trade_Republic helsing isaraerospace raisin solarisbank=Solaris contentful soundcloud71=SoundCloud trivago idnow staffbase commercetools omiocorp=Omio talonone=Talon.One simplesurance autoscout24 superchat charles projectaservicesgmbhcokg=A11 arxroboticsgmbh=ARX_Robotics avimedical=Avi_Medical smavagmbh=smava dkbcodefactory=DKB_Code_Factory marvelfusion buynomics freenow=FREENOW vay blacklane grover konux wooga adjustjobs=Adjust rocketfactoryaugsburgag=Rocket_Factory_Augsburg constellrgmbh=constellr navvis alpineeagle skdse=STARK finanzcheck moonfare spryker
@@ -67,7 +67,7 @@ rc all - flextrade=FlexTrade infoprolearning=Infopro_Learning paralucent=Paraluc
 xf all - 73strings=73_Strings atlasconsolidatedpteltd=HugoHub elsa=ELSA
 # ---- lists with jobs of many companies ----
 an europe - arbeitnow
-fh all - de-software de-web de-cloud de-data in-software in-web in-cloud in-data eu-software eu-web eu-cloud eu-data
+fh all - de-software de-web de-cloud de-data in-software in-web in-cloud in-data eu-software eu-web eu-cloud eu-data ab-software ab-web ab-cloud ab-data
 # read once on December 23, 2026
 gh all - robinhood=Robinhood waymo=Waymo isomorphiclabs=Isomorphic_Labs braze=Braze affirm=Affirm monzo=Monzo graphcore=Graphcore dataiku=Dataiku catawiki=Catawiki algolia=Algolia janestreet=Jane_Street epicgames=Epic_Games flowtraders=Flow_Traders tripadvisor=Tripadvisor
 gh all DE moia=MOIA

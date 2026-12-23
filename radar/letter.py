@@ -3,8 +3,8 @@ import re
 from . import core
 from .mail import line
 
-PLACE = {"DE": "Germany", "IN": "India", "EU": "remote in Europe"}
-MARKET = {"DE": "germany-fulltime", "IN": "india", "EU": "global"}
+PLACE = {"DE": "Germany", "IN": "India", "EU": "remote in Europe", "AB": "rest of Europe or the Emirates"}
+MARKET = {"DE": "germany-fulltime", "IN": "india", "EU": "global", "AB": "global"}
 PLAIN = str.maketrans("äöüÄÖÜ", "aouAOU")                        # as core.GERMANY is written, same length
 
 
@@ -33,6 +33,17 @@ def city(rec):
     return next((x for x in spots if None in german[x]), None) or next((x for x in spots if german[x]), first)
 
 
+def abroad(where):
+    """Only the places in the rest of Europe and the Emirates: "New York ; London" -> "London". Ashby names all places, then their countries: "Derby ; United Kingdom" -> "Derby, United Kingdom"."""
+    spots = [x.strip() for x in re.split(r"[;|]", where)]
+    half, out = len(spots) // 2, []
+    for i, x in enumerate(spots):
+        if core.abroad(x):
+            near = spots[i - half] if len(spots) % 2 == 0 and i >= half and x in core.COUNTRY.values() else ""
+            out.append(f"{near}, {x}" if near and not core.abroad(near) and not core.vague(near) else x)
+    return " ; ".join(dict.fromkeys(out)) or where
+
+
 def town(rec):
     """The German city alone: "Munich, Bavaria, Germany" -> "Munich". Empty when it is not sure."""
     where = rec.get("where") or ""
@@ -52,6 +63,8 @@ def notes(rec, applied):
     out = [x for x in (rec.get("why") or []) if x != "ad in German"]
     good = (["ad in German"] if "ad in German" in (rec.get("why") or []) else []) + ([f"posted {rec['d']}"] if rec.get("d") else [])
     good += ["remote in Europe: check country and contract"] if rec["w"] == "EU" else []
+    good += ["the ad offers help with a visa or moving"] if rec.get("visa") == "help" else []
+    good += [f"on the public list of visa sponsors ({', '.join(rec['sponsor'])})"] if rec.get("sponsor") else []
     good += [f"also in: {', '.join(line(x, 40) for x in rec['also'][:6])}"] if rec.get("also") else []
     good += [f"you applied to this company before: {line(applied, 120)}"] if applied else []
     return out, good

@@ -157,15 +157,16 @@ def read_board(p, board, etags, known, since="", again=(), stop=float("inf")):
                     spot = place(offices(j)[:3000], "", board.home)
                     if not spot:
                         r.outside.append(j.id)                   # its page was read: do not read it again in every run
-                if not spot or spot == "IN" and board.group == "europe":         # outsourcing firms count only in Germany and remote in Europe
-                    if board.system in INDEXES:
+                index = board.system in INDEXES
+                if not spot or spot in ("IN", "AB") and board.group == "europe" or index and (spot == "AB") != board.token.startswith("ab-"):      # outsourcing firms count only in Germany and remote in Europe
+                    if index:
                         r.outside.append(j.id)                   # noted as seen, or every search would take all pages again
                     continue
-                if j.date and j.date < since:
+                if j.date and j.date < (max(since, sites.before(30)) if spot == "AB" else since):
                     r.old.append(j.id)
                     continue
                 why = title_out(p, title, firm) or ("contract" if NOT_FULL.search(core.FULL.sub(" ", j.kind)) else None)
-                if why and board.system in INDEXES:
+                if why and (index or spot == "AB"):
                     r.outside.append(j.id)                       # thousands of other jobs are not worth keeping
                     continue
                 if not why and time.time() > stop:
