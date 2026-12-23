@@ -91,13 +91,13 @@ class Run:
             del self.jobs[k]
         for k in [k for k, i in self.items.items() if age(i["at"]) > 24 * keep["alerts"]]:
             del self.items[k]
-        days = collections.defaultdict(dict)
+        parts = collections.defaultdict(dict)                    # up to 256 small files by board: a search changes about ten of them
         for k, r in self.jobs.items():
-            days[r["first"][:10]][k] = r
-        for d, recs in days.items():
-            self.st.write_json(f"jobs/{d}.enc", recs)
+            parts[self.st.vault.code("part " + k.rpartition("/")[0])[:2]][k] = r
+        for part, recs in parts.items():
+            self.st.write(f"jobs/{part}.page", json.dumps(recs, ensure_ascii=False, indent=0, sort_keys=True), 4096)
         for name in self.st.names("jobs"):
-            if name[5:-4] not in days:
+            if name[5:-5] not in parts:                          # also removes the old files, one per day
                 self.st.delete(name)
         alive = {self.st.text_name(k) for k, r in self.jobs.items() if r.get("v") and age(r["first"]) <= 24 * keep["texts"]}
         waiting = {self.st.text_name(k) for k, i in self.items.items() if i["state"] == "pending" and k in self.jobs}
@@ -537,7 +537,9 @@ def normal(run, accept=False):
     run.deliver()
     if run.run.get("first_done"):
         run.daily()
-        if run.weekly():
+        run.weekly()
+        if run.run.get("tidy") != stamp()[:10]:                  # old versions of the memory are of no use
+            run.run["tidy"] = stamp()[:10]
             run.save()
             run.st.squash()
     run.save()

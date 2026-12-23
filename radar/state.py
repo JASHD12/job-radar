@@ -127,7 +127,7 @@ class State:
     def squash(self):
         """Forget the history, keep the files."""
         self.push()
-        commit = git(*IDENTITY, "commit-tree", "HEAD^{tree}", "-m", "weekly clean-up", cwd=self.root).decode().strip()
+        commit = git(*IDENTITY, "commit-tree", "HEAD^{tree}", "-m", "daily clean-up", cwd=self.root).decode().strip()
         git("push", "-q", "--force", "origin", f"{commit}:refs/heads/state", tries=4)
         git("reset", "-q", "--soft", commit, cwd=self.root)
 

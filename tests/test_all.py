@@ -325,6 +325,44 @@ def test_website_without_mail(world, tmp_path):
     leak(w)
 
 
+def test_memory_in_small_parts(world):
+    """Jobs lie in small files by board: a new job rewrites only the file of its board. The old files, one per day, are taken over."""
+    w, v, server = world, Vault.from_password(KEY), world.top / "server.git"
+    files = lambda: {n: i for _, _, i, n in (x.replace("\t", " ").split(" ") for x in w.git(["ls-tree", "-r", "state", "jobs/"], server).decode().splitlines())}
+    w.post("big", 8, "Cloud Engineer")
+    ready(w)
+    new = files()
+    assert len(new) == 2 and all(n.endswith(".page") for n in new)
+    w.post("acme", 3, "Data Engineer")
+    w.radar()
+    assert files().keys() == new.keys() and len(new.items() - files().items()) == 1
+    before = {k: r for i in files().values() for k, r in json.loads(v.page_open(w.git(["cat-file", "blob", i], server))).items()}
+    old = w.top / "old"
+    w.git(["clone", "-q", "-b", "state", str(server), str(old)], w.top)
+    shutil.rmtree(old / "jobs")
+    (old / "jobs").mkdir()
+    (old / "jobs/2026-12-22.enc").write_bytes(v.seal(json.dumps(before).encode()))
+    for x in (["add", "-A"], ["-c", "user.name=x", "-c", "user.email=x@example.com", "commit", "-q", "-m", "old"], ["push", "-q", "origin", "state"]):
+        w.git(x, old)
+    w.radar()
+    assert files().keys() == new.keys() and before == {k: r for i in files().values() for k, r in json.loads(v.page_open(w.git(["cat-file", "blob", i], server))).items()}
+
+
+def test_points_stay_the_same_all_day(world):
+    w = world
+    w.post("acme", 3, "Data Engineer")
+    ready(w)
+    w.radar(minutes=24 * 60)
+    points = lambda: {j["title"]: j["score"] for j in w.page()["jobs"]}
+    before = points()
+    for i in range(40, 60):
+        w.post("acme", i, f"Kafka Engineer {i}", text=AD + "<p>Kafka, Kubernetes, Docker, SQL</p>")
+    w.radar()
+    assert len(points()) > len(before) >= 2 and before.items() <= points().items()
+    w.radar(minutes=24 * 60)
+    assert not before.items() <= points().items()                # the next day all jobs count
+
+
 def test_many_jobs_give_one_mail(world):
     ready(world)
     for i, t in enumerate(("Backend", "Platform", "Data", "Machine Learning", "Cloud", "DevOps", "Site Reliability"), 20):

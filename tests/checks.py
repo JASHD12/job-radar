@@ -25,6 +25,12 @@ PLACES = [  # free text, country field, home country -> expected
     ("Berlin; Bengaluru", "", "-", "DE"), ("Remote, Germany", "", "-", "DE"), ("Hybrid", "", "DE", "DE"), ("Remote", "DE", "-", "DE"), ("Lahore, Punjab, Pakistan", "", "-", None),
     ("Indianapolis", "", "-", None), ("Indiana", "", "-", None), ("Surat Thani", "", "-", None), ("Remote Europe", "", "-", "EU"), ("Remote (Germany)", "", "-", "DE"),
     ("Fully Remote", "", "DE", "DE"), ("Remote / Hybrid", "", "DE", "DE"), ("Remote-first", "", "DE", "DE"), ("HQ / Remote", "", "DE", "DE")]
+PLACES += [(x, "", "-", want) for want, texts in {                 # American towns with a German or Indian name
+    None: ["Berlin, CT, United States", "Berlin, Connecticut", "Dresden, OH", "Bremen, IN, United States", "Berlin, MD (Hybrid)", "Berlin, CT 06037",
+         "New Berlin, United States", "Delhi, NY, USA", "Delhi, Louisiana"],
+    "DE": ["New York ; Berlin", "Berlin, New York", "San Francisco, CA; Berlin", "Austin, TX, Berlin", "Munich, DE", "Germany, United States",
+         "Berlin, Germany, United States", "Berlin, Germany | Atlanta, GA"],
+    "IN": ["Chennai, TN", "Goa, GA", "Bhubaneswar, OR", "Bangalore, IN", "Sunnyvale, CA; Bengaluru, KA", "India, United States"]}.items() for x in texts]
 TITLES = {  # expected reason -> titles
     None: "Backend Engineer ; AI Deployment Strategist ; Robot Learning Engineer ; Engineer II ; Senior Engineer ; Member of Technical Staff, Inference ; Platform Engineer Go/Java ; "
           "Rust Developer ; C# / .NET Developer ; C++ Software Engineer ; Kotlin Backend Engineer ; Junior Kotlin / Java Software Engineer - Custody ; Softwareentwickler (m/w/d) ; "

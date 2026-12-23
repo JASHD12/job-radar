@@ -3,7 +3,7 @@ import collections, json
 from . import letter
 from .mail import line
 from .match import Match
-from .state import age
+from .state import age, stamp
 
 NAME, BLOCK = "list.page", 65536                                 # filled up to whole blocks: the size of the public file does not tell the number of jobs
 FIT = {"strong": 0, None: 1, "possible": 1, "weak": 2}
@@ -22,7 +22,8 @@ def shown(run):
     """-> [(key, record)], best first, one entry per job, also when it is open in several cities or languages"""
     if not run.p:
         return []
-    m, groups, match, best = run.cfg["mail"], collections.defaultdict(list), Match(run.p, run.jobs.values()), {}
+    market = [r for r in run.jobs.values() if r["first"][:10] < stamp()[:10]] or run.jobs.values()             # the points stay the same all day
+    m, groups, match, best = run.cfg["mail"], collections.defaultdict(list), Match(run.p, market), {}
     for k, r in run.jobs.items():
         if r.get("v") in ORDER and not r.get("out") and not r.get("gone") and f"{r['s']}/{r['b']}" in run.list and age(r["first"]) <= 24 * run.cfg["page"]["days"]:
             if r["v"] == "good fit" or r["score"] >= m["daily_min_score"] or r["why"] == ["no text"]:

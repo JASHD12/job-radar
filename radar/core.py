@@ -400,15 +400,35 @@ def vague(where):
     return all(NO_PLACE.fullmatch(x) for x in re.split(r"[;,|]", where))
 
 
+# American towns with a German or Indian name: "Berlin, CT", "Hamburg, NY, United States", "Bremen, IN, USA", "Delhi, Louisiana"
+STATES = ("Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|Georgia|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|"
+          "Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|South Carolina|South Dakota|"
+          "Tennessee|Texas|Utah|Vermont|Virginia|West Virginia|Wisconsin|Wyoming")                         # not New York and Washington: "Berlin, New York" names two cities
+STATE_CODES = "AL AK AZ AR CA CO CT FL GA HI ID IL IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY DC".split()       # without DE and IN
+INDIAN_TOO = {"TN", "GA", "OR", "CT", "AR", "MN", "LA", "UT"}                                              # "Chennai, TN" is India
+USA = r"(?:United States(?: of America)?|USA|U\.S\.A?\.?|(?-i:US))"
+LAND_NAME = re.compile(r"(?i)\b(?:germany|deutschland|india)\b")
+
+
+def american(codes):
+    state = rf"(?:(?-i:{'|'.join(codes)})|{STATES})"
+    return re.compile(rf"(?i)(?P<town>[^,;|/]+),\s*(?:{state}(?:\s*,\s*{USA})?|(?-i:DE|IN)\s*,\s*{USA}|{USA})(?=\s*(?:[,;|/()]|\d|$))")
+
+
+US_DE, US_IN = american(STATE_CODES), american([c for c in STATE_CODES if c not in INDIAN_TOO])
+
+
 def place(where, country="", home=""):
     """DE, IN, EU (remote, open to Europe) or None. `where` is free text, `country` a real country field, `home` where the
     company sits (DE, IN, or EU = "Remote" means all of Europe): it counts only when no place is named at all."""
     where = f"{where} ; {COUNTRY.get(str(country).lower(), country)}"
     if vague(where):
         return home if home in ("DE", "IN", "EU") else None
-    plain = "".join(c for c in unicodedata.normalize("NFKD", where) if not unicodedata.combining(c))
+    away = lambda rule: rule.sub(lambda m: m.group(0) if LAND_NAME.search(m.group("town")) else " ", where)
+    german, indian = away(US_DE), away(US_IN)
+    plain = "".join(c for c in unicodedata.normalize("NFKD", german) if not unicodedata.combining(c))
     plain = re.sub(r"(?i)(?<=[aou])e", "", plain)
-    return ("DE" if GERMANY.search(f"{where} ; {plain}") else "IN" if INDIA.search(where)
+    return ("DE" if GERMANY.search(f"{german} ; {plain}") else "IN" if INDIA.search(indian)
             else "EU" if REMOTE_EU.search(where) or any(WIDE.fullmatch(x) for x in re.split(r"[;|]", where)) else None)      # "Europe" alone means remote
 
 
