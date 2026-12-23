@@ -2,6 +2,7 @@
 import collections, concurrent.futures, datetime, hashlib, json, os, signal, threading, time, zoneinfo
 import yaml
 from . import core, health, kit, letter, mail, page, sites, sources, state
+from .match import title_words
 from .state import State, age, stamp
 from .vault import Vault
 
@@ -63,7 +64,7 @@ class Run:
         self.boards, self.items = st.read_json("boards.json", {}), st.read_json("alerts.enc", {})
         self.jobs, self.client, self.fresh, self.trouble = {}, claude(), [], []
         for name in st.names("jobs"):
-            self.jobs.update(st.read_json(name, {}))
+            self.jobs.update({k: r for k, r in st.read_json(name, {}).items() if r["w"] in letter.PLACE})        # a newer program may have stored other places: going back to this one stays possible
         self.load_profile()
 
     def load_profile(self):
@@ -73,16 +74,20 @@ class Run:
         for company, role in self.p["applied"] if self.p else []:
             self.applied[plain(company)].append(role)
         self.ads = [set(x) for x in (self.p or {}).get("ads", [])]
+        self.sent = [(plain(c), set(titles), n) for c, titles, n in (self.p or {}).get("sent", [])]
 
     def applied_to(self, rec):
         return ", ".join(sorted({r for r in self.applied.get(plain(rec["c"]), []) if r})[:3]) or ("yes" if plain(rec["c"]) in self.applied else "")
 
     def done(self, rec, text):
-        """The kit holds an application at this company and a saved ad with nearly this text. The title is no proof: one company has many jobs called "Software Engineer"."""
-        if plain(rec["c"]) not in self.applied:
-            return False
-        now = core.pieces(text)
-        return any(len(now & ad) > 0.65 * min(len(now), len(ad)) for ad in self.ads if min(len(now), len(ad)) >= 5)
+        """Did the owner apply to this job? The same company with nearly the text of the saved ad or with the same long title, or nearly the same text under another company name."""
+        now, title = core.pieces(text), core.same_job("", "", rec["t"])[2]
+        like = [len(now & ad) / min(len(now), len(ad)) if min(len(now), len(ad)) >= 5 else 0 for ad in self.ads]
+        long = sum(" " not in w for w in title_words(rec["t"])) >= 5                                       # "Software Engineer" is no proof: one company has many jobs with that name
+        for company, titles, n in self.sent:                     # n: number of the saved ad, None = the kit does not say which one
+            if company == plain(rec["c"]) and (long and title in titles or (max(like, default=0) if n is None else like[n]) > 0.65) or n is not None and like[n] > 0.85 and len(now) >= 20:
+                return True
+        return False
 
     # ---- save ----
     def save(self):
@@ -152,8 +157,10 @@ class Run:
     def record(self, rec, text):
         """Fill verdict and score of a job. -> True when it stands higher than ever before."""
         v, points, why, own, gap = judge(self.p, rec["t"], text, rec["w"], rec["c"])
-        weight = lambda s: -core.math.log((self.p["n"] + 1) / (self.p["df"][s] + 0.5)) * self.p["proof"][s]
-        rec.update(v=v, score=points, why=why, own=sorted(own, key=lambda s: (weight(s), s))[:8], has=sorted(own), miss=sorted(gap), german=core.in_german(text), applied=self.done(rec, text), kit=self.pid, out=None)
+        said = core.found({"own": self.p["names"], "gap": self.p["gap"]}, text)[0]                          # what the ad itself names, not the kit's word for it
+        skill = lambda s: self.p["own"].get(core.words(s), s)
+        weight = lambda s: -core.math.log((self.p["n"] + 1) / (self.p["df"][skill(s)] + 0.5)) * self.p["proof"].get(skill(s), 0)
+        rec.update(v=v, score=points, why=why, said=len(said or own), own=sorted(said or own, key=lambda s: (weight(s), s))[:8], has=sorted(own), miss=sorted(gap), german=core.in_german(text), applied=self.done(rec, text), kit=self.pid, out=None)
         return self.rise(rec)
 
     def rise(self, rec):

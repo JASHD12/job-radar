@@ -1,4 +1,4 @@
-"""A kit of a person who does not exist, for the tests. python3 tests/made_up_kit.py <folder>"""
+"""A kit of a person who does not exist, for the tests. python3 tests/made_up_kit.py <folder> [linked]"""
 import pathlib, random, sys
 import yaml
 
@@ -15,7 +15,8 @@ def rows(text):
     return [(n, a.split(",") if a else []) for n, _, a in (x.partition("=") for x in text.split(";"))]
 
 
-def make(folder):
+def make(folder, linked=False):
+    """linked: 40 applications name their ads, the other 20 ads are a sample of the market, and there are ready CVs"""
     top, rnd = pathlib.Path(folder), random.Random(7)
     (top / "content").mkdir(parents=True, exist_ok=True)
     job, project, listed = rows(JOB), rows(PROJECT), rows(LISTED) + [(f"{t.title()} {w}", []) for t in THINGS for w in WORK]
@@ -33,12 +34,18 @@ def make(folder):
     names = [n for n, _ in job + project]
     for i in range(60):
         some = rnd.sample(names, 12)
+        some += ["Jenkins"] if linked and i >= 40 else []
         text = [f"Backend Engineer {i}", "We build software for people who care about good work and we would like to do it together with you. " * 5, "Your profile"]
         (top / f"jobs_example_{i}.txt").write_text("\n".join(text + [f"- Experience with {', '.join(some)}", "- 2+ years of professional experience"]), encoding="utf-8")
-    for i, role in enumerate(["Backend Engineer", "Data Engineer (m/w/d)", "Machine Learning Engineer", "Working Student Software Engineering"]):
-        write(f"content/example_{i}.yaml", {"meta": {"company": f"Example {i} GmbH", "role": role}})
+    for i, role in enumerate(["Backend Engineer", "Data Engineer (m/w/d)", "Machine Learning Engineer", "Working Student Software Engineering"] * (10 if linked else 1)):
+        write(f"content/example_{i}.yaml", {"meta": {"company": f"Example {i} GmbH", "role": role, **({"ad": f"jobs_example_{i}.txt"} if linked else {})}})
+    if linked:
+        write("content/template.yaml", {"meta": {"template": True, "company": "Nobody"}})
+        for market in ("germany_fulltime", "india", "global"):
+            for key, role in (("swe", "Software Engineer"), ("ai", "AI Engineer"), ("qa", "QA Automation Engineer")):
+                write(f"content/robin_madeupname_{key}_{market}.yaml", {"meta": {"generic": True, "company": "Any", "market": market, "role_cv": key, "role": role}})
     return top
 
 
 if __name__ == "__main__":
-    make(sys.argv[1])
+    make(sys.argv[1], "linked" in sys.argv[2:])

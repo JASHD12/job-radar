@@ -20,8 +20,10 @@ A folder works as well as a zip. The command keeps only what the matching needs,
 
 The next search uses the new kit for everything: it judges the stored jobs of the last 30 days again and sorts the list anew. What the order learns from:
 
-- `content/*.yaml` with `meta.company` and `meta.role`: every application. Jobs close to them move up. So send the kit after every new application, too
-- the saved ads `jobs_*.txt`: skills that stand in them count more. And a job with the same text as a saved ad leaves the list "To do" when the kit has an application at that company. So save the whole ad, not a summary
+- `content/*.yaml` with `meta.company`, `meta.role` and `meta.ad` (the file name of its saved ad): every application. Jobs close to them move up. So send the kit after every new application, too
+- the saved ads `jobs_*.txt`: skills that stand in them count more. When at least 30 applications and at least half of them name their ad, only these ads count. All others are a sample of the market: name them in no application. In a kit without `meta.ad` all ads count
+- an open job leaves the list "To do" when it is the job of an application: nearly the text of the saved ad, or the same company with the same long title. So save the whole ad, not a summary
+- ready CVs: `content/*.yaml` with `meta.generic: true`, `meta.role_cv` (a short key), `meta.role` (its name) and `meta.market` (`germany_fulltime`, `india` or `global`). Every job names the one that fits its title. A new key works by itself when the name in `meta.role` stands in the job title
 - `skills_bank.yaml` and `experience_bank.yaml`: which skills are proven, in which job, and so for how many years. The AI check compares these years with the ad. For that, `companies` of a skill must hold the `id` of a job, or `tools` of the job must name the skill
 
 Rules:

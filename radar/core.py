@@ -91,17 +91,36 @@ def small(name):
     return re.sub(r"[\W_]+", "", str(name or "").lower())
 
 
-def applications(kit):
-    """(company, role) of every CV in content/. One damaged CV file never matters."""
-    out = []
+def metas(kit):
+    """The head (`meta`) of every CV in content/. One damaged file never matters."""
     for raw in kit["content"].values():
         try:
             m = table(raw).get("meta")
         except Held:
             continue
-        if isinstance(m, dict) and m.get("company") and not m.get("generic") and not m.get("template"):
-            out.append((str(m["company"]), str(m.get("role") or "")))
-    return sorted(set(out))
+        if isinstance(m, dict):
+            yield m
+
+
+def applications(kit):
+    """(company, role, name of its saved ad) of every application"""
+    return sorted({(str(m["company"]), str(m.get("role") or ""), str(m.get("ad") or "")) for m in metas(kit) if m.get("company") and not m.get("generic") and not m.get("template")})
+
+
+def own_ads(kit):
+    """The saved ads of the applications. The others are a sample of the market. A kit whose applications name no ads: all count."""
+    apps = applications(kit)
+    mine = {ad for _, _, ad in apps} & set(kit["ads"])
+    return {n: kit["ads"][n] for n in sorted(mine)} if len(mine) >= max(30, len(apps) / 2) else kit["ads"]
+
+
+def role_cvs(kit):
+    """Ready CVs of the kit: {"india": {"swe": "Software Engineer"}}"""
+    out = collections.defaultdict(dict)
+    for m in metas(kit):
+        if m.get("generic") and all(m.get(k) for k in ("role_cv", "role", "market")):
+            out[str(m["market"]).replace("_", "-")][str(m["role_cv"])] = str(m["role"])
+    return dict(out)
 
 
 def slim(kit):
@@ -116,8 +135,9 @@ def slim(kit):
     person = {"base": {"languages": base.get("languages"), "contact": PERMIT_WORD.findall(str(base.get("contact"))),
                        "education": [keep(e, ("date", "title")) for e in rows(base.get("education"))]}} if base else {}
     out[NEEDED[1]] = dump({**{g: [keep(x, ("id", "date", "title", "tools", "internship")) for x in rows(xp.get(g))] for g in ("jobs", "projects")}, **person})
-    cvs = {f"cv_{zlib.crc32(f'{c}|{r}'.encode()):08x}.yaml": dump({"meta": {"company": c, "role": r}}) for c, r in applications(kit)}
-    return {**out, "ads": {n: re.sub(r"[\w.+-]+@[\w-]+\.[\w.-]+", "", ad) for n, ad in kit["ads"].items()}, "content": cvs}
+    heads = [dict(zip(("company", "role", "ad"), x)) for x in applications(kit)] + [{"generic": True, "market": m, "role_cv": k, "role": r} for m, x in role_cvs(kit).items() for k, r in x.items()]
+    cvs = {f"cv_{zlib.crc32(json.dumps(h).encode()):08x}.yaml": dump({"meta": h}) for h in heads}          # not the kit's own file names: they can hold a name
+    return {**out, "ads": {n: re.sub(r"[\w.+-]+@[\w-]+\.[\w.-]+", "", ad) for n, ad in own_ads(kit).items()}, "content": cvs}
 
 
 def files(kit):
@@ -128,7 +148,7 @@ def files(kit):
 
 def save(p):
     """Profile -> text of profile.json, without loss (JSON knows no tuples and no sets)."""
-    flat = {k: {" ".join(t): v for t, v in p[k].items()} for k in ("own", "tools", "gap")}
+    flat = {k: {" ".join(t): v for t, v in p[k].items()} for k in ("own", "tools", "gap", "names")}
     sets = {"never": sorted(" ".join(t) for t in p["never"]), "tech": sorted(p["tech"]), "jobs": sorted(p["jobs"])}
     part = {n: yaml.safe_dump(v, allow_unicode=True, sort_keys=False) for n, v in p["part"].items()}
     return json.dumps({**p, **flat, **sets, "part": part}, ensure_ascii=False, indent=0, sort_keys=True)
@@ -137,7 +157,8 @@ def save(p):
 def load(text, part=False):
     """Text of profile.json -> profile. part=True only for the next kit check: profile(kit, last) needs it, the search does not."""
     q = json.loads(text)
-    flat = {k: {tuple(t.split()): v for t, v in q[k].items()} for k in ("own", "tools", "gap")}
+    q = {"names": {}, "cvs": {}, "sent": [[c, [], None] for c, _ in q["applied"]], **q}          # a profile made before these fields existed
+    flat = {k: {tuple(t.split()): v for t, v in q[k].items()} for k in ("own", "tools", "gap", "names")}
     return {**q, **flat, "never": {tuple(t.split()) for t in q["never"]}, "tech": set(q["tech"]), "jobs": set(q["jobs"]),
             "applied": [tuple(x) for x in q["applied"]], "df": collections.Counter(q["df"]),
             "part": {n: yaml.load(v, LOADER) for n, v in q["part"].items()} if part else None}
@@ -192,16 +213,19 @@ def profile(kit, last=None):
         at = [worked[str(x.get("id") or x.get("title"))] for x in jobs if small(x.get("id")) in firms - {""} or phrases & {words(t) for t in strings(x.get("tools"))}]
         if n := len(set().union(*at) - intern):
             since[name] = round(n / 12, 2)
+    ads, apps = own_ads(kit), applications(kit)
     p = {"part": part, "own": own, "proof": proof, "since": since, "tech": {own[words(t)] for t in tech if words(t) in own}, "tools": tools, "gap": {**{t: n for t, n in never.items() if t not in own}, **tools},
          "never": set(never), "jobs": {j for j, m in worked.items() if m},
          "years": len(set().union(*worked.values(), set()) - intern) / 12, **person,
-         "applied": applications(kit) or (last["applied"] if last else [])}
-    if len(kit["ads"]) >= 30 or not last:
-        p["n"] = len(kit["ads"])
-        p["df"] = collections.Counter(t for ad in kit["ads"].values() for t in set().union(*found(p, ad)))
-        p["ads"] = [sorted(pieces(ad)) for _, ad in sorted(kit["ads"].items())]
+         "applied": sorted({x[:2] for x in apps}) or (last["applied"] if last else []), "cvs": role_cvs(kit),
+         "names": {**{words(t): t for t in tech if words(t) in own}, **{words(s): s for s in proof if own.get(words(s)) == s}}}       # what an ad can name itself: for the cards
+    if len(ads) >= 30 or not last:
+        names, head = sorted(ads), lambda n: ads.get(n, "").strip().split("\n", 1)[0].split("|")[0]
+        p["n"], p["ads"] = len(ads), [sorted(pieces(ads[n])) for n in names]
+        p["df"] = collections.Counter(t for ad in ads.values() for t in set().union(*found(p, ad)))
+        p["sent"] = [[c, sorted({same_job("", "", x)[2] for x in (r, head(ad)) if 0 < len(x.split()) <= 16}), names.index(ad) if ad in ads else None] for c, r, ad in apps]
     else:
-        p["n"], p["df"], p["ads"] = last["n"], last["df"], last.get("ads", [])
+        p["n"], p["df"], p["ads"], p["sent"] = last["n"], last["df"], last.get("ads", []), last.get("sent", [])
     return p
 
 
@@ -224,7 +248,7 @@ def found(p, text):
             t = w[i:i + n]
             if n == 1 and t[0] in SPELLED and (raw[i] not in SPELLED[t[0]].split() or w[i + 1:i + 2] in (("level",), ("suite",), ("beyond",), ("above",), ("to",))):
                 break
-            one = t[:-1] + (t[-1][:-1],) if t[-1].endswith("s") else t
+            one = t[:-1] + (t[-1][:-1],) if t[-1].endswith("s") and not (n == 1 and t[0][:-1] in SPELLED) else t      # "makes" is not Make
             hit = p["own"].get(t) or p["own"].get(one)
             if hit:
                 own.add(hit)

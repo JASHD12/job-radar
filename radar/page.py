@@ -1,6 +1,6 @@
 """The list for the website. docs/app.js opens it with the password; the format of the lock is in vault.py."""
 import collections, json
-from . import letter, sources
+from . import core, letter, sources
 from .mail import line
 from .match import Match
 from .state import age, stamp
@@ -74,14 +74,27 @@ def second(rec):
     return f"https://job-boards.greenhouse.io/embed/job_app?for={rec['b']}&token={rec['id']}"
 
 
+ROLES = {"ds": r"\b(?:data|applied|decision) scien(?:ce|tist)", "ml": r"\bmachine learning\b|\bml\b|\bmlops\b|\bresearch engineer|\bdeep learning\b|\bcomputer vision\b",
+         "ai": r"\bai\b|\bki\b|\bforward deployed\b|\bllm|\bgen ?ai\b|\bagent|\bnlp\b", "swe": ""}          # the first one that fits
+
+
+def cv(p, rec):
+    """Key of the kit's ready CV for this title. A key that is not known here counts when its whole role name stands in the title."""
+    cvs, t = p.get("cvs", {}).get(letter.MARKET[rec["w"]], {}), f" {' '.join(core.words(core.GENDER.sub(' ', rec['t'])))} "
+    other = next((k for k, name in cvs.items() if k not in ROLES and f" {' '.join(core.words(name))} " in t), None)
+    return other or next((k for k, rule in ROLES.items() if k in cvs and core.re.search(rule, t)), None)
+
+
 def entry(run, k, rec):
     gaps, good = letter.notes({**rec, "d": "", "also": None}, run.applied_to(rec))
     ai, link, has, miss = rec.get("ai"), letter.link(rec), rec.get("has") or [], rec.get("miss") or []
     like, role, firm = rec["near"]
+    tools = set(run.p.get("tools", {}).values())                 # technologies first
     return {"key": run.st.vault.code("page " + run.group(rec))[:16], "text": run.st.text_name(k), "file": f"jobs_{letter.slug(rec)}.txt",
             "title": line(rec["t"], 120), "company": line(rec["c"], 60), "city": line(letter.city(rec), 60), "where": rec["w"], "date": rec["d"], "first": rec["first"],
             "verdict": rec["v"], "score": rec["match"], "skills": rec.get("own") or [],
-            "known": [len(has), len(has) + len(miss)], "missing": sorted(miss, key=lambda s: (-run.p["df"][s], s))[:6], "like": line(f"{role}, {firm}", 130) if like >= 0.5 else "",
+            "known": [rec.get("said", len(has)), rec.get("said", len(has)) + len(miss)], "missing": sorted(miss, key=lambda s: (s not in tools, -run.p["df"][s], s))[:6],
+            "cv": run.p.get("cvs", {}).get(letter.MARKET[rec["w"]], {}).get(cv(run.p, rec), ""), "like": line(f"{role}, {firm}", 130) if like >= 0.5 else "",
             "applied": rec["applied"], "more": [[line(name, 60), url] for name, url in rec["more"] if url.startswith("https://")][:8], "risen": rec["risen"], "open": rec["risen"] <= (run.run.get("first_done") or ""), "gaps": gaps, "notes": good, "command": letter.command(rec),
             "second": second(rec) if second(rec) != link else "",
             "url": link if link.startswith("https://") else "", "ai": {"fit": ai["fit"], "summary": line(ai["summary"], 300), "gaps": [line(w, 80) for w, _ in ai["gaps"]]} if ai else None}

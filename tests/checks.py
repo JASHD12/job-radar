@@ -118,7 +118,7 @@ def rules():
     page = "<p>Java</p><strong>Nice to have</strong><ul><li>Fluent German</li><li>8+ years</li></ul><h3>We offer</h3>"
     yield "headings in HTML", [x.strip() for x in r.musts(r.clean(page)).split("\n") if x.strip()], ["Java", "We offer"]
     yield "plain English is no skill", r.found(P, "We go out and make the rest of the net grow in spring. C level people express a spark."), (set(), set())
-    for _, role in r.applications(KIT):
+    for _, role, _ in r.applications(KIT):
         if role:
             yield "title of a past application", r.title_out(P, role) in (None, "student"), True
     yield "same job", len({r.same_job("DE", "X", t) for t in SAME}), 1
@@ -208,7 +208,7 @@ def damaged():
 
 
 def slim():
-    fields = "own proof since tech tools gap never jobs years german permit master applied n df".split()
+    fields = "own proof since tech tools gap never jobs years german permit master applied n df names sent".split()
     small = r.slim(KIT)
     files, text = r.files(small), r.save(r.profile(small))
     with tempfile.TemporaryDirectory() as top:                     # written and read back like the folder kit/ in the repository

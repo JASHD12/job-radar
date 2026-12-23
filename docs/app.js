@@ -17,8 +17,8 @@ const store = {
   set(name, value) { try { localStorage.setItem(`job-radar.${name}`, JSON.stringify(value)); } catch { /* private window */ } },
 };
 let marks = store.get("marks", {});
-const kept = store.get("picked", {}), picked = {where: new Set((kept.where ?? []).filter(w => w in PLACES)), verdict: new Set(kept.verdict), mark: "open", sort: kept.sort === "date" ? "date" : "best"};
-const keepPicked = () => store.set("picked", {where: [...picked.where], verdict: [...picked.verdict], sort: picked.sort});
+const kept = store.get("picked", {}), picked = {where: new Set((kept.where ?? []).filter(w => w in PLACES)), verdict: new Set(kept.verdict), role: new Set(kept.role), mark: "open", sort: kept.sort === "date" ? "date" : "best"};
+const keepPicked = () => store.set("picked", {where: [...picked.where], verdict: [...picked.verdict], role: [...picked.role], sort: picked.sort});
 
 function keyStore(mode, work) {
   return new Promise((done, fail) => {
@@ -111,6 +111,10 @@ const VIEWS = {
   applied: ["Applied", j => standing(j) === "applied"], hidden: ["Hidden", j => standing(j) === "hidden"],
 };
 
+function roles() {                                               // the kit's ready CVs that fit jobs on the page: a filter only when there are several
+  const all = [...new Set(list.jobs.map(j => j.cv).filter(Boolean))].sort();
+  return all.length > 1 ? all : [];
+}
 const posted = j => (j.date || j.first).slice(0, 10);             // some companies give no date: then the day it was found
 
 function mark(job, value) {
@@ -130,6 +134,7 @@ function card(job) {
   box.append(el("p", [VERDICTS[job.verdict], job.date ? `posted ${day(job.date)}` : `found ${day(job.first)}`].join(", "), "meta"));
   if (job.ai) box.append(labelled(`AI check, ${job.ai.fit} match`, job.ai.summary));
   if (job.like) box.append(labelled("Close to your application", job.like));
+  if (job.cv) box.append(labelled("Ready CV in your kit", `${job.cv}, ${{DE: "Germany", IN: "India"}[job.where] ?? "global"}`));
   if (job.skills.length) box.append(labelled(named ? `Your skills, ${known} of ${named} in the ad` : "Your skills", job.skills.join(", ")));
   if (job.missing?.length) box.append(labelled("Not in your kit", job.missing.join(", ")));
   const gaps = [...job.gaps, ...(job.ai ? job.ai.gaps : [])];
@@ -172,7 +177,8 @@ async function showAd(job) {
 }
 
 function chips() {
-  for (const [id, names] of [["where", PLACES], ["verdict", VERDICTS]]) {
+  $("role").hidden = !roles().length;
+  for (const [id, names] of [["where", PLACES], ["verdict", VERDICTS], ["role", Object.fromEntries(roles().map(r => [r, r]))]]) {
     $(id).replaceChildren(...Object.entries(names).map(([v, name]) => button(name, () => {
       if (!picked[id].delete(v)) picked[id].add(v);
       keepPicked();
@@ -190,7 +196,8 @@ function draw() {
   chips();
   if (at >= 0) focus.children[at]?.focus();
   const words = $("search").value.toLowerCase().split(/\s+/).filter(Boolean);
-  const hits = list.jobs.filter(j => VIEWS[picked.mark][1](j) && (!picked.where.size || picked.where.has(j.where)) && (!picked.verdict.size || picked.verdict.has(j.verdict))
+  const cvs = roles().filter(r => picked.role.has(r));             // a role that left with a new kit hides nothing
+  const hits = list.jobs.filter(j => VIEWS[picked.mark][1](j) && (!picked.where.size || picked.where.has(j.where)) && (!picked.verdict.size || picked.verdict.has(j.verdict)) && (!cvs.length || cvs.includes(j.cv))
     && words.every(w => [j.title, j.company, j.city, ...j.skills].join(" ").toLowerCase().includes(w)));
   const newest = picked.sort === "date";
   if (newest) hits.sort((a, b) => posted(b).localeCompare(posted(a)));      // the same day: best first

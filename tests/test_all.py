@@ -20,9 +20,10 @@ def folder(tmp_path_factory):
     return os.environ.get("RADAR_KIT") or make(tmp_path_factory.mktemp("kit"))
 
 
-@pytest.mark.parametrize("part", ["rules", "slim", "damaged 1/2", "damaged 2/2"])
-def test_checks(part, folder):
-    r = subprocess.run([sys.executable, HERE / "checks.py", folder, *part.split()], env={**os.environ, "PYTHONPATH": os.pathsep.join([str(HERE.parent), *sys.path])}, capture_output=True, text=True)
+@pytest.mark.parametrize("part", ["rules", "slim", "damaged 1/2", "damaged 2/2", "rules linked", "slim linked"])       # linked: a kit whose applications name their ads
+def test_checks(part, folder, tmp_path):
+    kit = make(tmp_path / "kit", linked=True) if "linked" in part else folder
+    r = subprocess.run([sys.executable, HERE / "checks.py", kit, *part.removesuffix(" linked").split()], env={**os.environ, "PYTHONPATH": os.pathsep.join([str(HERE.parent), *sys.path])}, capture_output=True, text=True)
     assert r.returncode == 0, r.stdout + r.stderr
 
 

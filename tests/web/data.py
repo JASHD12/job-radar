@@ -23,7 +23,8 @@ class Run:
     """Only what page.py needs."""
     st, client, status = Memory(), None, {"since": ago(47), "held": sys.argv[2] if len(sys.argv) > 2 else ""}
     cfg = {"mail": {"daily_min_score": 30}, "page": {"days": 30}}
-    p = {"applied": [("Oak Example", "Backend Engineer"), ("Elm Example", "Data Engineer")], "n": 0, "df": collections.Counter(Scala=3), "proof": {"Python": 1, "Kafka": 1}}
+    p = {"applied": [("Oak Example", "Backend Engineer"), ("Elm Example", "Data Engineer")], "n": 0, "df": collections.Counter(Scala=3), "proof": {"Python": 1, "Kafka": 1},
+         "cvs": {m: {"swe": "Software Engineer", "ml": "Machine Learning Engineer"} for m in ("germany-fulltime", "india", "global")}}
     applied_to = staticmethod(lambda rec: "Data Engineer" if rec["c"].startswith("Birch") else "")
     group = staticmethod(lambda rec: rec["id"])
     run = {"first_done": ago(47)}
@@ -52,7 +53,7 @@ text = page.text(Run(), ["Sales Engineer · Acorn Example · Germany"], ["gh/acm
 (out / "list.page").write_bytes(v.page_seal(text.encode(), page.BLOCK))
 old = json.loads(text)                                           # the list as it was before December 23, 2026: the page must open it too
 for j in old["jobs"]:
-    for name in ("known", "missing", "like", "applied", "more", "risen", "open", "second"):
+    for name in ("known", "missing", "like", "applied", "more", "risen", "open", "second", "cv"):
         del j[name]
 (out / "old.page").write_bytes(v.page_seal(json.dumps(old).encode(), page.BLOCK))
 (out / "silent.page").write_bytes(v.page_seal(json.dumps({**json.loads(text), "ai_silent": True}).encode(), page.BLOCK))

@@ -42,6 +42,7 @@ async function main(b) {
   const groups = await p.locator("#jobs h2").allInnerTexts(), order = await p.locator("#jobs > li").evaluateAll(x => x.map(e => e.className === "group" ? "G" : e.innerText.includes("AI check, strong match") || +e.querySelector(".score").textContent >= 60 ? "b" : "m").join(""));
   ok("groups " + groups, /^Gb+Gm+$/.test(order) && groups[0] === `Best matches: ${order.match(/b/g).length}` && groups[1] === `More jobs: ${order.match(/m/g).length}`);
   const text = flat(await jobs.filter({hasText: "Full-Stack Entwickler (m/w/d)"}).first().innerText());
+  ok("ready CV of the kit", /Ready CV in your kit: Software Engineer, (Germany|India|global) /.test(text));
   ok("skills and missing skills", text.includes("Your skills, 2 of 4 in the ad: Python, Kafka") && text.includes("Not in your kit: Scala, Elm"));
   ok("nearest application", flat(await jobs.filter({hasText: /Backend Engineer/}).first().innerText()).includes("Close to your application: Backend Engineer, Oak Example"));
   ok("html in a title stays text", await p.locator("#jobs img").count() === 0 && await p.locator("h3", {hasText: "<img src=x"}).count() > 0);
@@ -66,7 +67,10 @@ async function main(b) {
   await p.click("#where >> text=India"); const n = await number(p); ok("filter place", n > 0 && n < 70);
   await p.click("#verdict >> text=Small gap"); const both = await number(p); ok("both filters", both < n);
   await p.reload(); await p.waitForSelector("#jobs .job"); ok("filters stay after a reload", await number(p) === both);
-  await p.click("#where >> text=India"); await p.click("#verdict >> text=Small gap"); await p.fill("#search", "cedar kafka"); ok("search", await number(p) === 14);
+  await p.click("#where >> text=India"); await p.click("#verdict >> text=Small gap");
+  await p.click("#role >> text=Machine Learning Engineer"); const ml = await number(p); await p.reload(); await p.waitForSelector("#jobs .job");
+  ok("filter ready CV, also after a reload", ml > 0 && ml < 70 && await number(p) === ml && (await jobs.allInnerTexts()).every(x => flat(x).includes("Ready CV in your kit: Machine Learning Engineer, ")) && await p.locator("#role button").count() === 2);
+  await p.click("#role >> text=Machine Learning Engineer"); await p.fill("#search", "cedar kafka"); ok("search", await number(p) === 14);
   await p.fill("#search", "zzz"); ok("nothing found", (await p.innerText("#count")).startsWith("No job matches")); await p.fill("#search", "");
   await first.getByRole("button", {name: "Mark as applied"}).click(); await first.getByRole("button", {name: "Hide"}).click(); ok("marks", /^To do 68 New \d+ Applied 2 Hidden 1$/.test(await views(p)));
   await p.click("#mark >> text=Applied"); await jobs.filter({hasText: "Backend Engineer 6"}).getByRole("button", {name: "Applied"}).click(); await p.click("#mark >> text=To do");
@@ -93,6 +97,7 @@ async function late(b) {                                          // a list in t
   await old.p.evaluate(t => localStorage.setItem("job-radar.visit", JSON.stringify(t)), new Date(Date.now() - 48 * HOUR).toISOString()); await old.p.reload();
   await enter(old.p, PW); await old.p.waitForSelector("#jobs .job"); await old.p.waitForSelector("#status.late");
   ok("old list opens", await number(old.p) === 71 && old.errors.length === 0); ok("late search is told", (await old.p.innerText("#status")).startsWith("Last search 5 h ago, the timer does not run."));
+  ok("no filter without ready CVs", await old.p.isHidden("#role"));
   const silent = await world(b, {}, {"list.page": () => fs.readFileSync(path.join(data, "silent.page"))}); await enter(silent.p, PW); await silent.p.waitForSelector("#jobs .job");
   ok("notice when Claude is silent", await silent.p.isVisible("#silent") && silent.errors.length === 0); await silent.c.close();
   ok("no notice without need", await old.p.isHidden("#silent") && await old.p.isHidden("#held"));
