@@ -259,6 +259,17 @@ def test_arbeitnow(web, folder):
     r = sources.read_board(p, board, {"no tag": ""}, r.ids)
     assert [title for _, _, title, *_ in r.new] == ["Cloud Engineer"] and len(calls) == 1             # all others are known: no second page
 
+    def refuse(url, _):
+        if int(url[-1]) > limit:
+            raise sources.Paused
+        return {"data": pages[url[-1]], "links": {"next": "x"}}
+    web(refuse)
+    limit = 1
+    r = sources.read_board(p, board, {}, set())
+    assert r.state == "ok" and [title for _, _, title, *_ in r.new] == ["Cloud Engineer", "Backend Engineer"] and not r.complete     # refused at the second page: the first one stays
+    limit = 0
+    assert sources.read_board(p, board, {}, set()).error == "429"
+
 
 def test_ids_of_a_job_board_are_forgotten_soon():
     day = lambda n: str((state.now() - run.datetime.timedelta(days=n)).date())

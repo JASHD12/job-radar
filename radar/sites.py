@@ -319,7 +319,12 @@ def arbeitnow(b):
     number = itertools.count(1)
 
     def get(start):
-        data = sources.call("an", f"https://www.arbeitnow.com/api/job-board-api?page={next(number)}")[0]
+        try:
+            data = sources.call("an", f"https://www.arbeitnow.com/api/job-board-api?page={next(number)}")[0]
+        except sources.Paused:                                   # 50 calls are allowed, and other programs on the computers of GitHub share the address
+            if start:
+                return [], 0, 0                                  # the newest part is better than nothing
+            raise
         rows = data["data"]
         jobs = [sources.Job("an", b, short(j["slug"]), j["company_name"], j["title"], j["location"] + (" ; Remote" if j.get("remote") else ""), "", time.strftime("%Y-%m-%d", time.gmtime(j["created_at"])),
                             j["url"], j["description"], " ".join(j.get("job_types") or [])) for j in rows if not RECRUITERS.search(j["company_name"])]
