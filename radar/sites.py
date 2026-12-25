@@ -11,14 +11,26 @@ FEEDS = {"google": "https://www.google.com/about/careers/applications/jobs/feed.
                                                                        "elsa")},
          **{t: f"https://{host}/googlefeed.xml" for t, host in {"bmw": "jobs.bmwgroup.com", "volkswagen": "jobs.volkswagen-group.com", "zf": "jobs.zf.com", "rohde-schwarz": "job.rohde-schwarz.com",
             "adesso": "jobs.adesso-group.com", "gft": "jobs.gft.com", "1und1": "career.1and1.org", "hensoldt": "jobs.hensoldt.net", "schaeffler": "jobs.schaeffler.com",
-            "adidas": "jobs.adidas-group.com", "dlr": "jobs.dlr.de", "basf": "basf.jobs", "boehringer": "jobs.boehringer-ingelheim.com", "rwe": "jobs.rwe.com"}.items()}}
+            "adidas": "jobs.adidas-group.com", "dlr": "jobs.dlr.de", "basf": "basf.jobs", "boehringer": "jobs.boehringer-ingelheim.com", "rwe": "jobs.rwe.com",
+            "netapp": "jobs.netapp.com", "providence": "careers.providence.in", "nomura": "careers.nomura.com", "payu": "careers.payu.in", "mahindra": "jobs.mahindracareers.com",
+            "heromotocorp": "jobs.heromotocorp.com", "exxonmobil": "jobs.exxonmobil.com", "volvo": "jobs.volvogroup.com", "colt": "joblistings.colt.net", "dynatrace": "apply.careers.dynatrace.com",
+            "idemia": "careers.idemia.com", "bt": "jobs.bt.com", "ametek": "jobs.ametek.com", "swissre": "careers.swissre.com", "responsive": "careers.responsive.io"}.items()}}
 # Only companies whose cluster answers. wd1, wd3, wd5 and wd504 refused four searches in a row (429, December 22, 2026): left alone
 WORKDAY = dict(x.split("=") for x in """salesforce=salesforce.wd12/External_Career_Site expedia=expedia.wd108/search postman=postman.wd108/careers jiostar=jiostar.wd102/JioStar""".split())
 SITEMAPS = {"aboutyou": ("https://corporate.aboutyou.de/__sitemap__/en.xml", "/en/career/jobs/")}
 ORACLE = {"oracle": ("eeho.fa.us2.oraclecloud.com", "CX_45001"), "uber": ("iaziqy.fa.ocs.oraclecloud.com", "UberCareers"),
-          "amex": ("egug.fa.us2.oraclecloud.com", "CX_1"), "dell": ("enterpriseplatform.dell.com", "CX_1001")}
+          "amex": ("egug.fa.us2.oraclecloud.com", "CX_1"), "dell": ("enterpriseplatform.dell.com", "CX_1001"),
+          "goldmansachs": ("hdpc.fa.us2.oraclecloud.com", "LateralHiring"), "honeywell": ("ibqbjb.fa.ocs.oraclecloud.com", "Honeywell"), "honeywell-aerospace": ("icfcjb.fa.ocs.oraclecloud.com", "Aerospace"),
+          "emerson": ("hdjq.fa.us2.oraclecloud.com", "CX_1"), "akamai": ("fa-extu-saasfaprod1.fa.ocs.oraclecloud.com", "CX_1"), "nokia": ("fa-evmr-saasfaprod1.fa.ocs.oraclecloud.com", "CX_1"),
+          "ti": ("edbz.fa.us2.oraclecloud.com", "CX"), "vertiv": ("egup.fa.us2.oraclecloud.com", "CX"), "bny": ("eofe.fa.us2.oraclecloud.com", "CX_1001"), "jefferies": ("hdid.fa.us2.oraclecloud.com", "CX_1"),
+          "dtcc": ("ebxr.fa.us2.oraclecloud.com", "CX_1"), "ibs": ("fa-etbm-saasfaprod1.fa.ocs.oraclecloud.com", "jobsearch"), "cummins": ("fa-espx-saasfaprod1.fa.ocs.oraclecloud.com", "CX_1"),
+          "fortive": ("ejta.fa.us6.oraclecloud.com", "CX_2001"), "pearson": ("hccz.fa.em3.oraclecloud.com", "CX_2"), "kroll": ("hcxs.fa.us2.oraclecloud.com", "CX_1"),
+          "ulsolutions": ("fa-eups-saasfaprod1.fa.ocs.oraclecloud.com", "ULSolutionsCareers"), "harmonic": ("egmn.fa.us2.oraclecloud.com", "CX_1"), "diebold": ("eeug.fa.us6.oraclecloud.com", "CX")}
 EIGHTFOLD = {"infineon": ("jobs.infineon.com", "infineon.com"), "morganstanley": ("morganstanley.eightfold.ai", "morganstanley.com"),
-             "nvidia": ("jobs.nvidia.com", "nvidia.com"), "paypal": ("paypal.eightfold.ai", "paypal.com")}
+             "nvidia": ("jobs.nvidia.com", "nvidia.com"), "paypal": ("paypal.eightfold.ai", "paypal.com"),
+             "eaton": ("eaton.eightfold.ai", "eaton.com"), "appliedmaterials": ("appliedmaterials.eightfold.ai", "appliedmaterials.com"),
+             "ericsson": ("jobs.ericsson.com", "ericsson.com"), "ukg": ("apply.ukg.com", "ukg.com"), "hp": ("hp.eightfold.ai", "hp.com"), "globalfoundries": ("globalfoundries.eightfold.ai", "globalfoundries.com"),
+             "dexcom": ("dexcom.eightfold.ai", "dexcom.com")}
 AMAZON = "https://www.amazon.jobs"
 APPLE = "https://jobs.apple.com"
 
