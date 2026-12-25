@@ -43,7 +43,7 @@ for i in range(70):
     if i != 3:
         (out / f"texts/{v.code(f'as/x/{i}')}.page").write_bytes(v.page_seal(b"Backend Engineer\nWe build software. <script>window.hacked=1</script>\n" * 20))
 Run.jobs["as/x/70"] = {**Run.jobs["as/x/1"], "where": "Pune, India", "u": "https://example.com/70"}                     # the same job in a second city
-Run.jobs["fh/in-data/1"] = {**Run.jobs["as/x/8"], "s": "fh", "b": "in-data", "id": "1", "t": "Data Engineer from a list", "c": "Pine Example"}      # a job of the second file
+Run.jobs["fh/in-data/1"] = {**Run.jobs["as/x/8"], "s": "fh", "b": "in-data", "id": "1", "t": "Data Engineer from a list", "c": "Pine Example", "seen": ago(24)[:10]}      # a job of the second file
 Run.jobs["as/x/80"] = {**Run.jobs["as/x/1"], "t": "<img src=x onerror=window.hacked=1> Staff Engineer", "v": "long shot", "why": ["8+ years"], "score": 70, "id": "id80", "u": "https://example.com/80"}
 Run.jobs["as/x/81"] = {**Run.jobs["as/x/1"], "t": "Sales Manager", "v": None, "out": "title", "id": "id81", "u": "javascript:alert(1)"}
 for i in range(15):                                              # abroad: 12 jobs of one company, two ads that offer help with a visa, one company on the public list
@@ -55,6 +55,8 @@ rows, far = page.shown(Run()), page.shown(Run(), True)
 text = page.text(Run(), ["Sales Engineer · Acorn Example · Germany"], ["gh/acme: error 404 since 2026-12-20, may have moved"], rows)
 (out / "companies.page").write_bytes(v.page_seal(page.companies(Run(), rows, ["Hazel Example"]).encode(), page.BLOCK))
 (out / "more.page").write_bytes(v.page_seal(page.more(Run(), rows).encode(), page.BLOCK))
+Run.jobs = {f"fh/in-data/{i}": {**Run.jobs["fh/in-data/1"], "id": str(i), "t": f"Data Engineer in doubt {i}", "seen": ago(24 * (9 if i > 1 else 3))[:10]} for i in (1, 2, 3)}
+(out / "doubt.page").write_bytes(v.page_seal(page.more(Run(), page.shown(Run())).encode(), page.BLOCK))
 (out / "list.page").write_bytes(v.page_seal(text.encode(), page.BLOCK))
 old = json.loads(text)                                           # the list as it was before December 23, 2026: the page must open it too
 for j in old["jobs"]:

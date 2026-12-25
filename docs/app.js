@@ -9,7 +9,7 @@ const PLACES = {DE: "Germany", IN: "India", EU: "Remote Europe", AB: "Rest of Eu
 const VERDICTS = {"good fit": "Good fit", gap: "Small gap", unsure: "Unsure"};
 const SORTS = {best: "Best first", date: "Newest first"};
 const STEP = 50, BEST = 60, HOUR = 3600000;                       // BEST: from this match on a job stands under "Best matches"
-let key = null, list = null, far = null, farBad = false, limit = STEP, timer = 0, since = "";
+let key = null, list = null, far = null, farBad = false, limit = STEP, timer = 0, since = "", doubts = false;       // doubts: show the jobs that may be closed
 
 // ---- storage of this browser: marks per job, and the key when "Remember" is on ----
 const store = {
@@ -108,7 +108,7 @@ const best = j => j.ai?.fit === "strong" || (j.score >= BEST && j.ai?.fit !== "w
 const standing = j => marks[j.key] ?? (j.applied ? "applied" : "open");      // the kit knows applications too
 const VIEWS = {
   open: ["To do", j => standing(j) === "open"], fresh: ["New", j => standing(j) === "open" && isNew(j)],
-  applied: ["Applied", j => standing(j) === "applied"], hidden: ["Hidden", j => standing(j) === "hidden"],
+  applied: ["Applied", j => standing(j) === "applied"], hidden: ["Hidden", j => ["hidden", "closed"].includes(standing(j))],
 };
 
 const place = j => ({strong: 0, weak: 2}[j.ai?.fit] ?? 1), inOrder = (a, b) => place(a) - place(b) || b.score - a.score;
@@ -118,6 +118,10 @@ function roles() {                                               // the kit's re
   const all = [...new Set(jobs().map(j => j.cv).filter(Boolean))].sort();
   return all.length > 1 ? all : [];
 }
+const seen = j => {                                              // jobs from a list of many companies: when was it open for the last time?
+  const days = Math.max(0, Math.round((new Date(iso(Date.now()).slice(0, 10)) - new Date(j.confirmed)) / (24 * HOUR)));
+  return `seen open ${days === 0 ? "today" : days === 1 ? "yesterday" : `${days} days ago`}`;
+};
 const posted = j => (j.date || j.first).slice(0, 10);             // some companies give no date: then the day it was found
 
 function mark(job, value) {
@@ -133,8 +137,11 @@ function card(job) {
   li.append(el("div", String(job.score), `score ${job.verdict.split(" ")[0]}`), box);
   li.firstChild.title = "How close the job is to the jobs you apply to, out of 100";
   if (isNew(job)) h.append(el("span", "New", "new"));
-  box.append(h, el("p", `${job.company}, ${job.city}${job.where === "EU" ? " (remote in Europe)" : ""}`));
-  box.append(el("p", [VERDICTS[job.verdict], job.date ? `posted ${day(job.date)}` : `found ${day(job.first)}`].join(", "), "meta"));
+  const at = el("p"), firm = button(job.company, () => { $("search").value = job.company; limit = STEP; draw(); scrollTo(0, 0); $("search").focus(); });
+  firm.className = "company"; firm.title = "All jobs of this company";
+  at.append(firm, `, ${job.city}${job.where === "EU" ? " (remote in Europe)" : ""}`);
+  box.append(h, at);
+  box.append(el("p", [VERDICTS[job.verdict], job.date ? `posted ${day(job.date)}` : `found ${day(job.first)}`, job.confirmed && seen(job), now === "closed" && "marked by you as closed"].filter(Boolean).join(", "), "meta"));
   if (job.ai) box.append(labelled(`AI check, ${job.ai.fit} match`, job.ai.summary));
   if (job.like) box.append(labelled("Close to your application", job.like));
   if (job.cv) box.append(labelled("Ready CV in your kit", `${job.cv}, ${{DE: "Germany", IN: "India"}[job.where] ?? "global"}`));
@@ -155,6 +162,7 @@ function card(job) {
   actions.append(
     button(now === "applied" ? "Applied" : "Mark as applied", () => mark(job, "applied"), now === "applied"),
     button(now === "hidden" ? "Hidden" : "Hide", () => mark(job, "hidden"), now === "hidden"),
+    button(now === "closed" ? "Not closed" : "Closed", () => mark(job, "closed"), now === "closed"),
     button("Ad text", () => showAd(job)),
     button("Copy kit command", async b => {
       try { await navigator.clipboard.writeText(job.command); b.textContent = "Copied"; } catch { b.textContent = "Not possible"; }
@@ -189,6 +197,8 @@ function chips() {
       if (v === "AB" && abroad() && !far) loadFar();
     }, picked[id].has(v))));
   }
+  const active = picked.where.size + picked.verdict.size + roles().filter(r => picked.role.has(r)).length + (abroad() && picked.visa ? 1 : 0);
+  $("unfold").textContent = `Filters and order${active ? ` (${active})` : ""}`;
   $("visa").hidden = !abroad();
   $("visa").replaceChildren(button("Visa help", () => { picked.visa = !picked.visa; keepPicked(); limit = STEP; draw(); }, picked.visa));
   $("mark").replaceChildren(...Object.entries(VIEWS).map(([v, [name, test]]) =>
@@ -208,19 +218,28 @@ function draw() {
   const newest = picked.sort === "date";
   if (newest) hits.sort((a, b) => posted(b).localeCompare(posted(a)));      // the same day: best first
   const none = abroad() && !far?.jobs.length;                      // nothing from abroad yet
-  $("count").textContent = [hits.length ? `${hits.length} ${hits.length === 1 ? "job" : "jobs"}, ${newest ? "newest posting" : "best"} first`
+  const maybe = ["open", "fresh"].includes(picked.mark) ? hits.filter(j => j.old) : [], sure = hits.filter(j => !maybe.includes(j));
+  $("count").textContent = [sure.length ? `${sure.length} ${sure.length === 1 ? "job" : "jobs"}, ${newest ? "newest posting" : "best"} first`
+    : maybe.length ? "Only jobs that may be closed match."
     : none ? "" : list.jobs.length ? "No job matches these filters." : "No jobs yet. They appear here after the first search.",
   none ? (far ? "The jobs abroad come with the next search." : farBad ? "The jobs abroad could not be loaded. Switch the filter off and on to try again." : "The jobs abroad are loading…")
-    : abroad() && far.all > far.jobs.length ? `Abroad the best ${far.jobs.length} of ${far.all} are here, at most ten per company` : ""].filter(Boolean).join(". ").replace("..", ".");
-  const rows = [];
-  if (newest) rows.push(...hits.slice(0, limit).map(card));
+    : abroad() && far.all > far.jobs.length ? `Abroad the best ${far.jobs.length} of ${far.all} are here, at most ten per company` : "",
+  sure.length && maybe.length ? `${maybe.length} more may be closed, at the end of the list` : ""].filter(Boolean).join(". ").replace("..", ".");
+  const rows = [], now = sure.slice(0, limit), late = doubts ? maybe : [];
+  if (newest) rows.push(...now.map(card));
   else for (const [name, test] of [["Best matches", best], ["More jobs", j => !best(j)]]) {
-    const cards = hits.slice(0, limit).filter(test).map(card), head = el("li", "", "group");
-    head.append(el("h2", `${name}: ${hits.filter(test).length}`));
+    const cards = now.filter(test).map(card), head = el("li", "", "group");
+    head.append(el("h2", `${name}: ${sure.filter(test).length}`));
     if (cards.length) rows.push(head, ...cards);
   }
+  if (maybe.length) {
+    const head = el("li", "", "group");
+    head.append(el("h2", `Maybe closed: ${maybe.length}`), button(doubts ? "Hide them" : "Show them", () => { doubts = !doubts; draw(); }, doubts),
+      el("p", "Nobody has seen these jobs open for a week. Many still are.", "meta"));
+    rows.push(head, ...late.slice(0, limit).map(card));
+  }
   $("jobs").replaceChildren(...rows);
-  $("more").hidden = hits.length <= limit;
+  $("more").hidden = Math.max(sure.length, late.length) <= limit;
   $("held").hidden = !list.held;
   $("silent").hidden = !list.ai_silent;
   if (list.held) {
@@ -354,6 +373,7 @@ $("companies").addEventListener("toggle", loadFirms);
 $("company").addEventListener("input", drawFirms);
 $("search").addEventListener("input", () => { limit = STEP; draw(); });
 $("more").addEventListener("click", () => { limit += STEP; draw(); });
+$("unfold").addEventListener("click", () => { $("unfold").setAttribute("aria-expanded", $("choices").classList.toggle("open")); });
 $("ad-close").addEventListener("click", () => $("ad").close());
 
 savedKey().then(async k => {

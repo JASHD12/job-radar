@@ -40,6 +40,7 @@ async function main(b) {
   ok("count", await number(p) === 70); await p.click("#more"); ok("more", await jobs.count() === 70);
   const points = await jobs.evaluateAll(x => x.filter(e => !e.innerText.includes("AI check")).map(e => [+e.querySelector(".score").textContent, e.querySelector("h3").textContent]));
   const second_file = points.findIndex(x => x[1].includes("Data Engineer from a list")); ok("a job of the second file stands in order " + JSON.stringify(points.slice(Math.max(0, second_file - 1), second_file + 2)), second_file >= 0 && points.every((x, i) => !i || x[0] <= points[i - 1][0]));
+  ok("last seen open", (await jobs.filter({hasText: "Data Engineer from a list"}).innerText()).includes("seen open yesterday") && !(await first.innerText()).includes("seen open"));
   const groups = await p.locator("#jobs h2").allInnerTexts(), order = await p.locator("#jobs > li").evaluateAll(x => x.map(e => e.className === "group" ? "G" : e.innerText.includes("AI check, strong match") || +e.querySelector(".score").textContent >= 60 ? "b" : "m").join(""));
   ok("groups " + groups, /^Gb+Gm+$/.test(order) && groups[0] === `Best matches: ${order.match(/b/g).length}` && groups[1] === `More jobs: ${order.match(/m/g).length}`);
   const text = flat(await jobs.filter({hasText: "Full-Stack Entwickler (m/w/d)"}).first().innerText());
@@ -85,6 +86,11 @@ async function main(b) {
   await first.getByRole("button", {name: "Mark as applied"}).click(); await first.getByRole("button", {name: "Hide"}).click(); ok("marks", /^To do 68 New \d+ Applied 2 Hidden 1$/.test(await views(p)));
   await p.click("#mark >> text=Applied"); await jobs.filter({hasText: "Backend Engineer 6"}).getByRole("button", {name: "Applied"}).click(); await p.click("#mark >> text=To do");
   ok("an application of the kit can be put back", /^To do 69 New \d+ Applied 1 Hidden 1$/.test(await views(p)));
+  const gone = flat(await first.locator("h3").innerText()); await first.getByRole("button", {name: "Closed", exact: true}).click(); ok("closed by hand", /^To do 68 New \d+ Applied 1 Hidden 2$/.test(await views(p))); await p.click("#mark >> text=Hidden");
+  const put = jobs.filter({hasText: "marked by you as closed"}); ok("closed stands under Hidden", await put.count() === 1 && flat(await put.locator("h3").innerText()).startsWith(gone.replace(/ ?New$/, ""))); await put.getByRole("button", {name: "Not closed"}).click(); await p.click("#mark >> text=To do");
+  ok("not closed after all", /^To do 69 New \d+ Applied 1 Hidden 1$/.test(await views(p)));
+  const firmName = await first.locator("button.company").innerText(); await first.locator("button.company").click(); ok("all jobs of a company", await p.inputValue("#search") === firmName && (await jobs.locator("button.company").allInnerTexts()).every(x => x === firmName) && await number(p) > 1); await p.fill("#search", "");
+  ok("wide screen shows all filters", await p.isHidden("#unfold") && await p.isVisible("#where") && await p.isVisible("#sort"));
   await first.getByRole("button", {name: "Ad text"}).click(); await p.waitForSelector("#ad-save:visible"); ok("ad text is text", (await p.innerText("#ad-text")).includes("<script>"));
   const [d] = await Promise.all([p.waitForEvent("download"), p.click("#ad-save")]); ok("download", /^jobs_.*\.txt$/.test(d.suggestedFilename())); await p.click("#ad-close");
   await jobs.filter({has: p.locator("h3", {hasText: /\(m\/w\/d\)(?! \d)/})}).getByRole("button", {name: "Ad text"}).click(); await p.waitForSelector("text=is not stored"); ok("missing ad text", true); await p.click("#ad-close");
@@ -102,6 +108,8 @@ async function main(b) {
 async function phone(b) {
   const {deviceScaleFactor, defaultBrowserType, ...small} = devices["iPhone 13"], m = await world(b, {...small, colorScheme: "dark"});
   await enter(m.p, PW); await m.p.waitForSelector("#jobs .job"); ok("phone: no sideways scroll", await m.p.evaluate(() => document.documentElement.scrollWidth <= innerWidth)); await m.p.screenshot({path: shots + "/phone.png"});
+  const top = await m.p.locator("#jobs > .job").first().boundingBox(); ok("phone: a job on the first screen " + Math.round(top.y), top.y < 480 && await m.p.isHidden("#where") && await m.p.isVisible("#mark"));
+  await m.p.click("#unfold"); await m.p.click("#where >> text=India"); ok("phone: filters unfold", (await m.p.innerText("#unfold")).endsWith("(1)") && await m.p.getAttribute("#unfold", "aria-expanded") === "true"); await m.p.screenshot({path: shots + "/phone-filters.png"});
   await m.p.reload(); await m.p.waitForTimeout(400); ok("phone: not remembered without the tick", await m.p.isVisible("#gate")); ok("phone: no errors " + m.errors, m.errors.length === 0); await m.c.close();
 }
 async function late(b) {                                          // a list in the old form, a search that stands still, a visit two days ago
@@ -115,6 +123,13 @@ async function late(b) {                                          // a list in t
   const chip = none.p.locator("#where >> text=Rest of Europe, Dubai"); await chip.click(); await none.p.waitForSelector("text=come with the next search"); ok("no file yet", (await none.p.innerText("#count")) === "The jobs abroad come with the next search.");
   await none.p.reload(); await enter(none.p, PW); await none.p.waitForSelector("text=could not be loaded"); await chip.click(); await chip.click(); await none.p.waitForSelector("text=at most ten per company");
   ok("a broken file can be loaded again", await number(none.p) === 13 && none.errors.length === 0); await none.c.close();
+  const doubt = await world(b, {}, {"more.page": () => fs.readFileSync(path.join(data, "doubt.page"))}); await enter(doubt.p, PW); await doubt.p.waitForSelector("#jobs .job");
+  const heads = async () => (await doubt.p.locator("#jobs h2").allInnerTexts()).at(-1), unsure = doubt.p.locator("#jobs > .job", {hasText: /in doubt [23]/});
+  ok("jobs in doubt wait at the end", await heads() === "Maybe closed: 2" && await unsure.count() === 0 && (await doubt.p.innerText("#count")) === "70 jobs, best first. 2 more may be closed, at the end of the list");
+  await doubt.p.click("text=Show them"); ok("and can be opened", await unsure.count() === 2 && (await doubt.p.locator("#jobs > .job").last().innerText()).includes("seen open 9 days ago"));
+  await doubt.p.locator("#jobs > .group").last().scrollIntoViewIfNeeded(); await doubt.p.screenshot({path: shots + "/doubt.png"});
+  await doubt.p.click("#sort >> text=Newest first"); ok("also with the newest first", (await doubt.p.locator("#jobs > .job").last().innerText()).includes("in doubt") && await doubt.p.locator("#jobs h2").count() === 1);
+  await doubt.p.fill("#search", "in doubt 2"); ok("only a job in doubt", (await doubt.p.innerText("#count")) === "Only jobs that may be closed match." && doubt.errors.length === 0); await doubt.c.close();
   const silent = await world(b, {}, {"list.page": () => fs.readFileSync(path.join(data, "silent.page"))}); await enter(silent.p, PW); await silent.p.waitForSelector("#jobs .job");
   ok("notice when Claude is silent", await silent.p.isVisible("#silent") && silent.errors.length === 0); await silent.c.close();
   ok("no notice without need", await old.p.isHidden("#silent") && await old.p.isHidden("#held"));
