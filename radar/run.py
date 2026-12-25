@@ -577,6 +577,9 @@ def normal(run, accept=False):
         for k in keys:
             run.decide(k)
         run.ask([k for k, r in page.shown(run) if not r["applied"]], run.cfg["seconds"]["ai"], run.cfg["ai"]["page_per_search"], run.cfg["ai"]["page_per_day"])
+        still = [(k, r) for k, r in run.jobs.items() if not r.get("gone") and page.listed(run, r)]                                 # numbers of open ads, no word about matches
+        print("open:", dict(sorted(collections.Counter(r["w"] for _, r in still).items())), "from lists of many companies:", sum(k[:2] in sources.INDEXES for k, _ in still),
+              "in doubt:", sum(page.last_sign(r)[1] for _, r in still), "test portals:", sum(bool(sites.TEST_PORTAL.search(r.get("ref", "").partition("|")[2].partition("/")[0])) for _, r in still))
         print("boards:", dict(counts), "not reached:", len(ready) + len(new) - sum(counts.values()), "paused:", sorted(sources.paused))
         weekday = state.now().weekday() in (1, 2, 3, 4)
         if weekday or age(run.run.get("new_job")) < 48:
