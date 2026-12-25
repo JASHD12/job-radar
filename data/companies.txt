@@ -75,3 +75,7 @@ as all - baseten=Baseten modal=Modal airwallex=Airwallex linear=Linear decagon=D
 rc all - bunq channable=Channable
 pe all DE tanso=Tanso
 sm all DE aboutyou=ABOUT_YOU
+gh all - machinify-india=Machinify crunchyroll=Crunchyroll bluevineindia=Bluevine boomilp=Boomi arcesiumllc=Arcesium singlestore=SingleStore lookout=Lookout
+as all - d-Matrix=d-Matrix inovalon=Inovalon ServiceTitan=ServiceTitan drivewealth=DriveWealth Abnormal.ai=Abnormal_AI lyzr=Lyzr shield=Shield_AI refoldai=Refold_AI bureau=Bureau apollo=Apollo.io hrs=HRS hashgraph=Hashgraph saturnlabs=Saturn_Labs Ontic=Ontic fairground=Fairground verint=Verint
+lv all - parallelwireless=Parallel_Wireless valgenesis=ValGenesis upscale-ai=Upscale_AI ion=Ion perforce=Perforce Sprinto=Sprinto Wayground=Wayground peoplegrove=PeopleGrove
+wk all - innovaccer-analytics=Innovaccer jove=JoVE euronet=Euronet ajaib=Ajaib
