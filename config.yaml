@@ -1,5 +1,7 @@
 # Fixed in the code, a change here does nothing: places DE, IN, EU (remote and open to Europe), AB (rest of Europe and the Emirates, only under its own filter), the group europe without IN and AB, limits of the kit check
 due_minutes: {gh: 15, as: 15, lv: 15, wd: 90, or: 30, am: 30, le: 30, ap: 60, ef: 60, pe: 60, rc: 60, wk: 60, xf: 120, an: 60, fh: 60, sm: 240}
+full_hours: {or: 6, am: 6, ap: 6, fh: 12}                     # lists in pages: only a reading of all pages notices closed jobs. All others: every 24 hours
+links: {per_search: 60, seconds: 25}                           # jobs from lists of many companies: ask the company itself, once a day, whether they are open
 seconds: {boards: 90, judge_again: 30, ai: 60}
 first: {days: 30, list: 40, ai: 60}
 mail: {single_per_run: 5, max_age_days: 14, daily_time: "07:30", weekly_day: 0, timezone: Europe/Berlin, daily_min_score: 30, daily_max_jobs: 25, daily_wait_days: 3, same_job_again_days: 30}

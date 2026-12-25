@@ -92,7 +92,10 @@ def feed(b, raw):
 def recruitee(b, data):
     for j in data["offers"]:
         where = spots([(x.get("city"), x.get("country_code") or x.get("country")) for x in j.get("locations") or []] or [(j.get("city"), j.get("country"))])
-        yield sources.Job("rc", b, str(j["id"]), b, j["title"], where, "", day(j.get("published_at") or j.get("created_at")), j["careers_url"],
+        link = j["careers_url"]
+        if j.get("slug") and not (urlsplit(link).hostname or "").endswith("recruitee.com"):
+            link = f"https://{b}.recruitee.com/o/{j['slug']}"    # some own sites of companies do not know their jobs any more, this address does
+        yield sources.Job("rc", b, str(j["id"]), b, j["title"], where, "", day(j.get("published_at") or j.get("created_at")), link,
                           f"{j.get('description') or ''}\n<h3>Requirements</h3>\n{j.get('requirements') or ''}", (j.get("employment_type_code") or "").replace("_", " "))
 
 
@@ -272,6 +275,10 @@ def line(system, token):
 
 
 # ---- the text of one job ----
+def oracle_job(host, site, i):
+    return f'https://{host}/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails?expand=all&onlyData=true&finder=ById;Id="{i}",siteNumber={site}'
+
+
 def full_text(j):
     if j.system == "wd":
         host, _, path = j.url.partition(".myworkdayjobs.com/")
@@ -279,7 +286,7 @@ def full_text(j):
         return sources.call("wd", f"{host}.myworkdayjobs.com/wday/cxs/{host[8:].split('.')[0]}/{site}/{path}")[0]["jobPostingInfo"]["jobDescription"]
     if j.system == "or":
         host, site = ORACLE[j.board]
-        x = sources.call("or", f'https://{host}/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails?expand=all&onlyData=true&finder=ById;Id="{j.id}",siteNumber={site}')[0]["items"][0]
+        x = sources.call("or", oracle_job(host, site, j.id))[0]["items"][0]
         return "\n".join(f"<h3>{name}</h3>\n{x.get(f'External{field}Str') or ''}" for name, field in (("", "Description"), ("Responsibilities", "Responsibilities"), ("Qualifications", "Qualifications")))
     if j.system == "ef":
         host, domain = EIGHTFOLD[j.board.rpartition("-")[0]]
@@ -296,6 +303,9 @@ def full_text(j):
 RECRUITERS = re.compile(r"(?i)^\W*(?:jobgether|clera|onhires|weekday|toogeza|progress partners|distro|smart working solutions|remote people|hire ?hangar|clanx|pavago|avomind|gramian|turing|idelsoft|arting digital|talentuch|techsa|teamative|resourceful talent|sourcefit|helpware|omniit|20four7va|bilge adam|cynet (?:corp|systems))\b")
 short = lambda name: hashlib.sha1(name.encode()).hexdigest()[:12]                                          # their names are long, and thousands are remembered
 
+READER = 2                                                       # a higher number: read all pages of freehire.me again
+TEST_PORTAL = re.compile(r"(?i)-(?:dev|test|uat|stage)\d*(?=[-.])|^internaljobs\.")                         # freehire.me also reads the test portals of some companies: their jobs are closed long ago
+ASKED = ("greenhouse", "ashby", "lever", "oracle")                                                         # sources.still_open() can ask these
 COMPANIES = pathlib.Path(__file__).parent.parent / "data/index.txt"
 INDEX = "https://freehire.me/api/v1/agent/jobs/search"
 ASK = {"source_type": "ats,company", "posting_language": "en", "open_within_days": 30, "via_recruiter": "false", "employment_type_exclude": "internship,contract,freelance,part_time",
@@ -323,6 +333,8 @@ def index(b):
         if data["meta"].get("ignored_params") or data["meta"].get("ignored_values"):
             raise LookupError("a filter is not known any more")                                            # the answer would be all jobs of the world
         for j in data["data"]:
+            if TEST_PORTAL.search(re.split("[/:]", str(j.get("external_id") or ""))[0]):
+                continue
             lands = {str(c).lower() for c in j.get("countries") or []}
             if RECRUITERS.search(j["company"]) or land in ("eu", "ab") and lands & {"de", "in"} or not str(j.get("apply_url")).startswith("https://"):
                 continue                                                                                   # "eu": the other boards bring the jobs in Germany and India
@@ -332,7 +344,8 @@ def index(b):
             if land == "ab" and code and not core.abroad(where):                                           # "Derby" alone says little on the page
                 where = f"{where} ; {core.COUNTRY[code]}" if lands <= set(core.COUNTRY) else core.COUNTRY[code]
             jobs.append(sources.Job("fh", b, short(j["public_slug"]), names.get(j.get("company_slug"), j["company"]), j["title"], where, code,
-                                    day(j.get("posted_at") or j.get("created_at")), j["apply_url"], j.get("description") or "", str((j.get("enrichment") or {}).get("employment_type") or "").replace("_", " ")))
+                                    day(j.get("posted_at") or j.get("created_at")), j["apply_url"], j.get("description") or "", str((j.get("enrichment") or {}).get("employment_type") or "").replace("_", " "),
+                                    f"{j['source']}|{j.get('external_id')}" if j.get("source") in ASKED else "", day(j.get("last_seen_at"))))
         return jobs, len(data["data"]), data["meta"]["total"]
     return [get]
 

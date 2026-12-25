@@ -73,6 +73,12 @@ def test_small_systems(web):
     for system, i, date in ("rc", "5", "2026-12-01"), ("wk", "AB1", "2026-12-02"), ("le", "u-1", "2026-12-22"):
         j, = read(system, "x")[0]
         assert (j.system, j.id, j.date, spot(j)) == (system, i, date, "DE") and j.text
+    offer = answers["recruitee"]["offers"][0]
+    assert read("rc", "acorn")[0][0].url == "https://example.com/5"
+    offer["slug"] = "engineer-5"
+    assert read("rc", "acorn")[0][0].url == "https://acorn.recruitee.com/o/engineer-5"               # not the company's own site
+    offer["careers_url"] = "https://birch.recruitee.com/o/x"
+    assert read("rc", "acorn")[0][0].url == "https://birch.recruitee.com/o/x"
 
 
 def test_amazon(web):
@@ -354,6 +360,84 @@ def test_freehire(web, folder):
     meta["ignored_params"] = ["category"]
     r = sources.read_board(p, board("de-data"), {}, set())
     assert (r.state, r.error) == ("error", "LookupError")
+
+
+def test_test_portals_of_companies_are_left_out(web):
+    row = lambda n, source, ref: {"public_slug": f"job-{n}", "title": "Backend Engineer", "company": "Acorn", "company_slug": "acorn", "location": "Pune", "countries": ["in"], "created_at": DAY(1), "apply_url": "https://example.com",
+                                  "source": source, "external_id": ref, "last_seen_at": DAY(3) + "T10:00:00Z"}
+    portal = lambda name: f"{name}.fa.ocs.oraclecloud.com/CX_1:77"
+    rows = [row(i, "oracle", portal(x)) for i, x in enumerate(["acorn", "acorn-dev9", "fa-acorn-dev2-saas", "acorn-test", "acorn-dev-saas", "devon"])] + [row(8, "successfactors", "internaljobs.acorn.com:5"), row(9, "greenhouse", "acorn-development:5")]
+    web(lambda url, _: {"data": rows, "meta": {"total": len(rows)}})
+    jobs = read("fh", "in-web")[0]
+    assert [j.ref for j in jobs] == ["oracle|" + portal("acorn"), "oracle|" + portal("devon"), "greenhouse|acorn-development:5"] and {j.seen for j in jobs} == {DAY(3)}
+
+
+def test_only_a_clear_answer_closes_a_job(monkeypatch):
+    calls = []
+
+    def call(system, url, *_, **__):
+        calls.append(url)
+        got = next((v for k, v in answers.items() if k in url), 404)
+        if isinstance(got, int):
+            raise sources.urllib.error.HTTPError(url, got, "", {}, None)
+        if isinstance(got, Exception):
+            raise got
+        return got, None
+    monkeypatch.setattr(sources, "call", call)
+    monkeypatch.setattr(sites, "allowed", lambda url: "refuses" not in url)
+    answers = {"acorn/jobs/1": {"id": 1}, "acorn/jobs/3": 429, "acorn/jobs/4": sources.Paused(), "acorn/u-1": {"id": "u-1"}, "job-board/acorn": {"jobs": [{"id": "a-1"}]}, "job-board/birch": 403,
+               'Id="7"': {"items": [{"Id": "7"}]}, 'Id="8"': {"items": []}, 'Id="9"': 302}
+    ask = lambda *refs: [sources.still_open(x, lists) for x in refs]
+    lists = {}
+    assert ask("greenhouse|acorn:1", "greenhouse|acorn:2", "greenhouse|acorn:3", "greenhouse|acorn:4") == [True, False, None, None]
+    assert ask("lever|acorn:u-1", "lever|acorn:u-2") == [True, False]
+    calls.clear()
+    assert ask("ashby|acorn:a-1", "ashby|acorn:a-2", "ashby|birch:a-1", "ashby|birch:a-2", "ashby|elm:a-1") == [True, False, None, None, None] and len(calls) == 3          # a whole board that is missing says nothing
+    assert ask(*(f"oracle|x.oraclecloud.com/CX_1:{i}" for i in (7, 8, 9)), "oracle|refuses.com/CX_1:7") == [True, False, None, None]
+    calls.clear()
+    assert ask("", "workday|acorn:1", "greenhouse|a b:1", "greenhouse|../x:1", "oracle|x/y/z:1", "lever|acorn:1/2") == [None] * 6 and not calls
+
+
+def test_closed_jobs_of_an_index_leave_and_stay_away(folder, monkeypatch, capsys):
+    p, days = core.profile(core.read_kit(folder)), lambda n: state.stamp(state.now() - run.datetime.timedelta(days=n))
+    make = lambda i, **more: {"s": "fh", "b": "in-web", "id": i, "t": f"Backend Engineer {i}", "c": "Acorn", "w": "IN", "v": "good fit", "score": 50, "why": [], "has": [], "miss": [], "first": days(1), "where": "Pune", "u": "https://example.com", "ref": f"greenhouse|acorn:{i}", **more}
+    rows = [make("open"), make("closed"), make("nobody"), make("low", w="AB"), make("done", asked=days(0)), make("old", asked=days(2)), make("gone", gone="2026-01-01"), make("plain", ref=""), make("other", b="in-data")]
+    me = types.SimpleNamespace(p=p, cfg={"links": {"per_search": 3, "seconds": 9}, "mail": {"daily_min_score": 30}, "page": {"days": 30}}, jobs={f"fh/{r['b']}/{r['id']}": r for r in rows}, list={"fh/in-web", "fh/in-data"},
+                               group=lambda r: "|".join(core.same_job(r["w"], r["c"], r["t"])))
+    asked = []
+    monkeypatch.setattr(sources, "still_open", lambda ref, _: asked.append(ref.rpartition(":")[2]) or {"closed": False, "nobody": None}.get(asked[-1], True))
+    run.Run.confirm(me, {"fh/in-web"})
+    assert asked == ["closed", "nobody", "old"] and "links: 3 checked, 1 closed, 1 without an answer" in capsys.readouterr().out
+    run.Run.confirm(me, {"fh/in-web"})
+    assert asked[3:] == ["open", "low"]                                                              # the page first, each job once a day
+    today, get = state.stamp()[:10], lambda i: me.jobs[f"fh/in-web/{i}"]
+    assert get("closed")["dead"] == today and get("open")["checked"] == today and "checked" not in get("nobody") and "gone" not in get("nobody")
+
+    # the index still lists all of them
+    kept = {}
+    me.st, me.boards, me.status, me.run = types.SimpleNamespace(seen=lambda *_: {i: ["2026-01-01", ""] for i in ("open", "closed", "gone")}, save_seen=lambda s, b, seen: kept.update(seen)), {}, {}, {}
+    me.cfg |= {"due_minutes": {"fh": 60}, "keep_days": {"ids_of_closed_jobs": 60}}
+    r = sources.Reading(None)
+    r.ids, r.complete, r.facts = {"open", "closed", "gone"}, True, {"open": ("lever|acorn:9", "2026-12-01"), "unknown": ("", "2026-12-01")}
+    run.Run.absorb(me, "fh/in-web", True, r)
+    assert get("closed")["gone"] and "gone" not in get("gone") and (get("open")["ref"], get("open")["seen"]) == ("lever|acorn:9", "2026-12-01") and me.boards["fh/in-web"]["reader"] == sites.READER
+
+
+def test_last_sign_of_life():
+    sign = lambda **r: page.last_sign({"s": "fh", "first": DAY(20) + "T10:00:00Z", **r})
+    assert sign(seen=DAY(9)) == (DAY(9), True) and sign(seen=DAY(6)) == (DAY(6), False) and sign(seen=DAY(9), checked=DAY(1)) == (DAY(1), False)
+    assert sign() == ("", False) and sign(s="gh", seen=DAY(9)) == ("", False)                         # stored before the index told the day: nobody knows yet
+    assert sign(s="an") == ("", True) and sign(s="an", first=DAY(3) + "T10:00:00Z") == ("", False)
+
+
+def test_a_new_reader_reads_all_pages_again(monkeypatch):
+    asked, full = {}, lambda h, **more: {"full": state.stamp(state.now() - run.datetime.timedelta(hours=h)), "etags": {"no tag": ""}, **more}
+    monkeypatch.setattr(sources, "read_board", lambda p, b, etags, *_: asked.update({b: not etags}) or (None, types.SimpleNamespace(state="ok"))[1])
+    boards = {"fh/new": full(1, reader=sites.READER), "fh/before": full(1), "fh/late": full(13, reader=sites.READER), "or/x": full(7), "or/y": full(5), "ef/x": full(13)}
+    me = types.SimpleNamespace(boards=boards, status={}, p=None, list={n: n for n in boards}, st=types.SimpleNamespace(seen=lambda *_: {}), cfg={"full_hours": {"or": 6, "fh": 12}})
+    monkeypatch.setattr(sites, "line", lambda system, token: system)
+    list(run.Run.read(me, list(boards)))
+    assert asked == {"fh/new": False, "fh/before": True, "fh/late": True, "or/x": True, "or/y": False, "ef/x": False}
 
 
 def test_names_of_the_index():

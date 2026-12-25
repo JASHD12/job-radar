@@ -102,7 +102,16 @@ def cv(p, rec):
     return other or next((k for k, rule in ROLES.items() if k in cvs and core.re.search(rule, t)), None)
 
 
+def last_sign(rec):
+    """For jobs from lists of many companies: (day on which the job was last seen open, may it be closed by now?)"""
+    if rec["s"] not in sources.INDEXES:
+        return "", False
+    day = max(rec.get("seen") or "", rec.get("checked") or "")
+    return day, age((day or rec["first"][:10]) + "T23:59:59Z") > 24 * 7 if day or rec["s"] == "an" else False
+
+
 def entry(run, k, rec):
+    sign, old = last_sign(rec)
     gaps, good = letter.notes({**rec, "d": "", "also": None}, run.applied_to(rec))
     ai, link, has, miss = rec.get("ai"), letter.link(rec), rec.get("has") or [], rec.get("miss") or []
     like, role, firm = rec["near"]
@@ -112,7 +121,7 @@ def entry(run, k, rec):
             "verdict": rec["v"], "score": rec["match"], "skills": rec.get("own") or [],
             "known": [rec.get("said", len(has)), rec.get("said", len(has)) + len(miss)], "missing": sorted(miss, key=lambda s: (s not in tools, -run.p["df"][s], s))[:6],
             "cv": run.p.get("cvs", {}).get(letter.MARKET[rec["w"]], {}).get(cv(run.p, rec), ""), "visa": "ad" if rec.get("visa") == "help" else "list" if rec.get("sponsor") else "", "like": line(f"{role}, {firm}", 130) if like >= 0.5 else "",
-            "applied": rec["applied"], "more": [[line(name, 60), url] for name, url in rec["more"] if url.startswith("https://")][:8], "risen": rec["risen"], "open": rec["risen"] <= (run.run.get("first_done") or ""), "gaps": gaps, "notes": good, "command": letter.command(rec),
+            "applied": rec["applied"], "more": [[line(name, 60), url] for name, url in rec["more"] if url.startswith("https://")][:8], "risen": rec["risen"], "open": rec["risen"] <= (run.run.get("first_done") or ""), "gaps": gaps, "notes": good, "confirmed": sign, "old": old, "command": letter.command(rec),
             "second": second(rec) if second(rec) != link else "",
             "url": link if link.startswith("https://") else "", "ai": {"fit": ai["fit"], "summary": line(ai["summary"], 300), "gaps": [line(w, 80) for w, _ in ai["gaps"]]} if ai else None}
 

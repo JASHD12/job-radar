@@ -4,7 +4,7 @@ from urllib.parse import urlsplit
 from . import core
 from .core import clean, place, strings, title_out, vague
 
-Job = collections.namedtuple("Job", "system board id company title where country date url text kind", defaults=[""])
+Job = collections.namedtuple("Job", "system board id company title where country date url text kind ref seen", defaults=[""] * 3)       # ref: "greenhouse|company:id", where a list of many companies found the job. seen: the day on which it saw the job for the last time
 Board = collections.namedtuple("Board", "system token name group home")
 NOT_FULL = re.compile(r"(?i)\b(intern(?:ship)?|contract(?:or)?|part[\s_-]?time|temporary|freelance\w*|apprentic\w*|working student)\b")   # for Job.kind
 SPACING = {"gh": 0.13, "as": 0.2, "lv": 1.0, "pe": 0.4, "xf": 1.0, "rc": 1.0, "wk": 1.0, "le": 1.0, "wd": 3.0, "or": 1.0, "ef": 1.5, "am": 3.0, "ap": 1.0, "an": 2.0, "fh": 0.6, "sm": 1.0}        # seconds between two calls to one host
@@ -132,6 +132,7 @@ class Reading:
     def __init__(self, board):
         self.board, self.state, self.error, self.etags, self.ids, self.complete, self.refused = board, "ok", "", {}, set(), False, False
         self.new, self.late, self.failed, self.outside, self.old = [], set(), {}, [], []
+        self.facts = {}                                          # id -> (ref, seen), also of jobs that are known
 
 
 def read_board(p, board, etags, known, since="", again=(), stop=float("inf")):
@@ -147,6 +148,8 @@ def read_board(p, board, etags, known, since="", again=(), stop=float("inf")):
             if not re.fullmatch(r"[\w.-]{1,100}", j.id):
                 continue
             r.ids.add(j.id)
+            if j.seen:
+                r.facts[j.id] = (whole(j.ref)[:200], j.seen)
             if j.id in known and j.id not in again:
                 continue
             spot, title, firm = None, re.sub(r"[\s_]+", " ", whole(j.title or "")[:300]).strip(), board.name or whole(j.company)
@@ -188,6 +191,33 @@ def read_board(p, board, etags, known, since="", again=(), stop=float("inf")):
     except Exception as e:                                       # one broken board never stops the others
         r.state, r.error = "error", type(e).__name__
     return r
+
+
+def still_open(ref, lists):
+    """Ask the company itself about a job from a list of many companies. -> True, False, or None when nobody knows: only a clear answer closes a job.
+    lists: the answers of Ashby in this search, which gives only whole boards."""
+    system, _, x = ref.partition("|")
+    firm, _, i = x.rpartition(":")
+    try:
+        if not re.fullmatch(r"[\w.-]+(?:/[\w.-]+)?" if system == "oracle" else r"[\w.-]+", firm) or not re.fullmatch(r"[\w-]+", i):
+            return None
+        if system == "greenhouse":
+            return bool(call("gh", f"https://boards-api.greenhouse.io/v1/boards/{firm}/jobs/{i}")[0])
+        if system == "lever":
+            return bool(call("lv", f"https://api.lever.co/v0/postings/{firm}/{i}?mode=json")[0])
+        if system == "ashby":
+            if firm not in lists:
+                lists[firm] = None                               # a refusal counts for all its jobs
+                lists[firm] = {j["id"] for j in call("as", addresses("as", firm)[0])[0]["jobs"]}
+            return None if lists[firm] is None else i in lists[firm]
+        if system == "oracle":
+            host, _, site = firm.partition("/")
+            url = sites.oracle_job(host, site, i)
+            return bool(call("or", url)[0]["items"]) if sites.allowed(url) else None
+    except urllib.error.HTTPError as e:
+        return False if e.code == 404 and system in ("greenhouse", "lever") else None
+    except Exception:                                            # also Paused
+        return None
 
 
 from . import sites  # noqa: E402  at the end: sites.py needs call() and Job

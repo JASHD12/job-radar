@@ -209,7 +209,7 @@ class Run:
             if time.time() > stop:
                 return name, None
             b, again = self.boards.get(name, {}), self.status.get("again", {}).get(name, ())
-            full = dry or age(b.get("full")) > 24                # once a day all pages: only then closed jobs are noticed
+            full = dry or age(b.get("full")) > self.cfg["full_hours"].get(name[:2], 24) or name[:2] == "fh" and b.get("reader") != sites.READER        # from time to time all pages: only then closed jobs are noticed
             return name, (full, sources.read_board(self.p, self.list[name], {} if full else b.get("etags", {}), known[name], since, again, stop))
         known = {n: set() if dry else set(self.st.seen(*n.split("/", 1))) for n in names}
         groups = collections.defaultdict(list)
@@ -284,7 +284,12 @@ class Run:
                 self.run["new_job"] = t
             for i in r.ids & set(seen):                          # open again
                 seen[i][1] = ""
-                self.jobs.get(f"{name}/{i}", {}).pop("gone", None)
+                rec = self.jobs.get(f"{name}/{i}", {})
+                if not rec.get("dead"):                          # the company itself said that this one is closed
+                    rec.pop("gone", None)
+            for i, (ref, last) in r.facts.items():
+                if f"{name}/{i}" in self.jobs:
+                    self.jobs[f"{name}/{i}"].update(ref=ref, seen=last)
             if r.complete:
                 for i, s in seen.items():                        # closed = missing in two complete readings
                     s[1] = "" if i in r.ids else today if s[1] == "1" else s[1] or "1"
@@ -316,6 +321,35 @@ class Run:
             b["etags"] = {} if late or unsure else r.etags
             if full and not late and (r.complete or name[:2] != "fh"):           # a list cut by the time limit is read in full again, or closed jobs would stay
                 b["full"] = t
+                if name[:2] == "fh":
+                    b["reader"] = sites.READER
+
+    def confirm(self, names):
+        """Lists of many companies still show jobs that are closed. Ask the companies: jobs on the page first, each one once a day.
+        Only the boards that were just read: their part of the memory is saved anyway."""
+        most, stop = self.cfg["links"]["per_search"], time.time() + self.cfg["links"]["seconds"]
+        keys = [k for k, r in self.jobs.items() if k.rpartition("/")[0] in names and r.get("ref") and r.get("v") in ORDER and not r.get("out") and not r.get("gone")
+                and age(r["first"]) <= 24 * self.cfg["page"]["days"] and age(r.get("asked")) > 24]
+        if not keys:
+            return
+        top = {k for k, _ in page.shown(self)}
+        keys = sorted(keys, key=lambda k: (k not in top, self.jobs[k]["w"] == "AB", -self.jobs[k]["score"], k))[:most]
+        lines, lists = collections.defaultdict(list), {}
+        for k in keys:                                           # one after the other at the same host, or in Ashby's case at the same company
+            lines[self.jobs[k]["ref"].partition(":")[0]].append(k)
+
+        def one(mine):
+            return [(k, sources.still_open(self.jobs[k]["ref"], lists)) for k in mine if time.time() < stop]
+        count = collections.Counter()
+        with concurrent.futures.ThreadPoolExecutor(8) as pool:
+            for k, answer in (x for got in pool.map(one, lines.values()) for x in got):
+                rec, count[answer] = self.jobs[k], count[answer] + 1
+                rec["asked"] = stamp()
+                if answer:
+                    rec["checked"] = stamp()[:10]
+                elif answer is False:
+                    rec["gone"] = rec["dead"] = stamp()[:10]
+        print("links:", sum(count.values()), "checked,", count[False], "closed,", count[None], "without an answer")
 
     def due(self):
         """Boards to read now, the longest overdue first. Five minutes early is fine: starts never come exactly 15 minutes apart."""
@@ -536,6 +570,7 @@ def normal(run, accept=False):
                 mine = sorted((k for k in run.fresh if k not in before and k.startswith(name + "/")), key=lambda k: (-RANK[run.jobs[k]["v"]], -run.jobs[k]["score"]))
                 late += mine[:10]
             run.fresh = [k for k in run.fresh if k in before] + late
+        run.confirm({name for name in ready if name[:2] == "fh" and (run.boards[name].get("next") or "") > stamp()})
         waiting = [k for k, i in run.items.items() if i["to"] == "ask" and i["state"] == "pending" and k in run.jobs]
         keys = list(dict.fromkeys(run.collect(run.fresh, risen) + waiting))
         run.ask(keys, run.cfg["seconds"]["ai"])
