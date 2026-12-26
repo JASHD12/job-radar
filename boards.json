@@ -6,7 +6,7 @@
 },
 "full": "2026-12-26T16:18:56Z",
 "jobs": 678,
-"next": "2026-12-26T16:48:56Z",
+"next": "2026-12-26T17:19:33Z",
 "read": "2026-12-22T19:48:05Z"
 },
 "an/arbeitnow": {
@@ -15,7 +15,7 @@
 "no tag": ""
 },
 "full": "2026-12-25T20:28:58Z",
-"next": "2026-12-26T16:47:56Z",
+"next": "2026-12-26T17:49:26Z",
 "read": "2026-12-23T19:42:57Z"
 },
 "ap/apple": {
@@ -35,7 +35,7 @@
 },
 "full": "2026-12-26T16:03:59Z",
 "jobs": 75,
-"next": "2026-12-26T16:49:29Z",
+"next": "2026-12-26T17:05:14Z",
 "read": "2026-12-25T15:56:19Z"
 },
 "as/DeepL": {
@@ -43,9 +43,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/DeepL": "W/\"job-board:2aba567cf42e4a306907ed06bc649fd7f32329550fa3119f9a05102707cf0fa0\""
 },
-"full": "2026-12-25T16:39:58Z",
+"full": "2026-12-26T16:49:26Z",
 "jobs": 7,
-"next": "2026-12-26T16:48:41Z",
+"next": "2026-12-26T17:04:26Z",
 "read": "2026-12-22T16:21:33Z"
 },
 "as/Fonio": {
@@ -53,9 +53,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/Fonio": "W/\"job-board:2840d8be21ce0ed1ed3bf23b7cd10d5f366b1a3554e3a42a6a87ab73d52f3c11\""
 },
-"full": "2026-12-25T16:40:17Z",
+"full": "2026-12-26T16:49:45Z",
 "jobs": 49,
-"next": "2026-12-26T16:49:00Z",
+"next": "2026-12-26T17:04:45Z",
 "read": "2026-12-22T16:21:52Z"
 },
 "as/GetYourGuide": {
@@ -63,9 +63,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/GetYourGuide": "W/\"job-board:377f7a35d06286e800247cde7ffe0966bcbe88d55021e8e753a839167669a9d8\""
 },
-"full": "2026-12-25T16:40:00Z",
+"full": "2026-12-26T16:49:27Z",
 "jobs": 76,
-"next": "2026-12-26T16:48:43Z",
+"next": "2026-12-26T17:04:27Z",
 "read": "2026-12-22T16:21:34Z"
 },
 "as/Holidu": {
@@ -73,9 +73,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/Holidu": "W/\"job-board:43bacd7ffd57bb800c1086329e857cbd0fadb235bd88f8f648a7cdf9f52c0ef6\""
 },
-"full": "2026-12-25T16:40:13Z",
+"full": "2026-12-26T16:49:40Z",
 "jobs": 41,
-"next": "2026-12-26T16:48:55Z",
+"next": "2026-12-26T17:04:40Z",
 "read": "2026-12-22T16:21:47Z"
 },
 "as/Kombo": {
@@ -83,9 +83,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/Kombo": "W/\"job-board:f08e59c5edbc9036a27a0f4afbec2d37e51c834f2b6716cbcec21ed046e0735b\""
 },
-"full": "2026-12-25T16:40:02Z",
+"full": "2026-12-26T16:49:29Z",
 "jobs": 23,
-"next": "2026-12-26T16:48:44Z",
+"next": "2026-12-26T17:04:29Z",
 "read": "2026-12-22T16:21:36Z"
 },
 "as/Luminovo": {
@@ -93,9 +93,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/Luminovo": "W/\"job-board:7acdcdfe06ba6a770e318ea9d929eb0c7cf194531b5423c371c794c91d953600\""
 },
-"full": "2026-12-25T16:40:11Z",
+"full": "2026-12-26T16:49:38Z",
 "jobs": 7,
-"next": "2026-12-26T16:48:54Z",
+"next": "2026-12-26T17:04:38Z",
 "read": "2026-12-22T16:21:45Z"
 },
 "as/Ontic": {
@@ -105,7 +105,7 @@
 },
 "full": "2026-12-26T16:04:01Z",
 "jobs": 13,
-"next": "2026-12-26T16:49:31Z",
+"next": "2026-12-26T17:05:16Z",
 "read": "2026-12-25T15:56:21Z"
 },
 "as/Ostrom": {
@@ -113,9 +113,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/Ostrom": "W/\"job-board:596d715b5d0c43a223caea87d65fbefd87a7a169b5fbb0e19b2b1253f959c57b\""
 },
-"full": "2026-12-25T16:40:12Z",
+"full": "2026-12-26T16:49:39Z",
 "jobs": 3,
-"next": "2026-12-26T16:48:54Z",
+"next": "2026-12-26T17:04:39Z",
 "read": "2026-12-22T16:21:46Z"
 },
 "as/Parloa": {
@@ -123,9 +123,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/Parloa": "W/\"job-board:dd3961e0fc362fd0864455d426dffbd18e49d8e2915856888d97ab71f922ce4d\""
 },
-"full": "2026-12-25T16:39:59Z",
+"full": "2026-12-26T16:49:26Z",
 "jobs": 26,
-"next": "2026-12-26T16:48:42Z",
+"next": "2026-12-26T17:04:26Z",
 "read": "2026-12-22T16:21:33Z"
 },
 "as/Peec": {
@@ -133,9 +133,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/Peec": "W/\"job-board:8bc0577ba12abcbee4ec55bacfea2533ea2984992a82023d9cb7e3b8d9b7601d\""
 },
-"full": "2026-12-25T16:40:00Z",
+"full": "2026-12-26T16:49:31Z",
 "jobs": 37,
-"next": "2026-12-26T16:48:46Z",
+"next": "2026-12-26T17:04:31Z",
 "read": "2026-12-22T16:21:38Z"
 },
 "as/ServiceTitan": {
@@ -145,7 +145,7 @@
 },
 "full": "2026-12-26T16:03:59Z",
 "jobs": 76,
-"next": "2026-12-26T16:49:29Z",
+"next": "2026-12-26T17:05:13Z",
 "read": "2026-12-25T15:56:18Z"
 },
 "as/Sierra": {
@@ -153,9 +153,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/Sierra": "W/\"job-board:8e1f3acec66f5cf083b5594d7a6f9e6a8bd2d87f6992dc100187c84adb58858b\""
 },
-"full": "2026-12-25T16:40:25Z",
+"full": "2026-12-26T16:49:52Z",
 "jobs": 195,
-"next": "2026-12-26T16:49:07Z",
+"next": "2026-12-26T17:04:52Z",
 "read": "2026-12-22T16:21:59Z"
 },
 "as/Skalar": {
@@ -163,9 +163,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/Skalar": "W/\"job-board:9df5fe895d1996a8123aa9b8ef4ddaaff29cfcb9f969f1b609293f2f5f3889d3\""
 },
-"full": "2026-12-25T16:40:12Z",
+"full": "2026-12-26T16:49:40Z",
 "jobs": 15,
-"next": "2026-12-26T16:48:55Z",
+"next": "2026-12-26T17:04:40Z",
 "read": "2026-12-22T16:21:47Z"
 },
 "as/adjoe": {
@@ -173,9 +173,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/adjoe": "W/\"job-board:17f17d4e4bd4e1bf72842b144d6950c4603d46dbbe41e250e4f27c99d6a7bfdf\""
 },
-"full": "2026-12-25T16:40:00Z",
+"full": "2026-12-26T16:49:28Z",
 "jobs": 46,
-"next": "2026-12-26T16:48:43Z",
+"next": "2026-12-26T17:04:28Z",
 "read": "2026-12-22T16:21:35Z"
 },
 "as/aerovect": {
@@ -185,7 +185,7 @@
 },
 "full": "2026-12-25T18:27:07Z",
 "jobs": 44,
-"next": "2026-12-26T16:49:09Z",
+"next": "2026-12-26T17:04:54Z",
 "read": "2026-12-23T18:10:32Z"
 },
 "as/airwallex": {
@@ -195,7 +195,7 @@
 },
 "full": "2026-12-25T23:02:10Z",
 "jobs": 526,
-"next": "2026-12-26T16:49:27Z",
+"next": "2026-12-26T17:05:12Z",
 "read": "2026-12-23T22:45:09Z"
 },
 "as/allica-bank": {
@@ -205,7 +205,7 @@
 },
 "full": "2026-12-25T19:58:23Z",
 "jobs": 21,
-"next": "2026-12-26T16:49:18Z",
+"next": "2026-12-26T17:05:02Z",
 "read": "2026-12-23T19:42:12Z"
 },
 "as/almetra": {
@@ -215,7 +215,7 @@
 },
 "full": "2026-12-25T18:27:07Z",
 "jobs": 20,
-"next": "2026-12-26T16:49:10Z",
+"next": "2026-12-26T17:04:54Z",
 "read": "2026-12-23T18:10:32Z"
 },
 "as/amber": {
@@ -223,9 +223,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/amber": "W/\"job-board:2d0e6596448383a2dd701f90bc211b72b3677a0d6782c703a8a2023f4cf8c5d8\""
 },
-"full": "2026-12-25T16:40:04Z",
+"full": "2026-12-26T16:49:31Z",
 "jobs": 24,
-"next": "2026-12-26T16:48:47Z",
+"next": "2026-12-26T17:04:31Z",
 "read": "2026-12-22T16:21:38Z"
 },
 "as/amboss": {
@@ -233,9 +233,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/amboss": "W/\"job-board:2275b4ffd0ee45aff3761c13b90c25ddc237e9922bd53bd479a40d16be7bb17f\""
 },
-"full": "2026-12-25T16:40:10Z",
+"full": "2026-12-26T16:49:38Z",
 "jobs": 12,
-"next": "2026-12-26T16:48:53Z",
+"next": "2026-12-26T17:04:38Z",
 "read": "2026-12-22T16:21:44Z"
 },
 "as/andercore": {
@@ -243,9 +243,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/andercore": "W/\"job-board:2fb612ed7b296a81c2c33aba5fff4bb76d7f00aa88212759b1c4e6859f6c61c9\""
 },
-"full": "2026-12-25T16:40:03Z",
+"full": "2026-12-26T16:49:30Z",
 "jobs": 36,
-"next": "2026-12-26T16:48:46Z",
+"next": "2026-12-26T17:04:30Z",
 "read": "2026-12-22T16:21:37Z"
 },
 "as/apollo": {
@@ -255,7 +255,7 @@
 },
 "full": "2026-12-26T16:04:00Z",
 "jobs": 28,
-"next": "2026-12-26T16:49:30Z",
+"next": "2026-12-26T17:05:15Z",
 "read": "2026-12-25T15:56:20Z"
 },
 "as/applied": {
@@ -263,9 +263,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/applied": "W/\"job-board:283abca1e5ad753414be97ef3ddf4946913d28e518d45a9147269594c0be06b3\""
 },
-"full": "2026-12-25T16:40:20Z",
+"full": "2026-12-26T16:49:48Z",
 "jobs": 239,
-"next": "2026-12-26T16:49:03Z",
+"next": "2026-12-26T17:04:48Z",
 "read": "2026-12-22T16:21:55Z"
 },
 "as/applike-group": {
@@ -273,9 +273,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/applike-group": "W/\"job-board:5cd2b945f689aed30ea5eb562478061f2fcf86c98190450002c379c54c341121\""
 },
-"full": "2026-12-25T16:40:15Z",
+"full": "2026-12-26T16:49:43Z",
 "jobs": 6,
-"next": "2026-12-26T16:48:58Z",
+"next": "2026-12-26T17:04:43Z",
 "read": "2026-12-22T16:21:50Z"
 },
 "as/ashby": {
@@ -283,9 +283,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/ashby": "W/\"job-board:f2e62c1c3a1bdf1f66c62a28a6a4233d389a503f3a186d3eb2b9555c31af5e34\""
 },
-"full": "2026-12-25T16:40:24Z",
+"full": "2026-12-26T16:49:52Z",
 "jobs": 57,
-"next": "2026-12-26T16:49:07Z",
+"next": "2026-12-26T17:04:52Z",
 "read": "2026-12-22T16:21:59Z"
 },
 "as/atira": {
@@ -293,9 +293,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/atira": "W/\"job-board:70ee2e63d2bc5017351107a6783a6a581bebb958f87a5ae40ce5685cd0390c8d\""
 },
-"full": "2026-12-25T16:40:10Z",
+"full": "2026-12-26T16:49:37Z",
 "jobs": 12,
-"next": "2026-12-26T16:48:52Z",
+"next": "2026-12-26T17:04:37Z",
 "read": "2026-12-22T16:21:44Z"
 },
 "as/attio": {
@@ -303,9 +303,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/attio": "W/\"job-board:77fb7a979807bfa8aec04ee9597167f849eb442be6e65e87f322e1e4f1e977f8\""
 },
-"full": "2026-12-25T16:40:17Z",
+"full": "2026-12-26T16:49:44Z",
 "jobs": 25,
-"next": "2026-12-26T16:48:59Z",
+"next": "2026-12-26T17:04:44Z",
 "read": "2026-12-22T16:21:51Z"
 },
 "as/augustus": {
@@ -315,7 +315,7 @@
 },
 "full": "2026-12-25T18:27:07Z",
 "jobs": 8,
-"next": "2026-12-26T16:49:10Z",
+"next": "2026-12-26T17:04:55Z",
 "read": "2026-12-23T18:10:32Z"
 },
 "as/avelios-medical": {
@@ -323,9 +323,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/avelios-medical": "W/\"job-board:6091b3db1ceb2324b019e85b01da6c160c44666d366a87df18a88b473c928ece\""
 },
-"full": "2026-12-25T16:40:08Z",
+"full": "2026-12-26T16:49:35Z",
 "jobs": 50,
-"next": "2026-12-26T16:48:50Z",
+"next": "2026-12-26T17:04:35Z",
 "read": "2026-12-22T16:21:42Z"
 },
 "as/axelera": {
@@ -333,9 +333,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/axelera": "W/\"job-board:7710c52a8302f4e760202b377866c366f7f77cab16198e775160ecb2c967c21f\""
 },
-"full": "2026-12-25T16:40:16Z",
+"full": "2026-12-26T16:49:43Z",
 "jobs": 29,
-"next": "2026-12-26T16:48:59Z",
+"next": "2026-12-26T17:04:43Z",
 "read": "2026-12-22T16:21:50Z"
 },
 "as/babbel": {
@@ -343,9 +343,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/babbel": "W/\"job-board:b39143b7acc4dd91519d36e18eef1970c54a7176dec2512520a9bb011e22f526\""
 },
-"full": "2026-12-25T16:40:00Z",
+"full": "2026-12-26T16:49:28Z",
 "jobs": 8,
-"next": "2026-12-26T16:48:43Z",
+"next": "2026-12-26T17:04:28Z",
 "read": "2026-12-22T16:21:34Z"
 },
 "as/baseten": {
@@ -355,7 +355,7 @@
 },
 "full": "2026-12-25T23:02:09Z",
 "jobs": 118,
-"next": "2026-12-26T16:49:27Z",
+"next": "2026-12-26T17:05:12Z",
 "read": "2026-12-23T22:45:09Z"
 },
 "as/billie": {
@@ -363,9 +363,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/billie": "W/\"job-board:a4c3221d81939ad419f442e451ff7e5f9555df80946642e65767331b3697dbe2\""
 },
-"full": "2026-12-25T16:40:01Z",
+"full": "2026-12-26T16:49:28Z",
 "jobs": 1,
-"next": "2026-12-26T16:48:43Z",
+"next": "2026-12-26T17:04:28Z",
 "read": "2026-12-22T16:21:35Z"
 },
 "as/bjakcareer": {
@@ -375,7 +375,7 @@
 },
 "full": "2026-12-25T18:27:08Z",
 "jobs": 1543,
-"next": "2026-12-26T16:49:10Z",
+"next": "2026-12-26T17:04:55Z",
 "read": "2026-12-23T18:10:33Z"
 },
 "as/black-forest-labs": {
@@ -383,9 +383,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/black-forest-labs": "W/\"job-board:c055101b9dbc36fce9df9c7477fe910ca62ebe9fe3dd7d78db3b9c4a963ac6f2\""
 },
-"full": "2026-12-25T16:39:59Z",
+"full": "2026-12-26T16:49:26Z",
 "jobs": 18,
-"next": "2026-12-26T16:48:41Z",
+"next": "2026-12-26T17:04:26Z",
 "read": "2026-12-22T16:21:33Z"
 },
 "as/blacksemiconductor": {
@@ -393,9 +393,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/blacksemiconductor": "W/\"job-board:900fd5d28417c4dc81f163721b896ccd745faeda759b3a9b93d505cf7c5d11a3\""
 },
-"full": "2026-12-25T16:40:13Z",
+"full": "2026-12-26T16:49:41Z",
 "jobs": 32,
-"next": "2026-12-26T16:48:56Z",
+"next": "2026-12-26T17:04:41Z",
 "read": "2026-12-22T16:21:48Z"
 },
 "as/bliro": {
@@ -403,9 +403,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/bliro": "W/\"job-board:add7ec0e34220f36a37756336a5032c66ce19a44fc8abf852f13f255127aedb4\""
 },
-"full": "2026-12-25T16:40:10Z",
+"full": "2026-12-26T16:49:37Z",
 "jobs": 12,
-"next": "2026-12-26T16:48:53Z",
+"next": "2026-12-26T17:04:37Z",
 "read": "2026-12-22T16:21:44Z"
 },
 "as/blitzy": {
@@ -415,7 +415,7 @@
 },
 "full": "2026-12-25T19:58:24Z",
 "jobs": 29,
-"next": "2026-12-26T16:49:18Z",
+"next": "2026-12-26T17:05:03Z",
 "read": "2026-12-23T19:42:13Z"
 },
 "as/blp-digital": {
@@ -425,7 +425,7 @@
 },
 "full": "2026-12-25T18:27:08Z",
 "jobs": 61,
-"next": "2026-12-26T16:49:10Z",
+"next": "2026-12-26T17:04:55Z",
 "read": "2026-12-23T18:10:33Z"
 },
 "as/bolna": {
@@ -435,7 +435,7 @@
 },
 "full": "2026-12-25T19:58:32Z",
 "jobs": 11,
-"next": "2026-12-26T16:49:26Z",
+"next": "2026-12-26T17:05:11Z",
 "read": "2026-12-23T19:42:21Z"
 },
 "as/buena": {
@@ -443,9 +443,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/buena": "W/\"job-board:84d64b7a7faaff62a45ac2f527ee9fd9910962fcea5d978f91db28717355b877\""
 },
-"full": "2026-12-25T16:40:09Z",
+"full": "2026-12-26T16:49:36Z",
 "jobs": 25,
-"next": "2026-12-26T16:48:51Z",
+"next": "2026-12-26T17:04:36Z",
 "read": "2026-12-22T16:21:43Z"
 },
 "as/bunch": {
@@ -453,9 +453,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/bunch": "W/\"job-board:c6324a1b2960383deb440b3f645034d2bdae3bc3224df723d11d002e67e22e3d\""
 },
-"full": "2026-12-25T16:40:04Z",
+"full": "2026-12-26T16:49:32Z",
 "jobs": 29,
-"next": "2026-12-26T16:48:47Z",
+"next": "2026-12-26T17:04:32Z",
 "read": "2026-12-22T16:21:39Z"
 },
 "as/bureau": {
@@ -465,7 +465,7 @@
 },
 "full": "2026-12-26T16:04:00Z",
 "jobs": 18,
-"next": "2026-12-26T16:49:30Z",
+"next": "2026-12-26T17:05:15Z",
 "read": "2026-12-25T15:56:19Z"
 },
 "as/camunda": {
@@ -473,9 +473,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/camunda": "W/\"job-board:7de7eea2ef000846812e9c2f72d64fcc3877895fbfc2e758f87f580e2dfdcbd0\""
 },
-"full": "2026-12-25T16:40:02Z",
+"full": "2026-12-26T16:49:29Z",
 "jobs": 46,
-"next": "2026-12-26T16:48:45Z",
+"next": "2026-12-26T17:04:29Z",
 "read": "2026-12-22T16:21:36Z"
 },
 "as/cartesia": {
@@ -485,7 +485,7 @@
 },
 "full": "2026-12-25T19:58:24Z",
 "jobs": 22,
-"next": "2026-12-26T16:49:18Z",
+"next": "2026-12-26T17:05:03Z",
 "read": "2026-12-23T19:42:13Z"
 },
 "as/cerebras": {
@@ -493,9 +493,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/cerebras": "W/\"job-board:a73b9ef8cd8aff4d219b69be01551ad35acd96e6506eaf1c9f9effb9cc8804bd\""
 },
-"full": "2026-12-25T16:40:21Z",
+"full": "2026-12-26T16:49:49Z",
 "jobs": 109,
-"next": "2026-12-26T16:49:04Z",
+"next": "2026-12-26T17:04:49Z",
 "read": "2026-12-22T16:21:56Z"
 },
 "as/certa": {
@@ -505,7 +505,7 @@
 },
 "full": "2026-12-25T19:58:24Z",
 "jobs": 12,
-"next": "2026-12-26T16:49:18Z",
+"next": "2026-12-26T17:05:03Z",
 "read": "2026-12-23T19:42:13Z"
 },
 "as/certifyos": {
@@ -515,7 +515,7 @@
 },
 "full": "2026-12-25T19:58:24Z",
 "jobs": 19,
-"next": "2026-12-26T16:49:18Z",
+"next": "2026-12-26T17:05:03Z",
 "read": "2026-12-23T19:42:13Z"
 },
 "as/checkly": {
@@ -523,9 +523,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/checkly": "W/\"job-board:b10a38050a854f6a183ab5a9287b540cdb015e33f2c0af15d34d43f9053f3df9\""
 },
-"full": "2026-12-25T16:40:15Z",
+"full": "2026-12-26T16:49:43Z",
 "jobs": 2,
-"next": "2026-12-26T16:48:58Z",
+"next": "2026-12-26T17:04:43Z",
 "read": "2026-12-22T16:21:50Z"
 },
 "as/chromatic": {
@@ -535,7 +535,7 @@
 },
 "full": "2026-12-25T18:27:11Z",
 "jobs": 4,
-"next": "2026-12-26T16:49:14Z",
+"next": "2026-12-26T17:04:59Z",
 "read": "2026-12-23T18:10:37Z"
 },
 "as/clickhouse": {
@@ -543,9 +543,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/clickhouse": "W/\"job-board:fdedaa3a3e558dd9bd7199f16a16efee048e9bbb927aa0f82b00cb73c7ee34a5\""
 },
-"full": "2026-12-25T16:40:19Z",
+"full": "2026-12-26T16:49:47Z",
 "jobs": 228,
-"next": "2026-12-26T16:49:02Z",
+"next": "2026-12-26T17:04:47Z",
 "read": "2026-12-22T16:21:54Z"
 },
 "as/coderabbit": {
@@ -553,9 +553,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/coderabbit": "W/\"job-board:3cc0c00b80c5a3e75feed22c090c5811201da567c31347ac8d72f51900dbbc2d\""
 },
-"full": "2026-12-25T16:40:21Z",
+"full": "2026-12-26T16:49:49Z",
 "jobs": 58,
-"next": "2026-12-26T16:49:04Z",
+"next": "2026-12-26T17:04:49Z",
 "read": "2026-12-22T16:21:56Z"
 },
 "as/codesphere": {
@@ -563,9 +563,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/codesphere": "W/\"job-board:c282abadec7d6e8a836912e319d2d7f9a3e10446f5584ea532c56f282b2b640b\""
 },
-"full": "2026-12-25T16:40:10Z",
+"full": "2026-12-26T16:49:38Z",
 "jobs": 15,
-"next": "2026-12-26T16:48:53Z",
+"next": "2026-12-26T17:04:38Z",
 "read": "2026-12-22T16:21:45Z"
 },
 "as/cognition": {
@@ -573,9 +573,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/cognition": "W/\"job-board:dec28497a94f8d4038379ec887b16f8722c5ae74c48c58f56d9ecf18a6543402\""
 },
-"full": "2026-12-25T16:40:22Z",
+"full": "2026-12-26T16:49:50Z",
 "jobs": 188,
-"next": "2026-12-26T16:49:05Z",
+"next": "2026-12-26T17:04:50Z",
 "read": "2026-12-22T16:21:57Z"
 },
 "as/cohere": {
@@ -583,9 +583,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/cohere": "W/\"job-board:178f72b87fe571b7d7c99d3dcec8db9f48528abadace0ba76dca50ae81e517c6\""
 },
-"full": "2026-12-25T16:40:20Z",
+"full": "2026-12-26T16:49:48Z",
 "jobs": 141,
-"next": "2026-12-26T16:49:03Z",
+"next": "2026-12-26T17:04:48Z",
 "read": "2026-12-22T16:21:54Z"
 },
 "as/commure": {
@@ -595,7 +595,7 @@
 },
 "full": "2026-12-25T19:58:24Z",
 "jobs": 64,
-"next": "2026-12-26T16:49:18Z",
+"next": "2026-12-26T17:05:03Z",
 "read": "2026-12-23T19:42:13Z"
 },
 "as/comstruct": {
@@ -603,9 +603,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/comstruct": "W/\"job-board:efc99eac1bf1b487606ef938c37a8de4463ac26e33bca76730c4dec764e53529\""
 },
-"full": "2026-12-25T16:40:06Z",
+"full": "2026-12-26T16:49:34Z",
 "jobs": 6,
-"next": "2026-12-26T16:48:49Z",
+"next": "2026-12-26T17:04:34Z",
 "read": "2026-12-22T16:21:41Z"
 },
 "as/constructor": {
@@ -613,9 +613,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/constructor": "W/\"job-board:20fa57bd399d34dbb10b28211cbcfc34fa443d4f077a25593ab2aa6b57e0f142\""
 },
-"full": "2026-12-25T16:40:17Z",
+"full": "2026-12-26T16:49:45Z",
 "jobs": 35,
-"next": "2026-12-26T16:49:00Z",
+"next": "2026-12-26T17:04:45Z",
 "read": "2026-12-22T16:21:51Z"
 },
 "as/cortea": {
@@ -623,9 +623,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/cortea": "W/\"job-board:ad3a417e13f32bc6c3bada5244dce0e86c8a0f55f780596a50a3e8db92950e75\""
 },
-"full": "2026-12-25T16:40:05Z",
+"full": "2026-12-26T16:49:33Z",
 "jobs": 12,
-"next": "2026-12-26T16:48:48Z",
+"next": "2026-12-26T17:04:33Z",
 "read": "2026-12-22T16:21:40Z"
 },
 "as/cosuno": {
@@ -633,9 +633,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/cosuno": "W/\"job-board:2029bd2bd32d389147b5ce4275aa5ebc82ecc08f7a7ca2d6a5d3c1e7e89e17de\""
 },
-"full": "2026-12-25T16:40:03Z",
+"full": "2026-12-26T16:49:31Z",
 "jobs": 28,
-"next": "2026-12-26T16:48:46Z",
+"next": "2026-12-26T17:04:31Z",
 "read": "2026-12-22T16:21:37Z"
 },
 "as/crackenagi": {
@@ -645,7 +645,7 @@
 },
 "full": "2026-12-25T18:27:12Z",
 "jobs": 7,
-"next": "2026-12-26T16:49:14Z",
+"next": "2026-12-26T17:04:59Z",
 "read": "2026-12-23T18:10:37Z"
 },
 "as/cuspai": {
@@ -653,9 +653,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/cuspai": "W/\"job-board:fd7c0c8295868998522d11cfd666a97f6557985ce4278de4ddff836d07249133\""
 },
-"full": "2026-12-25T16:40:17Z",
+"full": "2026-12-26T16:49:45Z",
 "jobs": 25,
-"next": "2026-12-26T16:49:00Z",
+"next": "2026-12-26T17:04:45Z",
 "read": "2026-12-22T16:21:52Z"
 },
 "as/cyberhaven": {
@@ -665,7 +665,7 @@
 },
 "full": "2026-12-25T18:27:12Z",
 "jobs": 27,
-"next": "2026-12-26T16:49:14Z",
+"next": "2026-12-26T17:04:59Z",
 "read": "2026-12-23T18:10:37Z"
 },
 "as/d-Matrix": {
@@ -675,7 +675,7 @@
 },
 "full": "2026-12-26T16:03:59Z",
 "jobs": 39,
-"next": "2026-12-26T16:49:28Z",
+"next": "2026-12-26T17:05:13Z",
 "read": "2026-12-25T15:56:18Z"
 },
 "as/dash0": {
@@ -683,9 +683,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/dash0": "W/\"job-board:9f7f41c73121731ac589fb94deb1894d102cff54650b2ddfc0abd48e3cc92ec2\""
 },
-"full": "2026-12-25T16:40:16Z",
+"full": "2026-12-26T16:49:43Z",
 "jobs": 7,
-"next": "2026-12-26T16:48:58Z",
+"next": "2026-12-26T17:04:43Z",
 "read": "2026-12-22T16:21:50Z"
 },
 "as/datafold": {
@@ -695,7 +695,7 @@
 },
 "full": "2026-12-25T18:27:12Z",
 "jobs": 2,
-"next": "2026-12-26T16:49:14Z",
+"next": "2026-12-26T17:04:59Z",
 "read": "2026-12-23T18:10:37Z"
 },
 "as/ddn": {
@@ -705,7 +705,7 @@
 },
 "full": "2026-12-25T19:58:25Z",
 "jobs": 52,
-"next": "2026-12-26T16:49:19Z",
+"next": "2026-12-26T17:05:04Z",
 "read": "2026-12-23T19:42:14Z"
 },
 "as/decagon": {
@@ -715,7 +715,7 @@
 },
 "full": "2026-12-25T23:02:10Z",
 "jobs": 87,
-"next": "2026-12-26T16:49:28Z",
+"next": "2026-12-26T17:05:12Z",
 "read": "2026-12-23T22:45:10Z"
 },
 "as/deepsetai": {
@@ -723,9 +723,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/deepsetai": "W/\"job-board:64ca9f9041ae115062de2b27193220531b64990f614af92f2a934de0814cf7fc\""
 },
-"full": "2026-12-25T16:40:02Z",
+"full": "2026-12-26T16:49:30Z",
 "jobs": 4,
-"next": "2026-12-26T16:48:45Z",
+"next": "2026-12-26T17:04:30Z",
 "read": "2026-12-22T16:21:37Z"
 },
 "as/docker": {
@@ -733,9 +733,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/docker": "W/\"job-board:b1ef5d702c3b5883ee5d69c5a95ffbc9b0d25495f84a8651651ae11419fcd158\""
 },
-"full": "2026-12-25T16:40:22Z",
+"full": "2026-12-26T16:49:49Z",
 "jobs": 28,
-"next": "2026-12-26T16:49:04Z",
+"next": "2026-12-26T17:04:49Z",
 "read": "2026-12-22T16:21:56Z"
 },
 "as/doctolib": {
@@ -743,9 +743,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/doctolib": "W/\"job-board:5f8138dbc727f08eed9e625498da66bc68f6b5449717a5fb4be9b3aec3f3a990\""
 },
-"full": "2026-12-25T16:40:17Z",
+"full": "2026-12-26T16:49:44Z",
 "jobs": 116,
-"next": "2026-12-26T16:48:59Z",
+"next": "2026-12-26T17:04:44Z",
 "read": "2026-12-22T16:21:51Z"
 },
 "as/drivewealth": {
@@ -755,7 +755,7 @@
 },
 "full": "2026-12-26T16:03:59Z",
 "jobs": 31,
-"next": "2026-12-26T16:49:29Z",
+"next": "2026-12-26T17:05:14Z",
 "read": "2026-12-25T15:56:19Z"
 },
 "as/duna": {
@@ -765,7 +765,7 @@
 },
 "full": "2026-12-25T18:27:12Z",
 "jobs": 11,
-"next": "2026-12-26T16:49:15Z",
+"next": "2026-12-26T17:04:59Z",
 "read": "2026-12-23T18:10:37Z"
 },
 "as/dune": {
@@ -775,7 +775,7 @@
 },
 "full": "2026-12-25T18:27:12Z",
 "jobs": 3,
-"next": "2026-12-26T16:49:15Z",
+"next": "2026-12-26T17:05:00Z",
 "read": "2026-12-23T18:10:37Z"
 },
 "as/egym": {
@@ -783,9 +783,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/egym": "W/\"job-board:3a57828f8de7e6e73475dd0b2a83f7a18c28eee3f0ad2eb4c35d7ae1efcf3fdc\""
 },
-"full": "2026-12-25T16:40:08Z",
+"full": "2026-12-26T16:49:37Z",
 "jobs": 38,
-"next": "2026-12-26T16:48:52Z",
+"next": "2026-12-26T17:04:37Z",
 "read": "2026-12-22T16:21:42Z"
 },
 "as/elevenlabs": {
@@ -793,9 +793,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/elevenlabs": "W/\"job-board:fa7653958dafe2a3d47bb5d9ebd2db1404c15323cfd2ac7e92bd7e0e92d910a3\""
 },
-"full": "2026-12-25T16:40:20Z",
+"full": "2026-12-26T16:49:47Z",
 "jobs": 66,
-"next": "2026-12-26T16:49:02Z",
+"next": "2026-12-26T17:04:47Z",
 "read": "2026-12-22T16:21:54Z"
 },
 "as/emerald-ai": {
@@ -805,7 +805,7 @@
 },
 "full": "2026-12-25T19:58:25Z",
 "jobs": 12,
-"next": "2026-12-26T16:49:19Z",
+"next": "2026-12-26T17:05:04Z",
 "read": "2026-12-23T19:42:14Z"
 },
 "as/eneba": {
@@ -815,7 +815,7 @@
 },
 "full": "2026-12-25T18:27:13Z",
 "jobs": 23,
-"next": "2026-12-26T16:49:15Z",
+"next": "2026-12-26T17:05:00Z",
 "read": "2026-12-23T18:10:38Z"
 },
 "as/enode": {
@@ -825,7 +825,7 @@
 },
 "full": "2026-12-25T18:27:13Z",
 "jobs": 6,
-"next": "2026-12-26T16:49:15Z",
+"next": "2026-12-26T17:05:00Z",
 "read": "2026-12-23T18:10:38Z"
 },
 "as/enpal": {
@@ -833,9 +833,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/enpal": "W/\"job-board:e30306d221e0ae1a3889353b96f440241b7b602d12e307cb8c88a8345d019cad\""
 },
-"full": "2026-12-25T16:40:00Z",
+"full": "2026-12-26T16:49:27Z",
 "jobs": 187,
-"next": "2026-12-26T16:48:42Z",
+"next": "2026-12-26T17:04:27Z",
 "read": "2026-12-22T16:21:34Z"
 },
 "as/everfield": {
@@ -845,7 +845,7 @@
 },
 "full": "2026-12-25T18:27:08Z",
 "jobs": 24,
-"next": "2026-12-26T16:49:10Z",
+"next": "2026-12-26T17:04:55Z",
 "read": "2026-12-23T18:10:33Z"
 },
 "as/eye-security": {
@@ -853,9 +853,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/eye-security": "W/\"job-board:9b070edd17730cc11447a914d241121b43d65bd08b9ac4ec669aba6e9866c96b\""
 },
-"full": "2026-12-25T16:40:16Z",
+"full": "2026-12-26T16:49:44Z",
 "jobs": 33,
-"next": "2026-12-26T16:48:59Z",
+"next": "2026-12-26T17:04:44Z",
 "read": "2026-12-22T16:21:51Z"
 },
 "as/factor-eleven": {
@@ -865,7 +865,7 @@
 },
 "full": "2026-12-25T18:27:10Z",
 "jobs": 7,
-"next": "2026-12-26T16:49:13Z",
+"next": "2026-12-26T17:04:58Z",
 "read": "2026-12-23T18:10:35Z"
 },
 "as/fairground": {
@@ -875,7 +875,7 @@
 },
 "full": "2026-12-26T16:04:01Z",
 "jobs": 8,
-"next": "2026-12-26T16:49:31Z",
+"next": "2026-12-26T17:05:16Z",
 "read": "2026-12-25T15:56:21Z"
 },
 "as/finto": {
@@ -883,9 +883,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/finto": "W/\"job-board:551fb53ec9c6e6494d2cda3e37ce27b6f8b476193399f18d861d94104c870cf2\""
 },
-"full": "2026-12-25T16:40:11Z",
+"full": "2026-12-26T16:49:38Z",
 "jobs": 9,
-"next": "2026-12-26T16:48:53Z",
+"next": "2026-12-26T17:04:38Z",
 "read": "2026-12-22T16:21:45Z"
 },
 "as/flinn": {
@@ -895,7 +895,7 @@
 },
 "full": "2026-12-25T19:12:40Z",
 "jobs": 4,
-"next": "2026-12-26T16:49:09Z",
+"next": "2026-12-26T17:04:53Z",
 "read": "2026-12-22T18:53:08Z"
 },
 "as/freehand": {
@@ -905,7 +905,7 @@
 },
 "full": "2026-12-25T19:58:25Z",
 "jobs": 15,
-"next": "2026-12-26T16:49:19Z",
+"next": "2026-12-26T17:05:04Z",
 "read": "2026-12-23T19:42:14Z"
 },
 "as/gainsight": {
@@ -913,9 +913,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/gainsight": "W/\"job-board:be7c3c1d08af733281adbfff798bf7d62d0535b6b8a3e3430c8d3a0598d9b20a\""
 },
-"full": "2026-12-25T16:40:22Z",
+"full": "2026-12-26T16:49:49Z",
 "jobs": 28,
-"next": "2026-12-26T16:49:05Z",
+"next": "2026-12-26T17:04:49Z",
 "read": "2026-12-22T16:21:56Z"
 },
 "as/galvany": {
@@ -923,9 +923,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/galvany": "W/\"job-board:87fb0fa3e1007389e3a480a3315136a9cf0cbd3a938ee963a1417e7f9a083993\""
 },
-"full": "2026-12-25T16:40:14Z",
+"full": "2026-12-26T16:49:42Z",
 "jobs": 5,
-"next": "2026-12-26T16:48:57Z",
+"next": "2026-12-26T17:04:42Z",
 "read": "2026-12-22T16:21:49Z"
 },
 "as/gigs": {
@@ -935,7 +935,7 @@
 },
 "full": "2026-12-25T19:12:40Z",
 "jobs": 20,
-"next": "2026-12-26T16:49:09Z",
+"next": "2026-12-26T17:04:54Z",
 "read": "2026-12-22T18:53:08Z"
 },
 "as/glomo": {
@@ -945,7 +945,7 @@
 },
 "full": "2026-12-25T19:58:32Z",
 "jobs": 12,
-"next": "2026-12-26T16:49:26Z",
+"next": "2026-12-26T17:05:11Z",
 "read": "2026-12-23T19:42:21Z"
 },
 "as/gr8-tech": {
@@ -955,7 +955,7 @@
 },
 "full": "2026-12-25T18:27:13Z",
 "jobs": 40,
-"next": "2026-12-26T16:49:15Z",
+"next": "2026-12-26T17:05:00Z",
 "read": "2026-12-23T18:10:38Z"
 },
 "as/granica": {
@@ -965,7 +965,7 @@
 },
 "full": "2026-12-25T19:58:25Z",
 "jobs": 10,
-"next": "2026-12-26T16:49:19Z",
+"next": "2026-12-26T17:05:04Z",
 "read": "2026-12-23T19:42:14Z"
 },
 "as/granola": {
@@ -975,7 +975,7 @@
 },
 "full": "2026-12-25T23:02:11Z",
 "jobs": 27,
-"next": "2026-12-26T16:49:28Z",
+"next": "2026-12-26T17:05:13Z",
 "read": "2026-12-23T22:45:10Z"
 },
 "as/handshake": {
@@ -985,7 +985,7 @@
 },
 "full": "2026-12-25T19:58:26Z",
 "jobs": 81,
-"next": "2026-12-26T16:49:20Z",
+"next": "2026-12-26T17:05:04Z",
 "read": "2026-12-23T19:42:14Z"
 },
 "as/harvey": {
@@ -993,9 +993,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/harvey": "W/\"job-board:8bf81f08df7fc783771eed6fa89c72d500975c44e61b2d4694e31e48e0dd0277\""
 },
-"full": "2026-12-25T16:40:24Z",
+"full": "2026-12-26T16:49:51Z",
 "jobs": 329,
-"next": "2026-12-26T16:49:07Z",
+"next": "2026-12-26T17:04:51Z",
 "read": "2026-12-22T16:21:58Z"
 },
 "as/hashgraph": {
@@ -1005,7 +1005,7 @@
 },
 "full": "2026-12-26T16:04:01Z",
 "jobs": 6,
-"next": "2026-12-26T16:49:30Z",
+"next": "2026-12-26T17:05:15Z",
 "read": "2026-12-25T15:56:20Z"
 },
 "as/hawk": {
@@ -1013,9 +1013,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/hawk": "W/\"job-board:9712274ae26971cc812e98f8cbd4c90111f946922f06f104377b33aa3408b29f\""
 },
-"full": "2026-12-25T16:40:09Z",
+"full": "2026-12-26T16:49:36Z",
 "jobs": 17,
-"next": "2026-12-26T16:48:51Z",
+"next": "2026-12-26T17:04:36Z",
 "read": "2026-12-22T16:21:43Z"
 },
 "as/helsing": {
@@ -1023,9 +1023,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/helsing": "W/\"job-board:20e55c88a9b1da85afe2f409a97226f70ed530f276831cc0f7397ae6d4a0e040\""
 },
-"full": "2026-12-25T16:40:13Z",
+"full": "2026-12-26T16:49:41Z",
 "jobs": 153,
-"next": "2026-12-26T16:48:56Z",
+"next": "2026-12-26T17:04:41Z",
 "read": "2026-12-22T16:21:48Z"
 },
 "as/hrs": {
@@ -1035,7 +1035,7 @@
 },
 "full": "2026-12-26T16:04:01Z",
 "jobs": 16,
-"next": "2026-12-26T16:49:30Z",
+"next": "2026-12-26T17:05:15Z",
 "read": "2026-12-25T15:56:20Z"
 },
 "as/inovalon": {
@@ -1045,7 +1045,7 @@
 },
 "full": "2026-12-26T16:03:59Z",
 "jobs": 55,
-"next": "2026-12-26T16:49:28Z",
+"next": "2026-12-26T17:05:13Z",
 "read": "2026-12-25T15:56:18Z"
 },
 "as/integral-de": {
@@ -1053,9 +1053,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/integral-de": "W/\"job-board:c2e9c0e66f697c64a47f8b55d91ec695dfee6510997c2cd676668fe69ca67c53\""
 },
-"full": "2026-12-25T16:40:05Z",
+"full": "2026-12-26T16:49:32Z",
 "jobs": 15,
-"next": "2026-12-26T16:48:48Z",
+"next": "2026-12-26T17:04:32Z",
 "read": "2026-12-22T16:21:39Z"
 },
 "as/inworld-ai": {
@@ -1065,7 +1065,7 @@
 },
 "full": "2026-12-25T18:27:08Z",
 "jobs": 18,
-"next": "2026-12-26T16:49:11Z",
+"next": "2026-12-26T17:04:55Z",
 "read": "2026-12-23T18:10:33Z"
 },
 "as/jobber": {
@@ -1075,7 +1075,7 @@
 },
 "full": "2026-12-25T19:58:26Z",
 "jobs": 45,
-"next": "2026-12-26T16:49:20Z",
+"next": "2026-12-26T17:05:05Z",
 "read": "2026-12-23T19:42:15Z"
 },
 "as/josys": {
@@ -1085,7 +1085,7 @@
 },
 "full": "2026-12-25T19:58:26Z",
 "jobs": 18,
-"next": "2026-12-26T16:49:20Z",
+"next": "2026-12-26T17:05:05Z",
 "read": "2026-12-23T19:42:15Z"
 },
 "as/justplay-gmbh": {
@@ -1093,9 +1093,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/justplay-gmbh": "W/\"job-board:fd70eb5a9b22136e9f30b4b317630ba2c9a96bab747ef2cf3b14b45f5e6b31d9\""
 },
-"full": "2026-12-25T16:40:03Z",
+"full": "2026-12-26T16:49:30Z",
 "jobs": 6,
-"next": "2026-12-26T16:48:45Z",
+"next": "2026-12-26T17:04:30Z",
 "read": "2026-12-22T16:21:37Z"
 },
 "as/kayak": {
@@ -1105,7 +1105,7 @@
 },
 "full": "2026-12-25T18:27:08Z",
 "jobs": 47,
-"next": "2026-12-26T16:49:11Z",
+"next": "2026-12-26T17:04:56Z",
 "read": "2026-12-23T18:10:34Z"
 },
 "as/knowunity": {
@@ -1113,9 +1113,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/knowunity": "W/\"job-board:f98b64a01d3a6aba682c7dfbe67f51eade130ab1f71e1dde8aac221cf28fc480\""
 },
-"full": "2026-12-25T16:40:07Z",
+"full": "2026-12-26T16:49:34Z",
 "jobs": 6,
-"next": "2026-12-26T16:48:49Z",
+"next": "2026-12-26T17:04:34Z",
 "read": "2026-12-22T16:21:41Z"
 },
 "as/kong": {
@@ -1123,9 +1123,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/kong": "W/\"job-board:7e1edf901c155fb685684a3d99b6622758763a6eaa1cf8bd6f5dd168f5dd77f4\""
 },
-"full": "2026-12-25T16:40:21Z",
+"full": "2026-12-26T16:49:49Z",
 "jobs": 138,
-"next": "2026-12-26T16:49:04Z",
+"next": "2026-12-26T17:04:49Z",
 "read": "2026-12-22T16:21:55Z"
 },
 "as/koro": {
@@ -1133,9 +1133,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/koro": "W/\"job-board:2407240b1d8941752f3d6770587cef6e29cad0cd024f604da116d53ff480c58a\""
 },
-"full": "2026-12-25T16:40:14Z",
+"full": "2026-12-26T16:49:42Z",
 "jobs": 18,
-"next": "2026-12-26T16:48:57Z",
+"next": "2026-12-26T17:04:42Z",
 "read": "2026-12-22T16:21:49Z"
 },
 "as/kubermatic": {
@@ -1143,9 +1143,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/kubermatic": "W/\"job-board:28dfaa7da16200e11387727fa3f675db8175b7f65cc922415bd4e9587692112e\""
 },
-"full": "2026-12-25T16:40:13Z",
+"full": "2026-12-26T16:49:40Z",
 "jobs": 7,
-"next": "2026-12-26T16:48:55Z",
+"next": "2026-12-26T17:04:40Z",
 "read": "2026-12-22T16:21:47Z"
 },
 "as/kuro": {
@@ -1153,9 +1153,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/kuro": "W/\"job-board:fe374d16929e711c2a487de4b03c442375966dd031a0e763a4a3a5bafd276389\""
 },
-"full": "2026-12-25T16:40:15Z",
+"full": "2026-12-26T16:49:42Z",
 "jobs": 7,
-"next": "2026-12-26T16:48:57Z",
+"next": "2026-12-26T17:04:42Z",
 "read": "2026-12-22T16:21:49Z"
 },
 "as/langchain": {
@@ -1163,9 +1163,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/langchain": "W/\"job-board:c6267026174dd6bba8a053c9422881b62f10e8110fcb92e5c687cd73138ee633\""
 },
-"full": "2026-12-25T16:40:22Z",
+"full": "2026-12-26T16:49:50Z",
 "jobs": 99,
-"next": "2026-12-26T16:49:05Z",
+"next": "2026-12-26T17:04:50Z",
 "read": "2026-12-22T16:21:57Z"
 },
 "as/langdock": {
@@ -1173,9 +1173,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/langdock": "W/\"job-board:c9aae66ba365f14c326d761982fbf3b90921fca452e42c01bd5bae7135b02010\""
 },
-"full": "2026-12-25T16:40:07Z",
+"full": "2026-12-26T16:49:34Z",
 "jobs": 4,
-"next": "2026-12-26T16:48:49Z",
+"next": "2026-12-26T17:04:34Z",
 "read": "2026-12-22T16:21:41Z"
 },
 "as/legora": {
@@ -1183,9 +1183,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/legora": "W/\"job-board:c17eaf5688f627e2e792bdb61cb7139fb6b53c08f03854893ec5f7179b34fded\""
 },
-"full": "2026-12-25T16:40:24Z",
+"full": "2026-12-26T16:49:52Z",
 "jobs": 325,
-"next": "2026-12-26T16:49:07Z",
+"next": "2026-12-26T17:04:52Z",
 "read": "2026-12-22T16:21:58Z"
 },
 "as/level-ai": {
@@ -1195,7 +1195,7 @@
 },
 "full": "2026-12-25T19:58:26Z",
 "jobs": 12,
-"next": "2026-12-26T16:49:20Z",
+"next": "2026-12-26T17:05:05Z",
 "read": "2026-12-23T19:42:15Z"
 },
 "as/linear": {
@@ -1205,7 +1205,7 @@
 },
 "full": "2026-12-25T23:02:10Z",
 "jobs": 30,
-"next": "2026-12-26T16:49:27Z",
+"next": "2026-12-26T17:05:12Z",
 "read": "2026-12-23T22:45:09Z"
 },
 "as/linro": {
@@ -1213,9 +1213,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/linro": "W/\"job-board:fed17616fc210bcc8b08fa2158675368dd7d53df634d1f44f6a09acd14207cab\""
 },
-"full": "2026-12-25T16:40:07Z",
+"full": "2026-12-26T16:49:34Z",
 "jobs": 4,
-"next": "2026-12-26T16:48:49Z",
+"next": "2026-12-26T17:04:34Z",
 "read": "2026-12-22T16:21:41Z"
 },
 "as/lio": {
@@ -1223,9 +1223,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/lio": "W/\"job-board:417aa432e1ec4d0f080ac0909e9f12befd3992bde9dd7a807403160455181bb8\""
 },
-"full": "2026-12-25T16:40:08Z",
+"full": "2026-12-26T16:49:37Z",
 "jobs": 38,
-"next": "2026-12-26T16:48:52Z",
+"next": "2026-12-26T17:04:37Z",
 "read": "2026-12-22T16:21:43Z"
 },
 "as/liqid-lam": {
@@ -1233,9 +1233,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/liqid-lam": "W/\"job-board:cbcd0cae1ad22ab1c315acadb04e7b4a71b009bddcc457adc6d5f700db3d9ad7\""
 },
-"full": "2026-12-25T16:40:13Z",
+"full": "2026-12-26T16:49:41Z",
 "jobs": 3,
-"next": "2026-12-26T16:48:56Z",
+"next": "2026-12-26T17:04:41Z",
 "read": "2026-12-22T16:21:47Z"
 },
 "as/liqid-lig": {
@@ -1245,7 +1245,7 @@
 },
 "full": "2026-12-25T18:27:11Z",
 "jobs": 12,
-"next": "2026-12-26T16:49:13Z",
+"next": "2026-12-26T17:04:58Z",
 "read": "2026-12-23T18:10:36Z"
 },
 "as/livekit": {
@@ -1255,7 +1255,7 @@
 },
 "full": "2026-12-25T18:27:13Z",
 "jobs": 29,
-"next": "2026-12-26T16:49:15Z",
+"next": "2026-12-26T17:05:00Z",
 "read": "2026-12-23T18:10:38Z"
 },
 "as/lovable": {
@@ -1263,9 +1263,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/lovable": "W/\"job-board:dc39935fb680df62e1a8a095d9956ab6d1bf1a07d0ce66565f7e5a800ac061ee\""
 },
-"full": "2026-12-25T16:40:19Z",
+"full": "2026-12-26T16:49:47Z",
 "jobs": 72,
-"next": "2026-12-26T16:49:02Z",
+"next": "2026-12-26T17:04:47Z",
 "read": "2026-12-22T16:21:54Z"
 },
 "as/lyceum": {
@@ -1273,9 +1273,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/lyceum": "W/\"job-board:bf43b4fcc20b1d11648f18fe536559bb972b567b0089e69105f75ca7877be35c\""
 },
-"full": "2026-12-25T16:40:05Z",
+"full": "2026-12-26T16:49:32Z",
 "jobs": 22,
-"next": "2026-12-26T16:48:47Z",
+"next": "2026-12-26T17:04:32Z",
 "read": "2026-12-22T16:21:39Z"
 },
 "as/lyzr": {
@@ -1285,7 +1285,7 @@
 },
 "full": "2026-12-26T16:04:00Z",
 "jobs": 22,
-"next": "2026-12-26T16:49:29Z",
+"next": "2026-12-26T17:05:14Z",
 "read": "2026-12-25T15:56:19Z"
 },
 "as/matter-labs": {
@@ -1295,7 +1295,7 @@
 },
 "full": "2026-12-25T18:27:13Z",
 "jobs": 3,
-"next": "2026-12-26T16:49:16Z",
+"next": "2026-12-26T17:05:01Z",
 "read": "2026-12-23T18:10:38Z"
 },
 "as/mercura": {
@@ -1303,9 +1303,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/mercura": "W/\"job-board:19cd3a1af6719956d6cbde9ac119a52c3a6d3fb9b10621fc12cad2c4a2fe9959\""
 },
-"full": "2026-12-25T16:40:09Z",
+"full": "2026-12-26T16:49:37Z",
 "jobs": 13,
-"next": "2026-12-26T16:48:52Z",
+"next": "2026-12-26T17:04:37Z",
 "read": "2026-12-22T16:21:44Z"
 },
 "as/mergemoney": {
@@ -1315,7 +1315,7 @@
 },
 "full": "2026-12-25T19:58:26Z",
 "jobs": 10,
-"next": "2026-12-26T16:49:20Z",
+"next": "2026-12-26T17:05:05Z",
 "read": "2026-12-23T19:42:15Z"
 },
 "as/mimica": {
@@ -1325,7 +1325,7 @@
 },
 "full": "2026-12-25T18:27:09Z",
 "jobs": 27,
-"next": "2026-12-26T16:49:11Z",
+"next": "2026-12-26T17:04:56Z",
 "read": "2026-12-23T18:10:34Z"
 },
 "as/mirelo": {
@@ -1333,9 +1333,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/mirelo": "W/\"job-board:6484bea8caaf7ec0bf34dab3524047e6fb3ede94614aeb286445890dc1e34c7e\""
 },
-"full": "2026-12-25T16:40:06Z",
+"full": "2026-12-26T16:49:33Z",
 "jobs": 7,
-"next": "2026-12-26T16:48:48Z",
+"next": "2026-12-26T17:04:33Z",
 "read": "2026-12-22T16:21:40Z"
 },
 "as/mistral.ai": {
@@ -1343,9 +1343,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/mistral.ai": "W/\"job-board:533f68bfc6074384762301f0a0c8599487eb9b0bf1b2d0e0450b92a9e8748143\""
 },
-"full": "2026-12-25T16:40:20Z",
+"full": "2026-12-26T16:49:47Z",
 "jobs": 289,
-"next": "2026-12-26T16:49:02Z",
+"next": "2026-12-26T17:04:47Z",
 "read": "2026-12-22T16:21:54Z"
 },
 "as/modal": {
@@ -1355,7 +1355,7 @@
 },
 "full": "2026-12-25T23:02:10Z",
 "jobs": 73,
-"next": "2026-12-26T16:49:27Z",
+"next": "2026-12-26T17:05:12Z",
 "read": "2026-12-23T22:45:09Z"
 },
 "as/moss": {
@@ -1363,9 +1363,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/moss": "W/\"job-board:69122050b80fb1226850bef728bd88fe8c5be0cc50f06dfbd7bf71fc883b7524\""
 },
-"full": "2026-12-25T16:40:01Z",
+"full": "2026-12-26T16:49:28Z",
 "jobs": 29,
-"next": "2026-12-26T16:48:43Z",
+"next": "2026-12-26T17:04:28Z",
 "read": "2026-12-22T16:21:35Z"
 },
 "as/munich-electrification": {
@@ -1373,9 +1373,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/munich-electrification": "W/\"job-board:daaa451e70e6d4a7a10ac2f20afcba218151da42e9804e76b202d9178662c97d\""
 },
-"full": "2026-12-25T16:40:15Z",
+"full": "2026-12-26T16:49:42Z",
 "jobs": 8,
-"next": "2026-12-26T16:48:57Z",
+"next": "2026-12-26T17:04:42Z",
 "read": "2026-12-22T16:21:49Z"
 },
 "as/n8n": {
@@ -1383,9 +1383,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/n8n": "W/\"job-board:7d084268ba207aa88ad15424346f3ae89d5860e97b631d6bdda3eafc29870768\""
 },
-"full": "2026-12-25T16:39:59Z",
+"full": "2026-12-26T16:49:27Z",
 "jobs": 75,
-"next": "2026-12-26T16:48:42Z",
+"next": "2026-12-26T17:04:27Z",
 "read": "2026-12-22T16:21:33Z"
 },
 "as/namespace": {
@@ -1395,7 +1395,7 @@
 },
 "full": "2026-12-25T18:27:09Z",
 "jobs": 16,
-"next": "2026-12-26T16:49:11Z",
+"next": "2026-12-26T17:04:56Z",
 "read": "2026-12-23T18:10:34Z"
 },
 "as/nelly": {
@@ -1403,9 +1403,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/nelly": "W/\"job-board:a1c16a60ca49cb805cd8279334c558b10eadae4239d61f75a5786c4dd42c8683\""
 },
-"full": "2026-12-25T16:40:14Z",
+"full": "2026-12-26T16:49:41Z",
 "jobs": 2,
-"next": "2026-12-26T16:48:56Z",
+"next": "2026-12-26T17:04:41Z",
 "read": "2026-12-22T16:21:48Z"
 },
 "as/netgear": {
@@ -1415,7 +1415,7 @@
 },
 "full": "2026-12-25T19:58:26Z",
 "jobs": 47,
-"next": "2026-12-26T16:49:21Z",
+"next": "2026-12-26T17:05:05Z",
 "read": "2026-12-23T19:42:15Z"
 },
 "as/netspend-careers-page": {
@@ -1425,7 +1425,7 @@
 },
 "full": "2026-12-25T19:58:27Z",
 "jobs": 22,
-"next": "2026-12-26T16:49:21Z",
+"next": "2026-12-26T17:05:06Z",
 "read": "2026-12-23T19:42:16Z"
 },
 "as/neura-robotics-gmbh": {
@@ -1433,9 +1433,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/neura-robotics-gmbh": "W/\"job-board:57f5b0212f33a66ec9361f0fe680c0b6def32b4ee6492be0f8a2ec5ecedd3cc7\""
 },
-"full": "2026-12-25T16:40:08Z",
+"full": "2026-12-26T16:49:35Z",
 "jobs": 452,
-"next": "2026-12-26T16:48:50Z",
+"next": "2026-12-26T17:04:35Z",
 "read": "2026-12-22T16:21:42Z"
 },
 "as/neuralconcept": {
@@ -1445,7 +1445,7 @@
 },
 "full": "2026-12-25T19:58:27Z",
 "jobs": 42,
-"next": "2026-12-26T16:49:21Z",
+"next": "2026-12-26T17:05:06Z",
 "read": "2026-12-23T19:42:16Z"
 },
 "as/nevis": {
@@ -1455,7 +1455,7 @@
 },
 "full": "2026-12-25T18:27:14Z",
 "jobs": 25,
-"next": "2026-12-26T16:49:16Z",
+"next": "2026-12-26T17:05:01Z",
 "read": "2026-12-23T18:10:39Z"
 },
 "as/nightfall-ai": {
@@ -1465,7 +1465,7 @@
 },
 "full": "2026-12-25T19:58:27Z",
 "jobs": 14,
-"next": "2026-12-26T16:49:21Z",
+"next": "2026-12-26T17:05:06Z",
 "read": "2026-12-23T19:42:16Z"
 },
 "as/nomos": {
@@ -1473,9 +1473,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/nomos": "W/\"job-board:fe67f52a02b0e258757725da18376ef9060f220af049250c4081f87ac612b8ef\""
 },
-"full": "2026-12-25T16:40:10Z",
+"full": "2026-12-26T16:49:38Z",
 "jobs": 11,
-"next": "2026-12-26T16:48:53Z",
+"next": "2026-12-26T17:04:38Z",
 "read": "2026-12-22T16:21:45Z"
 },
 "as/notion": {
@@ -1483,9 +1483,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/notion": "W/\"job-board:8da4f2a6ff655905e584e36d0ba2a83631eb5248b3b789f749b615c188b47acb\""
 },
-"full": "2026-12-25T16:40:22Z",
+"full": "2026-12-26T16:49:50Z",
 "jobs": 174,
-"next": "2026-12-26T16:49:05Z",
+"next": "2026-12-26T17:04:50Z",
 "read": "2026-12-22T16:21:57Z"
 },
 "as/oneapp": {
@@ -1495,7 +1495,7 @@
 },
 "full": "2026-12-25T19:58:27Z",
 "jobs": 29,
-"next": "2026-12-26T16:49:21Z",
+"next": "2026-12-26T17:05:06Z",
 "read": "2026-12-23T19:42:16Z"
 },
 "as/openai": {
@@ -1503,9 +1503,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/openai": "W/\"job-board:b49d57da872f7c776d830eddf5cc3c642c97e66b3374a418fb14090a696649e9\""
 },
-"full": "2026-12-25T16:40:21Z",
+"full": "2026-12-26T16:49:48Z",
 "jobs": 878,
-"next": "2026-12-26T16:49:03Z",
+"next": "2026-12-26T17:04:48Z",
 "read": "2026-12-22T16:21:55Z"
 },
 "as/opengov": {
@@ -1515,7 +1515,7 @@
 },
 "full": "2026-12-25T19:58:28Z",
 "jobs": 69,
-"next": "2026-12-26T16:49:22Z",
+"next": "2026-12-26T17:05:06Z",
 "read": "2026-12-23T19:42:16Z"
 },
 "as/orbem": {
@@ -1523,9 +1523,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/orbem": "W/\"job-board:370c70b0d0f41ace4f975b5ece759a6578fe3d59a6849df614b8279851fd4e94\""
 },
-"full": "2026-12-25T16:40:11Z",
+"full": "2026-12-26T16:49:39Z",
 "jobs": 5,
-"next": "2026-12-26T16:48:54Z",
+"next": "2026-12-26T17:04:39Z",
 "read": "2026-12-22T16:21:46Z"
 },
 "as/oscilar": {
@@ -1535,7 +1535,7 @@
 },
 "full": "2026-12-25T19:58:28Z",
 "jobs": 20,
-"next": "2026-12-26T16:49:22Z",
+"next": "2026-12-26T17:05:07Z",
 "read": "2026-12-23T19:42:17Z"
 },
 "as/outmarket": {
@@ -1545,7 +1545,7 @@
 },
 "full": "2026-12-25T19:58:28Z",
 "jobs": 19,
-"next": "2026-12-26T16:49:22Z",
+"next": "2026-12-26T17:05:07Z",
 "read": "2026-12-23T19:42:17Z"
 },
 "as/oviva": {
@@ -1553,9 +1553,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/oviva": "W/\"job-board:0d4de2465354d52b8b9b5305a4829c059056e03f701cc153e7374446df791d55\""
 },
-"full": "2026-12-25T16:40:18Z",
+"full": "2026-12-26T16:49:45Z",
 "jobs": 32,
-"next": "2026-12-26T16:49:01Z",
+"next": "2026-12-26T17:04:45Z",
 "read": "2026-12-22T16:21:52Z"
 },
 "as/owkin": {
@@ -1565,7 +1565,7 @@
 },
 "full": "2026-12-25T18:27:09Z",
 "jobs": 8,
-"next": "2026-12-26T16:49:11Z",
+"next": "2026-12-26T17:04:56Z",
 "read": "2026-12-23T18:10:34Z"
 },
 "as/pandektes": {
@@ -1575,7 +1575,7 @@
 },
 "full": "2026-12-25T18:27:09Z",
 "jobs": 5,
-"next": "2026-12-26T16:49:12Z",
+"next": "2026-12-26T17:04:56Z",
 "read": "2026-12-23T18:10:34Z"
 },
 "as/par%20technology": {
@@ -1585,7 +1585,7 @@
 },
 "full": "2026-12-25T19:58:28Z",
 "jobs": 25,
-"next": "2026-12-26T16:49:22Z",
+"next": "2026-12-26T17:05:07Z",
 "read": "2026-12-23T19:42:17Z"
 },
 "as/parspec": {
@@ -1595,7 +1595,7 @@
 },
 "full": "2026-12-25T19:58:28Z",
 "jobs": 13,
-"next": "2026-12-26T16:49:22Z",
+"next": "2026-12-26T17:05:07Z",
 "read": "2026-12-23T19:42:17Z"
 },
 "as/passionfroot": {
@@ -1603,9 +1603,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/passionfroot": "W/\"job-board:df1a1f1ea18c7e00ff9c9399da6ce126943e167d19ed1ccb9c220da76b0c29dd\""
 },
-"full": "2026-12-25T16:40:14Z",
+"full": "2026-12-26T16:49:42Z",
 "jobs": 6,
-"next": "2026-12-26T16:48:57Z",
+"next": "2026-12-26T17:04:42Z",
 "read": "2026-12-22T16:21:48Z"
 },
 "as/payrails": {
@@ -1613,9 +1613,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/payrails": "W/\"job-board:04825897c9fcfe0f50d0f6db315883751732029831e897a4411f00d6c6ccd590\""
 },
-"full": "2026-12-25T16:40:12Z",
+"full": "2026-12-26T16:49:39Z",
 "jobs": 3,
-"next": "2026-12-26T16:48:55Z",
+"next": "2026-12-26T17:04:39Z",
 "read": "2026-12-22T16:21:46Z"
 },
 "as/pennylane": {
@@ -1623,9 +1623,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/pennylane": "W/\"job-board:3a2a2955e1bbcdc6b5dc6bfaead79c9f95643049ab3a7898243ccd83f31c1c6c\""
 },
-"full": "2026-12-25T16:40:19Z",
+"full": "2026-12-26T16:49:47Z",
 "jobs": 200,
-"next": "2026-12-26T16:49:02Z",
+"next": "2026-12-26T17:04:47Z",
 "read": "2026-12-22T16:21:53Z"
 },
 "as/percona": {
@@ -1635,7 +1635,7 @@
 },
 "full": "2026-12-25T18:27:14Z",
 "jobs": 15,
-"next": "2026-12-26T16:49:16Z",
+"next": "2026-12-26T17:05:01Z",
 "read": "2026-12-23T18:10:39Z"
 },
 "as/perplexity": {
@@ -1643,9 +1643,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/perplexity": "W/\"job-board:5c192c124c5c7c304801ede075fad2966d0950fd1cda45d0b76a78da54743045\""
 },
-"full": "2026-12-25T16:40:23Z",
+"full": "2026-12-26T16:49:51Z",
 "jobs": 152,
-"next": "2026-12-26T16:49:06Z",
+"next": "2026-12-26T17:04:51Z",
 "read": "2026-12-22T16:21:58Z"
 },
 "as/phlair": {
@@ -1655,7 +1655,7 @@
 },
 "full": "2026-12-25T18:27:11Z",
 "jobs": 3,
-"next": "2026-12-26T16:49:13Z",
+"next": "2026-12-26T17:04:58Z",
 "read": "2026-12-23T18:10:37Z"
 },
 "as/plancraft": {
@@ -1663,9 +1663,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/plancraft": "W/\"job-board:ae02aa06be9efa672f28b3e340a9447b0b3dc90e6be30b3599b09f721bc65ec0\""
 },
-"full": "2026-12-25T16:40:05Z",
+"full": "2026-12-26T16:49:33Z",
 "jobs": 8,
-"next": "2026-12-26T16:48:48Z",
+"next": "2026-12-26T17:04:33Z",
 "read": "2026-12-22T16:21:40Z"
 },
 "as/plane": {
@@ -1675,7 +1675,7 @@
 },
 "full": "2026-12-25T19:58:29Z",
 "jobs": 37,
-"next": "2026-12-26T16:49:22Z",
+"next": "2026-12-26T17:05:07Z",
 "read": "2026-12-23T19:42:17Z"
 },
 "as/playson": {
@@ -1685,7 +1685,7 @@
 },
 "full": "2026-12-25T18:27:14Z",
 "jobs": 20,
-"next": "2026-12-26T16:49:16Z",
+"next": "2026-12-26T17:05:01Z",
 "read": "2026-12-23T18:10:39Z"
 },
 "as/pliant": {
@@ -1693,9 +1693,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/pliant": "W/\"job-board:c02d5b621ce9bc2909f63992fb6f394e4433aac862e89e5af1c0a38fff3a1f89\""
 },
-"full": "2026-12-25T16:40:01Z",
+"full": "2026-12-26T16:49:28Z",
 "jobs": 26,
-"next": "2026-12-26T16:48:44Z",
+"next": "2026-12-26T17:04:28Z",
 "read": "2026-12-22T16:21:35Z"
 },
 "as/polygon-labs": {
@@ -1705,7 +1705,7 @@
 },
 "full": "2026-12-25T18:27:14Z",
 "jobs": 7,
-"next": "2026-12-26T16:49:17Z",
+"next": "2026-12-26T17:05:01Z",
 "read": "2026-12-23T18:10:39Z"
 },
 "as/praxipal": {
@@ -1713,9 +1713,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/praxipal": "W/\"job-board:4426fbf2176b12ed084eb0a3514bace3024c9ac2561b824921ada87feb00d024\""
 },
-"full": "2026-12-25T16:40:14Z",
+"full": "2026-12-26T16:49:41Z",
 "jobs": 3,
-"next": "2026-12-26T16:48:57Z",
+"next": "2026-12-26T17:04:41Z",
 "read": "2026-12-22T16:21:48Z"
 },
 "as/prior-labs": {
@@ -1723,9 +1723,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/prior-labs": "W/\"job-board:070ed74b1b530f2aa2eef0789fcde6cd36b201fed91904b88b67176a639dfbc5\""
 },
-"full": "2026-12-25T16:40:04Z",
+"full": "2026-12-26T16:49:32Z",
 "jobs": 30,
-"next": "2026-12-26T16:48:47Z",
+"next": "2026-12-26T17:04:32Z",
 "read": "2026-12-22T16:21:39Z"
 },
 "as/provenirinc": {
@@ -1735,7 +1735,7 @@
 },
 "full": "2026-12-25T19:58:29Z",
 "jobs": 12,
-"next": "2026-12-26T16:49:23Z",
+"next": "2026-12-26T17:05:08Z",
 "read": "2026-12-23T19:42:18Z"
 },
 "as/proxima-fusion": {
@@ -1743,9 +1743,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/proxima-fusion": "W/\"job-board:38c3789b94872617fc0175e32c0f8830edc44d1738426c34d4988298e1bf6a60\""
 },
-"full": "2026-12-25T16:40:08Z",
+"full": "2026-12-26T16:49:35Z",
 "jobs": 57,
-"next": "2026-12-26T16:48:50Z",
+"next": "2026-12-26T17:04:35Z",
 "read": "2026-12-22T16:21:42Z"
 },
 "as/qdrant.tech": {
@@ -1753,9 +1753,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/qdrant.tech": "W/\"job-board:caf587d8bdfdcaef448cf587d0072d952d98f2dd2ed232604a29a2e94f88b58d\""
 },
-"full": "2026-12-25T16:39:59Z",
+"full": "2026-12-26T16:49:27Z",
 "jobs": 10,
-"next": "2026-12-26T16:48:42Z",
+"next": "2026-12-26T17:04:27Z",
 "read": "2026-12-22T16:21:34Z"
 },
 "as/qlub": {
@@ -1765,7 +1765,7 @@
 },
 "full": "2026-12-25T19:58:29Z",
 "jobs": 37,
-"next": "2026-12-26T16:49:23Z",
+"next": "2026-12-26T17:05:08Z",
 "read": "2026-12-23T19:42:18Z"
 },
 "as/qonto": {
@@ -1773,9 +1773,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/qonto": "W/\"job-board:cafac9d0bdd10d8ef063ca51530217669965485e8faac4d3fe9856b8ff10deb9\""
 },
-"full": "2026-12-25T16:40:19Z",
+"full": "2026-12-26T16:49:46Z",
 "jobs": 52,
-"next": "2026-12-26T16:49:02Z",
+"next": "2026-12-26T17:04:46Z",
 "read": "2026-12-22T16:21:53Z"
 },
 "as/qorelo": {
@@ -1783,9 +1783,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/qorelo": "W/\"job-board:786dc9341b6865c9090544d9bfd2b989770acd5f087f9e31e0eda3442ed417a3\""
 },
-"full": "2026-12-25T16:40:06Z",
+"full": "2026-12-26T16:49:36Z",
 "jobs": 12,
-"next": "2026-12-26T16:48:52Z",
+"next": "2026-12-26T17:04:36Z",
 "read": "2026-12-22T16:21:40Z"
 },
 "as/ramp": {
@@ -1793,9 +1793,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/ramp": "W/\"job-board:737ea64fa8131daa2346dc9b5f8eacea89985353859f9cf4520534bc992a1a29\""
 },
-"full": "2026-12-25T16:40:23Z",
+"full": "2026-12-26T16:49:51Z",
 "jobs": 178,
-"next": "2026-12-26T16:49:06Z",
+"next": "2026-12-26T17:04:51Z",
 "read": "2026-12-22T16:21:58Z"
 },
 "as/rasa": {
@@ -1803,9 +1803,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/rasa": "W/\"job-board:851966756f716c6ada9bae8c6618a8bccae35f38efca1f1e3217b8c10d1ac420\""
 },
-"full": "2026-12-25T16:40:12Z",
+"full": "2026-12-26T16:49:40Z",
 "jobs": 2,
-"next": "2026-12-26T16:48:55Z",
+"next": "2026-12-26T17:04:40Z",
 "read": "2026-12-22T16:21:46Z"
 },
 "as/re-cap": {
@@ -1813,9 +1813,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/re-cap": "W/\"job-board:1dbd7f8b251d61e07ca82bd9c492378e68a2de4cbec0934558adaadec2ef7bcc\""
 },
-"full": "2026-12-25T16:40:15Z",
+"full": "2026-12-26T16:49:43Z",
 "jobs": 3,
-"next": "2026-12-26T16:48:58Z",
+"next": "2026-12-26T17:04:43Z",
 "read": "2026-12-22T16:21:49Z"
 },
 "as/reactivemarkets": {
@@ -1825,7 +1825,7 @@
 },
 "full": "2026-12-25T19:58:29Z",
 "jobs": 4,
-"next": "2026-12-26T16:49:23Z",
+"next": "2026-12-26T17:05:08Z",
 "read": "2026-12-23T19:42:18Z"
 },
 "as/redis": {
@@ -1833,9 +1833,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/redis": "W/\"job-board:4b7a9896f8aa0ca8518e4056b8b30aae6672c40cfcc741a5f6612f24ccddbdf9\""
 },
-"full": "2026-12-25T16:40:25Z",
+"full": "2026-12-26T16:49:53Z",
 "jobs": 26,
-"next": "2026-12-26T16:49:08Z",
+"next": "2026-12-26T17:04:53Z",
 "read": "2026-12-22T16:21:59Z"
 },
 "as/refoldai": {
@@ -1845,7 +1845,7 @@
 },
 "full": "2026-12-26T16:04:00Z",
 "jobs": 14,
-"next": "2026-12-26T16:49:29Z",
+"next": "2026-12-26T17:05:14Z",
 "read": "2026-12-25T15:56:19Z"
 },
 "as/rematiq-gmbh": {
@@ -1853,9 +1853,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/rematiq-gmbh": "W/\"job-board:599d06bc761af5aed607a960131d59d66d635e3b9a801b58b002a954a33c5d02\""
 },
-"full": "2026-12-25T16:40:04Z",
+"full": "2026-12-26T16:49:32Z",
 "jobs": 24,
-"next": "2026-12-26T16:48:47Z",
+"next": "2026-12-26T17:04:32Z",
 "read": "2026-12-22T16:21:38Z"
 },
 "as/reonic": {
@@ -1863,9 +1863,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/reonic": "W/\"job-board:fc125b27297097953a26f1a24ea383561b87cdcaf18b6e24ad403b335a608d94\""
 },
-"full": "2026-12-25T16:40:03Z",
+"full": "2026-12-26T16:49:31Z",
 "jobs": 31,
-"next": "2026-12-26T16:48:46Z",
+"next": "2026-12-26T17:04:31Z",
 "read": "2026-12-22T16:21:38Z"
 },
 "as/replit": {
@@ -1873,9 +1873,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/replit": "W/\"job-board:b010ceeb2b752c79ade5574772b84d80942322f18133893e6d7cbaaa5e16f664\""
 },
-"full": "2026-12-25T16:40:24Z",
+"full": "2026-12-26T16:49:51Z",
 "jobs": 31,
-"next": "2026-12-26T16:49:06Z",
+"next": "2026-12-26T17:04:51Z",
 "read": "2026-12-22T16:21:58Z"
 },
 "as/rerun": {
@@ -1885,7 +1885,7 @@
 },
 "full": "2026-12-25T18:27:14Z",
 "jobs": 4,
-"next": "2026-12-26T16:49:17Z",
+"next": "2026-12-26T17:05:02Z",
 "read": "2026-12-23T18:10:39Z"
 },
 "as/resend": {
@@ -1895,7 +1895,7 @@
 },
 "full": "2026-12-25T18:27:15Z",
 "jobs": 15,
-"next": "2026-12-26T16:49:17Z",
+"next": "2026-12-26T17:05:02Z",
 "read": "2026-12-23T18:10:40Z"
 },
 "as/revenuecat": {
@@ -1905,7 +1905,7 @@
 },
 "full": "2026-12-25T18:27:15Z",
 "jobs": 7,
-"next": "2026-12-26T16:49:17Z",
+"next": "2026-12-26T17:05:02Z",
 "read": "2026-12-23T18:10:40Z"
 },
 "as/rhythms": {
@@ -1915,7 +1915,7 @@
 },
 "full": "2026-12-25T19:58:29Z",
 "jobs": 1,
-"next": "2026-12-26T16:49:23Z",
+"next": "2026-12-26T17:05:08Z",
 "read": "2026-12-23T19:42:18Z"
 },
 "as/rivianvw.tech": {
@@ -1923,9 +1923,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/rivianvw.tech": "W/\"job-board:3a0baed3e79c57099eb195196b971bdf859edc93d56a51ed332daa82f7ebaacd\""
 },
-"full": "2026-12-25T16:40:18Z",
+"full": "2026-12-26T16:49:46Z",
 "jobs": 163,
-"next": "2026-12-26T16:49:01Z",
+"next": "2026-12-26T17:04:46Z",
 "read": "2026-12-22T16:21:53Z"
 },
 "as/robco": {
@@ -1933,9 +1933,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/robco": "W/\"job-board:e6c4cc8954762675186e4ac7622d57b5ec856a0031f02afad272aed7fd2d920b\""
 },
-"full": "2026-12-25T16:40:09Z",
+"full": "2026-12-26T16:49:36Z",
 "jobs": 24,
-"next": "2026-12-26T16:48:51Z",
+"next": "2026-12-26T17:04:36Z",
 "read": "2026-12-22T16:21:43Z"
 },
 "as/sanity": {
@@ -1943,9 +1943,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/sanity": "W/\"job-board:b484d14a77c76e4bb08a6d7010e86bf3b285d432525aab6c179a90ed1e4bb85d\""
 },
-"full": "2026-12-25T16:40:16Z",
+"full": "2026-12-26T16:49:44Z",
 "jobs": 35,
-"next": "2026-12-26T16:48:59Z",
+"next": "2026-12-26T17:04:44Z",
 "read": "2026-12-22T16:21:51Z"
 },
 "as/sanovio": {
@@ -1955,7 +1955,7 @@
 },
 "full": "2026-12-25T19:12:39Z",
 "jobs": 7,
-"next": "2026-12-26T16:49:08Z",
+"next": "2026-12-26T17:04:53Z",
 "read": "2026-12-22T18:53:07Z"
 },
 "as/sardine": {
@@ -1965,7 +1965,7 @@
 },
 "full": "2026-12-25T19:58:29Z",
 "jobs": 36,
-"next": "2026-12-26T16:49:23Z",
+"next": "2026-12-26T17:05:08Z",
 "read": "2026-12-23T19:42:18Z"
 },
 "as/sarvam": {
@@ -1973,9 +1973,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/sarvam": "W/\"job-board:d0d3a85c049063e4c38aef1825a50c76ee5be0ab5b34d2eac48f8dd08f26d347\""
 },
-"full": "2026-12-25T16:40:25Z",
+"full": "2026-12-26T16:49:53Z",
 "jobs": 47,
-"next": "2026-12-26T16:49:08Z",
+"next": "2026-12-26T17:04:53Z",
 "read": "2026-12-22T16:22:00Z"
 },
 "as/saturnlabs": {
@@ -1985,7 +1985,7 @@
 },
 "full": "2026-12-26T16:04:01Z",
 "jobs": 4,
-"next": "2026-12-26T16:49:31Z",
+"next": "2026-12-26T17:05:15Z",
 "read": "2026-12-25T15:56:20Z"
 },
 "as/se3": {
@@ -1995,7 +1995,7 @@
 },
 "full": "2026-12-25T18:27:09Z",
 "jobs": 33,
-"next": "2026-12-26T16:49:12Z",
+"next": "2026-12-26T17:04:57Z",
 "read": "2026-12-23T18:10:34Z"
 },
 "as/searchapi": {
@@ -2005,7 +2005,7 @@
 },
 "full": "2026-12-25T18:27:10Z",
 "jobs": 16,
-"next": "2026-12-26T16:49:12Z",
+"next": "2026-12-26T17:04:57Z",
 "read": "2026-12-23T18:10:35Z"
 },
 "as/sensmore": {
@@ -2013,9 +2013,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/sensmore": "W/\"job-board:812b82b5a432106d2323d9f20b355407ebf0436420d441b0d8f41593308b962e\""
 },
-"full": "2026-12-25T16:40:06Z",
+"full": "2026-12-26T16:49:34Z",
 "jobs": 6,
-"next": "2026-12-26T16:48:49Z",
+"next": "2026-12-26T17:04:34Z",
 "read": "2026-12-22T16:21:41Z"
 },
 "as/sereact": {
@@ -2023,9 +2023,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/sereact": "W/\"job-board:7ec2bd6271a103194c2bdf5b124484831d07ae36d45d6ddd7c3c748f3831171e\""
 },
-"full": "2026-12-25T16:40:03Z",
+"full": "2026-12-26T16:49:30Z",
 "jobs": 50,
-"next": "2026-12-26T16:48:45Z",
+"next": "2026-12-26T17:04:30Z",
 "read": "2026-12-22T16:21:37Z"
 },
 "as/shield": {
@@ -2035,7 +2035,7 @@
 },
 "full": "2026-12-26T16:04:00Z",
 "jobs": 726,
-"next": "2026-12-26T16:49:29Z",
+"next": "2026-12-26T17:05:14Z",
 "read": "2026-12-25T15:56:19Z"
 },
 "as/signoz": {
@@ -2045,7 +2045,7 @@
 },
 "full": "2026-12-25T19:58:32Z",
 "jobs": 10,
-"next": "2026-12-26T16:49:26Z",
+"next": "2026-12-26T17:05:11Z",
 "read": "2026-12-23T19:42:21Z"
 },
 "as/siteminder": {
@@ -2055,7 +2055,7 @@
 },
 "full": "2026-12-25T19:58:30Z",
 "jobs": 33,
-"next": "2026-12-26T16:49:24Z",
+"next": "2026-12-26T17:05:09Z",
 "read": "2026-12-23T19:42:19Z"
 },
 "as/skylo": {
@@ -2065,7 +2065,7 @@
 },
 "full": "2026-12-25T19:58:30Z",
 "jobs": 23,
-"next": "2026-12-26T16:49:24Z",
+"next": "2026-12-26T17:05:09Z",
 "read": "2026-12-23T19:42:19Z"
 },
 "as/smallest": {
@@ -2075,7 +2075,7 @@
 },
 "full": "2026-12-25T19:58:32Z",
 "jobs": 2,
-"next": "2026-12-26T16:49:26Z",
+"next": "2026-12-26T17:05:11Z",
 "read": "2026-12-23T19:42:21Z"
 },
 "as/snowflake": {
@@ -2083,9 +2083,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/snowflake": "W/\"job-board:7c0f83c97615ea819f7964492728a7068c3f0de202ec0dd70fd8d04253fc6bdb\""
 },
-"full": "2026-12-25T16:40:21Z",
+"full": "2026-12-26T16:49:48Z",
 "jobs": 398,
-"next": "2026-12-26T16:49:03Z",
+"next": "2026-12-26T17:04:48Z",
 "read": "2026-12-22T16:21:55Z"
 },
 "as/snyk": {
@@ -2095,7 +2095,7 @@
 },
 "full": "2026-12-25T19:12:40Z",
 "jobs": 38,
-"next": "2026-12-26T16:49:09Z",
+"next": "2026-12-26T17:04:54Z",
 "read": "2026-12-22T18:53:08Z"
 },
 "as/solidgate": {
@@ -2105,7 +2105,7 @@
 },
 "full": "2026-12-25T18:27:15Z",
 "jobs": 52,
-"next": "2026-12-26T16:49:17Z",
+"next": "2026-12-26T17:05:02Z",
 "read": "2026-12-23T18:10:40Z"
 },
 "as/sophos": {
@@ -2113,9 +2113,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/sophos": "W/\"job-board:66a6a859b7b45a31128ef14dde0125205e61b8dc8d0e66c37281f611bf9fff4d\""
 },
-"full": "2026-12-25T16:40:25Z",
+"full": "2026-12-26T16:49:52Z",
 "jobs": 104,
-"next": "2026-12-26T16:49:07Z",
+"next": "2026-12-26T17:04:52Z",
 "read": "2026-12-22T16:21:59Z"
 },
 "as/sosafe": {
@@ -2123,9 +2123,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/sosafe": "W/\"job-board:b61999d860aac0c69b511b1e5f9202006946d9f04861998f14b1aeabdd832dba\""
 },
-"full": "2026-12-25T16:40:08Z",
+"full": "2026-12-26T16:49:35Z",
 "jobs": 33,
-"next": "2026-12-26T16:48:51Z",
+"next": "2026-12-26T17:04:35Z",
 "read": "2026-12-22T16:21:43Z"
 },
 "as/spaitial": {
@@ -2133,9 +2133,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/spaitial": "W/\"job-board:5fcffb81aff54fb85aa116ab9b6c6d4eaef56ef84488154aa7274751ff1749ad\""
 },
-"full": "2026-12-25T16:40:09Z",
+"full": "2026-12-26T16:49:36Z",
 "jobs": 14,
-"next": "2026-12-26T16:48:51Z",
+"next": "2026-12-26T17:04:36Z",
 "read": "2026-12-22T16:21:44Z"
 },
 "as/span": {
@@ -2145,7 +2145,7 @@
 },
 "full": "2026-12-25T19:58:30Z",
 "jobs": 35,
-"next": "2026-12-26T16:49:24Z",
+"next": "2026-12-26T17:05:09Z",
 "read": "2026-12-23T19:42:19Z"
 },
 "as/statista": {
@@ -2153,9 +2153,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/statista": "W/\"job-board:a0b589ef74d9b6c39e6a33a407bcea5df209deb2e8684073fdfcef5145939287\""
 },
-"full": "2026-12-25T16:40:02Z",
+"full": "2026-12-26T16:49:30Z",
 "jobs": 2,
-"next": "2026-12-26T16:48:45Z",
+"next": "2026-12-26T17:04:30Z",
 "read": "2026-12-22T16:21:36Z"
 },
 "as/sunday-natural": {
@@ -2165,7 +2165,7 @@
 },
 "full": "2026-12-25T18:27:11Z",
 "jobs": 18,
-"next": "2026-12-26T16:49:13Z",
+"next": "2026-12-26T17:04:58Z",
 "read": "2026-12-23T18:10:37Z"
 },
 "as/supabase": {
@@ -2173,9 +2173,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/supabase": "W/\"job-board:1722c0606761aeb4c0ece225f97312fc29ffb64b0c9aefb5d184fa54b2a3abe3\""
 },
-"full": "2026-12-25T16:40:23Z",
+"full": "2026-12-26T16:49:51Z",
 "jobs": 77,
-"next": "2026-12-26T16:49:06Z",
+"next": "2026-12-26T17:04:51Z",
 "read": "2026-12-22T16:21:57Z"
 },
 "as/superhuman%20platform%20inc": {
@@ -2185,7 +2185,7 @@
 },
 "full": "2026-12-25T18:27:10Z",
 "jobs": 69,
-"next": "2026-12-26T16:49:12Z",
+"next": "2026-12-26T17:04:57Z",
 "read": "2026-12-23T18:10:35Z"
 },
 "as/surveymonkey": {
@@ -2193,9 +2193,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/surveymonkey": "W/\"job-board:9f0c8194214952574fe000c36b9a3f945c310b4219afaa85cc5baf36ada25a6f\""
 },
-"full": "2026-12-25T16:40:25Z",
+"full": "2026-12-26T16:49:52Z",
 "jobs": 31,
-"next": "2026-12-26T16:49:07Z",
+"next": "2026-12-26T17:04:52Z",
 "read": "2026-12-22T16:21:59Z"
 },
 "as/synthesia": {
@@ -2205,7 +2205,7 @@
 },
 "full": "2026-12-25T19:12:40Z",
 "jobs": 14,
-"next": "2026-12-26T16:49:09Z",
+"next": "2026-12-26T17:04:54Z",
 "read": "2026-12-22T18:53:08Z"
 },
 "as/tacto": {
@@ -2213,9 +2213,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/tacto": "W/\"job-board:7472548c0a701672aae8d0faebda5fde569568955c40c19b08b810bccb5dbb00\""
 },
-"full": "2026-12-25T16:40:02Z",
+"full": "2026-12-26T16:49:29Z",
 "jobs": 30,
-"next": "2026-12-26T16:48:44Z",
+"next": "2026-12-26T17:04:29Z",
 "read": "2026-12-22T16:21:36Z"
 },
 "as/taktile": {
@@ -2223,9 +2223,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/taktile": "W/\"job-board:308a88634eaa71bdf14530d9d04c43eb338f51aa0110c946f2a5c41adceaf9f3\""
 },
-"full": "2026-12-25T16:40:01Z",
+"full": "2026-12-26T16:49:29Z",
 "jobs": 46,
-"next": "2026-12-26T16:48:44Z",
+"next": "2026-12-26T17:04:29Z",
 "read": "2026-12-22T16:21:36Z"
 },
 "as/tandem-health": {
@@ -2233,9 +2233,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/tandem-health": "W/\"job-board:0d118809ebf02bf634a37559ae0a87d5b0f0b0f0a9e380776430d647b55386ab\""
 },
-"full": "2026-12-25T16:40:16Z",
+"full": "2026-12-26T16:49:44Z",
 "jobs": 69,
-"next": "2026-12-26T16:48:59Z",
+"next": "2026-12-26T17:04:44Z",
 "read": "2026-12-22T16:21:50Z"
 },
 "as/taxfix.com": {
@@ -2243,9 +2243,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/taxfix.com": "W/\"job-board:a4f10ae5a284b3284de01b7e6b06e53bfa970130b944fccdcd7c3d48f3d09483\""
 },
-"full": "2026-12-25T16:40:00Z",
+"full": "2026-12-26T16:49:27Z",
 "jobs": 13,
-"next": "2026-12-26T16:48:42Z",
+"next": "2026-12-26T17:04:27Z",
 "read": "2026-12-22T16:21:34Z"
 },
 "as/tekion": {
@@ -2253,9 +2253,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/tekion": "W/\"job-board:e932c6507237e65d1f31b3a1dd5d25e62b15ac30e3704ba10ee9fc323f3fb5b3\""
 },
-"full": "2026-12-25T16:40:23Z",
+"full": "2026-12-26T16:49:50Z",
 "jobs": 45,
-"next": "2026-12-26T16:49:06Z",
+"next": "2026-12-26T17:04:50Z",
 "read": "2026-12-22T16:21:57Z"
 },
 "as/telli": {
@@ -2263,9 +2263,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/telli": "W/\"job-board:978d1c3d28649bc39abb305748d14b7d673e0c890cc3974776117133c42c9a65\""
 },
-"full": "2026-12-25T16:40:05Z",
+"full": "2026-12-26T16:49:33Z",
 "jobs": 14,
-"next": "2026-12-26T16:48:48Z",
+"next": "2026-12-26T17:04:33Z",
 "read": "2026-12-22T16:21:39Z"
 },
 "as/temporal": {
@@ -2273,9 +2273,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/temporal": "W/\"job-board:2575bf73010a2f7b8c091cfcaf2370ff0d99f030c4ceafc59b1fea4ea5384994\""
 },
-"full": "2026-12-25T16:40:23Z",
+"full": "2026-12-26T16:49:50Z",
 "jobs": 98,
-"next": "2026-12-26T16:49:05Z",
+"next": "2026-12-26T17:04:50Z",
 "read": "2026-12-22T16:21:57Z"
 },
 "as/tenex": {
@@ -2285,7 +2285,7 @@
 },
 "full": "2026-12-25T18:27:10Z",
 "jobs": 45,
-"next": "2026-12-26T16:49:12Z",
+"next": "2026-12-26T17:04:57Z",
 "read": "2026-12-23T18:10:35Z"
 },
 "as/the%20agency%20fund": {
@@ -2295,7 +2295,7 @@
 },
 "full": "2026-12-25T19:58:30Z",
 "jobs": 5,
-"next": "2026-12-26T16:49:24Z",
+"next": "2026-12-26T17:05:09Z",
 "read": "2026-12-23T19:42:19Z"
 },
 "as/the-exploration-company": {
@@ -2303,9 +2303,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/the-exploration-company": "W/\"job-board:7c041ca05cfc94aa6784bcc9f452274dc2026c9ff75d5289ed98b8b445afdcf9\""
 },
-"full": "2026-12-25T16:40:19Z",
+"full": "2026-12-26T16:49:46Z",
 "jobs": 119,
-"next": "2026-12-26T16:49:01Z",
+"next": "2026-12-26T17:04:46Z",
 "read": "2026-12-22T16:21:53Z"
 },
 "as/tilthq": {
@@ -2315,7 +2315,7 @@
 },
 "full": "2026-12-25T19:58:30Z",
 "jobs": 24,
-"next": "2026-12-26T16:49:25Z",
+"next": "2026-12-26T17:05:09Z",
 "read": "2026-12-23T19:42:19Z"
 },
 "as/tourlane": {
@@ -2323,9 +2323,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/tourlane": "W/\"job-board:7c9b17900a63d62456fe5094111d88afdcfd745440ff35d4742e89256362f8e9\""
 },
-"full": "2026-12-25T16:40:12Z",
+"full": "2026-12-26T16:49:40Z",
 "jobs": 4,
-"next": "2026-12-26T16:48:55Z",
+"next": "2026-12-26T17:04:40Z",
 "read": "2026-12-22T16:21:47Z"
 },
 "as/trawa": {
@@ -2333,9 +2333,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/trawa": "W/\"job-board:a413424d8e80c2761a0b65321861a968ad7c847562babf6bdc0fe1bda181e209\""
 },
-"full": "2026-12-25T16:40:07Z",
+"full": "2026-12-26T16:49:35Z",
 "jobs": 1,
-"next": "2026-12-26T16:48:50Z",
+"next": "2026-12-26T17:04:35Z",
 "read": "2026-12-22T16:21:42Z"
 },
 "as/trm-labs": {
@@ -2345,7 +2345,7 @@
 },
 "full": "2026-12-25T18:27:10Z",
 "jobs": 80,
-"next": "2026-12-26T16:49:13Z",
+"next": "2026-12-26T17:04:57Z",
 "read": "2026-12-23T18:10:35Z"
 },
 "as/uipath": {
@@ -2353,9 +2353,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/uipath": "W/\"job-board:e1d64be1018220e8f0aa5a4fa28c26c2fa5eb651a702013d206cbc8803341739\""
 },
-"full": "2026-12-25T16:40:21Z",
+"full": "2026-12-26T16:49:48Z",
 "jobs": 105,
-"next": "2026-12-26T16:49:03Z",
+"next": "2026-12-26T17:04:48Z",
 "read": "2026-12-22T16:21:55Z"
 },
 "as/uplane": {
@@ -2363,9 +2363,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/uplane": "W/\"job-board:4975f053321f98c0d86ecf0397ed17286a7c423c6a7a2e203ec53aecf68fa8ea\""
 },
-"full": "2026-12-25T16:40:06Z",
+"full": "2026-12-26T16:49:33Z",
 "jobs": 17,
-"next": "2026-12-26T16:48:48Z",
+"next": "2026-12-26T17:04:33Z",
 "read": "2026-12-22T16:21:40Z"
 },
 "as/uptimeai": {
@@ -2375,7 +2375,7 @@
 },
 "full": "2026-12-25T19:58:32Z",
 "jobs": 29,
-"next": "2026-12-26T16:49:27Z",
+"next": "2026-12-26T17:05:11Z",
 "read": "2026-12-23T19:42:21Z"
 },
 "as/upvest": {
@@ -2383,9 +2383,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/upvest": "W/\"job-board:9007a96126b057fca6612b2bbf75e20c4cb50ca2895a6f51ae67e0b6df2adcc4\""
 },
-"full": "2026-12-25T16:40:01Z",
+"full": "2026-12-26T16:49:29Z",
 "jobs": 26,
-"next": "2026-12-26T16:48:44Z",
+"next": "2026-12-26T17:04:29Z",
 "read": "2026-12-22T16:21:35Z"
 },
 "as/vClusterLabs": {
@@ -2393,9 +2393,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/vClusterLabs": "W/\"job-board:c3cc469c1e738d5f51e41ae8f906dec2f99d07b56c6c14a82ed7cd74baa50dbc\""
 },
-"full": "2026-12-25T16:40:18Z",
+"full": "2026-12-26T16:49:46Z",
 "jobs": 43,
-"next": "2026-12-26T16:49:01Z",
+"next": "2026-12-26T17:04:46Z",
 "read": "2026-12-22T16:21:52Z"
 },
 "as/verint": {
@@ -2405,7 +2405,7 @@
 },
 "full": "2026-12-26T16:04:02Z",
 "jobs": 43,
-"next": "2026-12-26T16:49:31Z",
+"next": "2026-12-26T17:05:16Z",
 "read": "2026-12-25T15:56:21Z"
 },
 "as/voize": {
@@ -2413,9 +2413,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/voize": "W/\"job-board:43a7020f2fd9d5bed8a392733b0a5eb833c1af1e2a2c5b0c799a19e1242ba09c\""
 },
-"full": "2026-12-25T16:40:04Z",
+"full": "2026-12-26T16:49:31Z",
 "jobs": 22,
-"next": "2026-12-26T16:48:46Z",
+"next": "2026-12-26T17:04:31Z",
 "read": "2026-12-22T16:21:38Z"
 },
 "as/vultr": {
@@ -2425,7 +2425,7 @@
 },
 "full": "2026-12-25T19:58:31Z",
 "jobs": 72,
-"next": "2026-12-26T16:49:25Z",
+"next": "2026-12-26T17:05:10Z",
 "read": "2026-12-23T19:42:20Z"
 },
 "as/vyn": {
@@ -2435,7 +2435,7 @@
 },
 "full": "2026-12-25T19:58:31Z",
 "jobs": 3,
-"next": "2026-12-26T16:49:25Z",
+"next": "2026-12-26T17:05:10Z",
 "read": "2026-12-23T19:42:20Z"
 },
 "as/wayve": {
@@ -2443,9 +2443,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/wayve": "W/\"job-board:2e8ad452ea1038a8dcabbea5440dbe7a99c8f861f9bf83c396638a866968a55d\""
 },
-"full": "2026-12-25T16:40:18Z",
+"full": "2026-12-26T16:49:45Z",
 "jobs": 136,
-"next": "2026-12-26T16:49:00Z",
+"next": "2026-12-26T17:04:45Z",
 "read": "2026-12-22T16:21:52Z"
 },
 "as/weaviate": {
@@ -2453,9 +2453,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/weaviate": "W/\"job-board:59d2202a43652a740dc6a18c096006233a8726aa819d768b60afc7ca45386fc2\""
 },
-"full": "2026-12-25T16:40:18Z",
+"full": "2026-12-26T16:49:46Z",
 "jobs": 1,
-"next": "2026-12-26T16:49:01Z",
+"next": "2026-12-26T17:04:46Z",
 "read": "2026-12-22T16:21:53Z"
 },
 "as/wisdom-ai": {
@@ -2465,7 +2465,7 @@
 },
 "full": "2026-12-25T19:58:31Z",
 "jobs": 21,
-"next": "2026-12-26T16:49:25Z",
+"next": "2026-12-26T17:05:10Z",
 "read": "2026-12-23T19:42:20Z"
 },
 "as/wonderful": {
@@ -2475,7 +2475,7 @@
 },
 "full": "2026-12-25T19:58:31Z",
 "jobs": 137,
-"next": "2026-12-26T16:49:25Z",
+"next": "2026-12-26T17:05:10Z",
 "read": "2026-12-23T19:42:20Z"
 },
 "as/writer": {
@@ -2485,7 +2485,7 @@
 },
 "full": "2026-12-25T23:02:10Z",
 "jobs": 46,
-"next": "2026-12-26T16:49:28Z",
+"next": "2026-12-26T17:05:13Z",
 "read": "2026-12-23T22:45:10Z"
 },
 "as/zapier": {
@@ -2495,7 +2495,7 @@
 },
 "full": "2026-12-25T19:58:31Z",
 "jobs": 2,
-"next": "2026-12-26T16:49:26Z",
+"next": "2026-12-26T17:05:10Z",
 "read": "2026-12-23T19:42:20Z"
 },
 "as/zauber": {
@@ -2505,7 +2505,7 @@
 },
 "full": "2026-12-25T19:12:40Z",
 "jobs": 5,
-"next": "2026-12-26T16:49:08Z",
+"next": "2026-12-26T17:04:53Z",
 "read": "2026-12-22T18:53:08Z"
 },
 "as/zeal-network": {
@@ -2515,7 +2515,7 @@
 },
 "full": "2026-12-25T18:27:11Z",
 "jobs": 22,
-"next": "2026-12-26T16:49:13Z",
+"next": "2026-12-26T17:04:58Z",
 "read": "2026-12-23T18:10:37Z"
 },
 "as/zeit-ai": {
@@ -2523,9 +2523,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/zeit-ai": "W/\"job-board:323eb46d9741fc16bb8ee666fc893b5d61031125624a942368fe5110a91b1293\""
 },
-"full": "2026-12-25T16:40:11Z",
+"full": "2026-12-26T16:49:39Z",
 "jobs": 7,
-"next": "2026-12-26T16:48:54Z",
+"next": "2026-12-26T17:04:39Z",
 "read": "2026-12-22T16:21:45Z"
 },
 "as/zenjob": {
@@ -2533,9 +2533,9 @@
 "etags": {
 "https://api.ashbyhq.com/posting-api/job-board/zenjob": "W/\"job-board:a788b1642bef2510f0724652b361b7a00477659bd190c6ee1226269b82abd176\""
 },
-"full": "2026-12-25T16:40:11Z",
+"full": "2026-12-26T16:49:39Z",
 "jobs": 5,
-"next": "2026-12-26T16:48:54Z",
+"next": "2026-12-26T17:04:39Z",
 "read": "2026-12-22T16:21:46Z"
 },
 "ef/appliedmaterials-in": {
@@ -2545,7 +2545,7 @@
 },
 "full": "2026-12-25T17:26:28Z",
 "jobs": 160,
-"next": "2026-12-26T16:47:56Z",
+"next": "2026-12-26T17:49:52Z",
 "read": "2026-12-25T16:26:45Z"
 },
 "ef/dexcom-in": {
@@ -2560,12 +2560,10 @@
 },
 "ef/eaton-in": {
 "bad": 0,
-"etags": {
-"no tag": ""
-},
-"full": "2026-12-25T16:26:17Z",
-"jobs": 178,
-"next": "2026-12-26T16:47:56Z",
+"etags": {},
+"full": "2026-12-26T16:49:52Z",
+"jobs": 176,
+"next": "2026-12-26T17:49:52Z",
 "read": "2026-12-25T16:26:17Z"
 },
 "ef/ericsson-in": {
@@ -2717,12 +2715,10 @@
 },
 "fh/ab-web": {
 "bad": 0,
-"etags": {
-"no tag": ""
-},
-"full": "2026-12-26T04:37:25Z",
-"jobs": 115,
-"next": "2026-12-26T16:47:59Z",
+"etags": {},
+"full": "2026-12-26T16:49:28Z",
+"jobs": 112,
+"next": "2026-12-26T17:49:28Z",
 "read": "2026-12-23T23:47:02Z",
 "reader": 2
 },
@@ -2841,7 +2837,7 @@
 },
 "full": "2026-12-25T19:57:50Z",
 "jobs": 33,
-"next": "2026-12-26T16:49:00Z",
+"next": "2026-12-26T17:04:45Z",
 "read": "2026-12-23T19:42:16Z"
 },
 "gh/a3c41b8b71eff8c4": {
@@ -2851,7 +2847,7 @@
 },
 "full": "2026-12-25T18:27:15Z",
 "jobs": 19,
-"next": "2026-12-26T16:49:07Z",
+"next": "2026-12-26T17:04:52Z",
 "read": "2026-12-23T18:10:43Z"
 },
 "gh/abacusinsights": {
@@ -2861,7 +2857,7 @@
 },
 "full": "2026-12-25T19:57:50Z",
 "jobs": 14,
-"next": "2026-12-26T16:49:00Z",
+"next": "2026-12-26T17:04:45Z",
 "read": "2026-12-23T19:42:14Z"
 },
 "gh/addepar1": {
@@ -2871,7 +2867,7 @@
 },
 "full": "2026-12-25T19:57:50Z",
 "jobs": 106,
-"next": "2026-12-26T16:49:00Z",
+"next": "2026-12-26T17:04:45Z",
 "read": "2026-12-23T19:42:14Z"
 },
 "gh/adjustjobs": {
@@ -2879,9 +2875,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/adjustjobs/jobs": "W/\"bba8feb2e3748f3ff66908e218ee65df\""
 },
-"full": "2026-12-25T16:40:13Z",
+"full": "2026-12-26T16:49:30Z",
 "jobs": 6,
-"next": "2026-12-26T16:48:45Z",
+"next": "2026-12-26T17:04:30Z",
 "read": "2026-12-22T16:21:47Z"
 },
 "gh/adyen": {
@@ -2889,9 +2885,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/adyen/jobs": "W/\"f2aad1e60e04c75e953bcc4d6649a7ac\""
 },
-"full": "2026-12-25T16:40:27Z",
+"full": "2026-12-26T16:49:40Z",
 "jobs": 193,
-"next": "2026-12-26T16:48:55Z",
+"next": "2026-12-26T17:04:40Z",
 "read": "2026-12-22T16:23:02Z"
 },
 "gh/affirm": {
@@ -2901,7 +2897,7 @@
 },
 "full": "2026-12-25T23:01:54Z",
 "jobs": 202,
-"next": "2026-12-26T16:49:16Z",
+"next": "2026-12-26T17:05:00Z",
 "read": "2026-12-23T22:45:09Z"
 },
 "gh/agilerobotsse": {
@@ -2909,9 +2905,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/agilerobotsse/jobs": "W/\"f8b4d9925397fe72248f59acf0219616\""
 },
-"full": "2026-12-25T16:40:18Z",
+"full": "2026-12-26T16:49:33Z",
 "jobs": 73,
-"next": "2026-12-26T16:48:48Z",
+"next": "2026-12-26T17:04:33Z",
 "read": "2026-12-22T16:22:05Z"
 },
 "gh/agoda": {
@@ -2919,9 +2915,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/agoda/jobs": "W/\"c81930eae5e987ad04d76cb00d910267\""
 },
-"full": "2026-12-25T16:40:27Z",
+"full": "2026-12-26T16:49:40Z",
 "jobs": 295,
-"next": "2026-12-26T16:48:55Z",
+"next": "2026-12-26T17:04:40Z",
 "read": "2026-12-22T16:23:03Z"
 },
 "gh/aidashinc": {
@@ -2931,7 +2927,7 @@
 },
 "full": "2026-12-25T19:57:50Z",
 "jobs": 18,
-"next": "2026-12-26T16:49:00Z",
+"next": "2026-12-26T17:04:45Z",
 "read": "2026-12-23T19:42:14Z"
 },
 "gh/airbnb": {
@@ -2939,9 +2935,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/airbnb/jobs": "W/\"a9141e26b0e99da4fd5c07a2365c3dbd\""
 },
-"full": "2026-12-25T16:40:24Z",
+"full": "2026-12-26T16:49:37Z",
 "jobs": 198,
-"next": "2026-12-26T16:48:52Z",
+"next": "2026-12-26T17:04:37Z",
 "read": "2026-12-22T16:22:41Z"
 },
 "gh/alemnafora": {
@@ -2951,7 +2947,7 @@
 },
 "full": "2026-12-25T18:26:40Z",
 "jobs": 10,
-"next": "2026-12-26T16:48:57Z",
+"next": "2026-12-26T17:04:42Z",
 "read": "2026-12-23T18:10:41Z"
 },
 "gh/algolia": {
@@ -2961,7 +2957,7 @@
 },
 "full": "2026-12-25T23:01:56Z",
 "jobs": 22,
-"next": "2026-12-26T16:49:16Z",
+"next": "2026-12-26T17:05:01Z",
 "read": "2026-12-23T22:45:10Z"
 },
 "gh/alpaca": {
@@ -2971,7 +2967,7 @@
 },
 "full": "2026-12-25T18:27:14Z",
 "jobs": 72,
-"next": "2026-12-26T16:49:06Z",
+"next": "2026-12-26T17:04:50Z",
 "read": "2026-12-23T18:10:38Z"
 },
 "gh/alphagrepsecurities": {
@@ -2981,7 +2977,7 @@
 },
 "full": "2026-12-25T19:58:09Z",
 "jobs": 14,
-"next": "2026-12-26T16:49:14Z",
+"next": "2026-12-26T17:04:59Z",
 "read": "2026-12-23T19:42:45Z"
 },
 "gh/alphasense": {
@@ -2991,7 +2987,7 @@
 },
 "full": "2026-12-25T16:55:45Z",
 "jobs": 157,
-"next": "2026-12-26T16:48:59Z",
+"next": "2026-12-26T17:04:44Z",
 "read": "2026-12-22T16:23:16Z"
 },
 "gh/alphasenseindia": {
@@ -3001,7 +2997,7 @@
 },
 "full": "2026-12-25T19:58:09Z",
 "jobs": 31,
-"next": "2026-12-26T16:49:15Z",
+"next": "2026-12-26T17:04:59Z",
 "read": "2026-12-23T19:42:46Z"
 },
 "gh/alpineeagle": {
@@ -3009,9 +3005,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/alpineeagle/jobs": "W/\"8b0aad8aca66d041e238acf72dfdfda1\""
 },
-"full": "2026-12-25T16:40:14Z",
+"full": "2026-12-26T16:49:31Z",
 "jobs": 30,
-"next": "2026-12-26T16:48:46Z",
+"next": "2026-12-26T17:04:31Z",
 "read": "2026-12-22T16:21:56Z"
 },
 "gh/anaplan": {
@@ -3019,9 +3015,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/anaplan/jobs": "W/\"991f0924993398e49d9a812223dabbfe\""
 },
-"full": "2026-12-25T16:40:25Z",
+"full": "2026-12-26T16:49:38Z",
 "jobs": 122,
-"next": "2026-12-26T16:48:53Z",
+"next": "2026-12-26T17:04:38Z",
 "read": "2026-12-22T16:22:56Z"
 },
 "gh/anthropic": {
@@ -3029,9 +3025,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs": "W/\"492e1f10f457b8ab2c46a6e7b5d83106\""
 },
-"full": "2026-12-25T16:40:23Z",
+"full": "2026-12-26T16:49:36Z",
 "jobs": 737,
-"next": "2026-12-26T16:48:51Z",
+"next": "2026-12-26T17:04:36Z",
 "read": "2026-12-22T16:22:21Z"
 },
 "gh/anydesk": {
@@ -3041,7 +3037,7 @@
 },
 "full": "2026-12-25T18:27:13Z",
 "jobs": 16,
-"next": "2026-12-26T16:49:05Z",
+"next": "2026-12-26T17:04:49Z",
 "read": "2026-12-23T18:10:37Z"
 },
 "gh/appian": {
@@ -3051,7 +3047,7 @@
 },
 "full": "2026-12-25T19:57:50Z",
 "jobs": 157,
-"next": "2026-12-26T16:49:01Z",
+"next": "2026-12-26T17:04:46Z",
 "read": "2026-12-23T19:42:14Z"
 },
 "gh/applovin": {
@@ -3061,7 +3057,7 @@
 },
 "full": "2026-12-25T19:12:45Z",
 "jobs": 34,
-"next": "2026-12-26T16:49:02Z",
+"next": "2026-12-26T17:04:47Z",
 "read": "2026-12-22T18:53:08Z"
 },
 "gh/appviewx": {
@@ -3071,7 +3067,7 @@
 },
 "full": "2026-12-25T19:57:51Z",
 "jobs": 15,
-"next": "2026-12-26T16:49:01Z",
+"next": "2026-12-26T17:04:46Z",
 "read": "2026-12-23T19:42:15Z"
 },
 "gh/arcesiumllc": {
@@ -3081,7 +3077,7 @@
 },
 "full": "2026-12-26T16:03:48Z",
 "jobs": 42,
-"next": "2026-12-26T16:49:18Z",
+"next": "2026-12-26T17:05:02Z",
 "read": "2026-12-25T15:56:19Z"
 },
 "gh/arxroboticsgmbh": {
@@ -3089,9 +3085,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/arxroboticsgmbh/jobs": "W/\"24d6dab2bad79c53cfe1601e95084374\""
 },
-"full": "2026-12-25T16:40:10Z",
+"full": "2026-12-26T16:49:28Z",
 "jobs": 44,
-"next": "2026-12-26T16:48:44Z",
+"next": "2026-12-26T17:04:28Z",
 "read": "2026-12-22T16:21:41Z"
 },
 "gh/asana": {
@@ -3099,9 +3095,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/asana/jobs": "W/\"0515d1eee4ebe62e758a510becd8e2f6\""
 },
-"full": "2026-12-25T16:40:21Z",
+"full": "2026-12-26T16:49:35Z",
 "jobs": 117,
-"next": "2026-12-26T16:48:50Z",
+"next": "2026-12-26T17:04:35Z",
 "read": "2026-12-22T16:22:13Z"
 },
 "gh/asteralabs": {
@@ -3111,7 +3107,7 @@
 },
 "full": "2026-12-25T18:27:12Z",
 "jobs": 181,
-"next": "2026-12-26T16:49:03Z",
+"next": "2026-12-26T17:04:48Z",
 "read": "2026-12-23T18:10:33Z"
 },
 "gh/atariinc": {
@@ -3121,7 +3117,7 @@
 },
 "full": "2026-12-25T19:57:51Z",
 "jobs": 13,
-"next": "2026-12-26T16:49:01Z",
+"next": "2026-12-26T17:04:46Z",
 "read": "2026-12-23T19:42:15Z"
 },
 "gh/auterion": {
@@ -3129,9 +3125,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/auterion/jobs": "W/\"33c004cc0b5702490b6ee6fdef9d6b2f\""
 },
-"full": "2026-12-25T16:40:17Z",
+"full": "2026-12-26T16:49:32Z",
 "jobs": 27,
-"next": "2026-12-26T16:48:48Z",
+"next": "2026-12-26T17:04:32Z",
 "read": "2026-12-22T16:22:00Z"
 },
 "gh/auto1group": {
@@ -3141,7 +3137,7 @@
 },
 "full": "2026-12-25T18:27:12Z",
 "jobs": 507,
-"next": "2026-12-26T16:49:03Z",
+"next": "2026-12-26T17:04:47Z",
 "read": "2026-12-23T18:10:37Z"
 },
 "gh/autoscout24": {
@@ -3149,9 +3145,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/autoscout24/jobs": "W/\"aced0a685358f59c9cca77ad7ff90569\""
 },
-"full": "2026-12-25T16:40:08Z",
+"full": "2026-12-26T16:49:28Z",
 "jobs": 38,
-"next": "2026-12-26T16:48:43Z",
+"next": "2026-12-26T17:04:28Z",
 "read": "2026-12-22T16:21:44Z"
 },
 "gh/avimedical": {
@@ -3159,9 +3155,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/avimedical/jobs": "W/\"c04abe75ebf3607e903a05c6dffd20a6\""
 },
-"full": "2026-12-25T16:40:10Z",
+"full": "2026-12-26T16:49:29Z",
 "jobs": 40,
-"next": "2026-12-26T16:48:44Z",
+"next": "2026-12-26T17:04:29Z",
 "read": "2026-12-22T16:21:42Z"
 },
 "gh/baringa": {
@@ -3171,7 +3167,7 @@
 },
 "full": "2026-12-25T18:27:14Z",
 "jobs": 98,
-"next": "2026-12-26T16:49:05Z",
+"next": "2026-12-26T17:04:50Z",
 "read": "2026-12-23T18:10:37Z"
 },
 "gh/bitpanda": {
@@ -3179,9 +3175,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/bitpanda/jobs": "W/\"2f8b3f30fadc6034f2b79c3dafd4e597\""
 },
-"full": "2026-12-25T16:40:17Z",
+"full": "2026-12-26T16:49:32Z",
 "jobs": 18,
-"next": "2026-12-26T16:48:47Z",
+"next": "2026-12-26T17:04:32Z",
 "read": "2026-12-22T16:21:57Z"
 },
 "gh/bitwarden": {
@@ -3191,7 +3187,7 @@
 },
 "full": "2026-12-25T19:57:51Z",
 "jobs": 21,
-"next": "2026-12-26T16:49:02Z",
+"next": "2026-12-26T17:04:47Z",
 "read": "2026-12-23T19:42:16Z"
 },
 "gh/blackduck": {
@@ -3201,7 +3197,7 @@
 },
 "full": "2026-12-25T19:57:51Z",
 "jobs": 48,
-"next": "2026-12-26T16:49:03Z",
+"next": "2026-12-26T17:04:48Z",
 "read": "2026-12-23T19:42:17Z"
 },
 "gh/blacklane": {
@@ -3209,9 +3205,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/blacklane/jobs": "W/\"a1b7539f65f806dee596c6d4a3f4e02b\""
 },
-"full": "2026-12-25T16:40:12Z",
+"full": "2026-12-26T16:49:29Z",
 "jobs": 6,
-"next": "2026-12-26T16:48:45Z",
+"next": "2026-12-26T17:04:29Z",
 "read": "2026-12-22T16:21:46Z"
 },
 "gh/bluevineindia": {
@@ -3221,7 +3217,7 @@
 },
 "full": "2026-12-26T16:03:48Z",
 "jobs": 9,
-"next": "2026-12-26T16:49:17Z",
+"next": "2026-12-26T17:05:02Z",
 "read": "2026-12-25T15:56:18Z"
 },
 "gh/boomilp": {
@@ -3231,7 +3227,7 @@
 },
 "full": "2026-12-26T16:03:48Z",
 "jobs": 49,
-"next": "2026-12-26T16:49:17Z",
+"next": "2026-12-26T17:05:02Z",
 "read": "2026-12-25T15:56:18Z"
 },
 "gh/braze": {
@@ -3241,7 +3237,7 @@
 },
 "full": "2026-12-25T23:01:53Z",
 "jobs": 386,
-"next": "2026-12-26T16:49:15Z",
+"next": "2026-12-26T17:05:00Z",
 "read": "2026-12-23T22:45:09Z"
 },
 "gh/bugcrowd": {
@@ -3251,7 +3247,7 @@
 },
 "full": "2026-12-25T19:57:52Z",
 "jobs": 12,
-"next": "2026-12-26T16:49:03Z",
+"next": "2026-12-26T17:04:48Z",
 "read": "2026-12-23T19:42:17Z"
 },
 "gh/buynomics": {
@@ -3259,9 +3255,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/buynomics/jobs": "W/\"41f7b60e36b5ef495cabf1d76ca2affb\""
 },
-"full": "2026-12-25T16:40:11Z",
+"full": "2026-12-26T16:49:29Z",
 "jobs": 11,
-"next": "2026-12-26T16:48:44Z",
+"next": "2026-12-26T17:04:29Z",
 "read": "2026-12-22T16:21:44Z"
 },
 "gh/bvnk": {
@@ -3271,7 +3267,7 @@
 },
 "full": "2026-12-25T18:27:14Z",
 "jobs": 39,
-"next": "2026-12-26T16:49:06Z",
+"next": "2026-12-26T17:04:51Z",
 "read": "2026-12-23T18:10:38Z"
 },
 "gh/c3iot": {
@@ -3279,9 +3275,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/c3iot/jobs": "W/\"47b886858b71f6bcb8954342d76db982\""
 },
-"full": "2026-12-25T16:40:28Z",
+"full": "2026-12-26T16:49:41Z",
 "jobs": 90,
-"next": "2026-12-26T16:48:56Z",
+"next": "2026-12-26T17:04:41Z",
 "read": "2026-12-22T16:23:09Z"
 },
 "gh/calif": {
@@ -3291,7 +3287,7 @@
 },
 "full": "2026-12-25T18:27:14Z",
 "jobs": 3,
-"next": "2026-12-26T16:49:06Z",
+"next": "2026-12-26T17:04:51Z",
 "read": "2026-12-23T18:10:38Z"
 },
 "gh/canonical": {
@@ -3299,9 +3295,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/canonical/jobs": "W/\"ba9fffc22cca3426ce1710e72495652c\""
 },
-"full": "2026-12-25T16:40:20Z",
+"full": "2026-12-26T16:49:34Z",
 "jobs": 319,
-"next": "2026-12-26T16:48:49Z",
+"next": "2026-12-26T17:04:34Z",
 "read": "2026-12-22T16:22:11Z"
 },
 "gh/capco": {
@@ -3309,9 +3305,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/capco/jobs": "W/\"f2e641a4c8a932d4e212706a742cd889\""
 },
-"full": "2026-12-25T16:40:20Z",
+"full": "2026-12-26T16:49:34Z",
 "jobs": 652,
-"next": "2026-12-26T16:48:49Z",
+"next": "2026-12-26T17:04:34Z",
 "read": "2026-12-22T16:22:43Z"
 },
 "gh/capgeminideutschlandgmbh": {
@@ -3319,9 +3315,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/capgeminideutschlandgmbh/jobs": "W/\"4b7a02c3fb5c71f95335ab8cd2b452eb\""
 },
-"full": "2026-12-25T16:40:19Z",
+"full": "2026-12-26T16:49:34Z",
 "jobs": 116,
-"next": "2026-12-26T16:48:49Z",
+"next": "2026-12-26T17:04:34Z",
 "read": "2026-12-22T16:22:04Z"
 },
 "gh/catawiki": {
@@ -3331,7 +3327,7 @@
 },
 "full": "2026-12-25T23:01:56Z",
 "jobs": 19,
-"next": "2026-12-26T16:49:16Z",
+"next": "2026-12-26T17:05:01Z",
 "read": "2026-12-23T22:45:10Z"
 },
 "gh/celonis": {
@@ -3339,9 +3335,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/celonis/jobs": "W/\"9da912154ab29e93973d4c4db81dde24\""
 },
-"full": "2026-12-25T16:40:18Z",
+"full": "2026-12-26T16:49:33Z",
 "jobs": 249,
-"next": "2026-12-26T16:48:48Z",
+"next": "2026-12-26T17:04:33Z",
 "read": "2026-12-22T16:22:12Z"
 },
 "gh/chargepoint": {
@@ -3351,7 +3347,7 @@
 },
 "full": "2026-12-25T19:57:52Z",
 "jobs": 34,
-"next": "2026-12-26T16:49:03Z",
+"next": "2026-12-26T17:04:48Z",
 "read": "2026-12-23T19:42:16Z"
 },
 "gh/charles": {
@@ -3359,9 +3355,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/charles/jobs": "W/\"84a487bbb8ec4a846f66ba4f26cd3e1a\""
 },
-"full": "2026-12-25T16:40:09Z",
+"full": "2026-12-26T16:49:28Z",
 "jobs": 3,
-"next": "2026-12-26T16:48:43Z",
+"next": "2026-12-26T17:04:28Z",
 "read": "2026-12-22T16:21:39Z"
 },
 "gh/cloudbeds": {
@@ -3371,7 +3367,7 @@
 },
 "full": "2026-12-25T18:27:14Z",
 "jobs": 59,
-"next": "2026-12-26T16:49:06Z",
+"next": "2026-12-26T17:04:51Z",
 "read": "2026-12-23T18:10:38Z"
 },
 "gh/cloudflare": {
@@ -3379,9 +3375,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/cloudflare/jobs": "W/\"0dcd7a691cf624cba00e59e94ea17739\""
 },
-"full": "2026-12-25T16:40:20Z",
+"full": "2026-12-26T16:49:34Z",
 "jobs": 542,
-"next": "2026-12-26T16:48:49Z",
+"next": "2026-12-26T17:04:34Z",
 "read": "2026-12-22T16:22:11Z"
 },
 "gh/cognite": {
@@ -3391,7 +3387,7 @@
 },
 "full": "2026-12-25T19:57:52Z",
 "jobs": 62,
-"next": "2026-12-26T16:49:04Z",
+"next": "2026-12-26T17:04:49Z",
 "read": "2026-12-23T19:42:23Z"
 },
 "gh/coherehealth": {
@@ -3401,7 +3397,7 @@
 },
 "full": "2026-12-25T19:57:52Z",
 "jobs": 58,
-"next": "2026-12-26T16:49:04Z",
+"next": "2026-12-26T17:04:49Z",
 "read": "2026-12-23T19:42:18Z"
 },
 "gh/coinbase": {
@@ -3409,9 +3405,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/coinbase/jobs": "W/\"6aa78561bc1f641100016731637a31d4\""
 },
-"full": "2026-12-25T16:40:24Z",
+"full": "2026-12-26T16:49:37Z",
 "jobs": 214,
-"next": "2026-12-26T16:48:52Z",
+"next": "2026-12-26T17:04:37Z",
 "read": "2026-12-22T16:22:38Z"
 },
 "gh/commercetools": {
@@ -3419,9 +3415,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/commercetools/jobs": "W/\"8fb5c54c7853616e4ad4059339991fd7\""
 },
-"full": "2026-12-25T16:40:07Z",
+"full": "2026-12-26T16:49:27Z",
 "jobs": 17,
-"next": "2026-12-26T16:48:43Z",
+"next": "2026-12-26T17:04:27Z",
 "read": "2026-12-22T16:21:37Z"
 },
 "gh/commvault": {
@@ -3429,9 +3425,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/commvault/jobs": "W/\"a96c6efa7e1f901595a89094bbf286ab\""
 },
-"full": "2026-12-25T16:40:24Z",
+"full": "2026-12-26T16:49:37Z",
 "jobs": 52,
-"next": "2026-12-26T16:48:53Z",
+"next": "2026-12-26T17:04:37Z",
 "read": "2026-12-22T16:22:44Z"
 },
 "gh/connectwise": {
@@ -3441,7 +3437,7 @@
 },
 "full": "2026-12-25T16:55:46Z",
 "jobs": 56,
-"next": "2026-12-26T16:49:01Z",
+"next": "2026-12-26T17:04:46Z",
 "read": "2026-12-22T16:23:28Z"
 },
 "gh/constellrgmbh": {
@@ -3449,9 +3445,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/constellrgmbh/jobs": "W/\"5be64754a20e598873791137d5379ff3\""
 },
-"full": "2026-12-25T16:40:14Z",
+"full": "2026-12-26T16:49:30Z",
 "jobs": 34,
-"next": "2026-12-26T16:48:45Z",
+"next": "2026-12-26T17:04:30Z",
 "read": "2026-12-22T16:21:48Z"
 },
 "gh/contentful": {
@@ -3459,9 +3455,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/contentful/jobs": "W/\"98601357988879a238012415210cb445\""
 },
-"full": "2026-12-25T16:40:05Z",
+"full": "2026-12-26T16:49:27Z",
 "jobs": 12,
-"next": "2026-12-26T16:48:42Z",
+"next": "2026-12-26T17:04:27Z",
 "read": "2026-12-22T16:21:35Z"
 },
 "gh/contentstack": {
@@ -3471,7 +3467,7 @@
 },
 "full": "2026-12-25T16:55:46Z",
 "jobs": 14,
-"next": "2026-12-26T16:49:01Z",
+"next": "2026-12-26T17:04:46Z",
 "read": "2026-12-22T16:23:20Z"
 },
 "gh/conviva": {
@@ -3481,7 +3477,7 @@
 },
 "full": "2026-12-25T19:57:52Z",
 "jobs": 19,
-"next": "2026-12-26T16:49:04Z",
+"next": "2026-12-26T17:04:49Z",
 "read": "2026-12-23T19:42:17Z"
 },
 "gh/cordance": {
@@ -3491,7 +3487,7 @@
 },
 "full": "2026-12-25T19:57:53Z",
 "jobs": 8,
-"next": "2026-12-26T16:49:05Z",
+"next": "2026-12-26T17:04:50Z",
 "read": "2026-12-23T19:42:19Z"
 },
 "gh/couchbaseinc": {
@@ -3501,7 +3497,7 @@
 },
 "full": "2026-12-25T19:57:53Z",
 "jobs": 22,
-"next": "2026-12-26T16:49:05Z",
+"next": "2026-12-26T17:04:50Z",
 "read": "2026-12-23T19:42:18Z"
 },
 "gh/coupang": {
@@ -3511,7 +3507,7 @@
 },
 "full": "2026-12-25T16:55:42Z",
 "jobs": 667,
-"next": "2026-12-26T16:48:55Z",
+"next": "2026-12-26T17:04:40Z",
 "read": "2026-12-22T16:23:18Z"
 },
 "gh/cresta": {
@@ -3521,7 +3517,7 @@
 },
 "full": "2026-12-25T16:55:44Z",
 "jobs": 57,
-"next": "2026-12-26T16:48:58Z",
+"next": "2026-12-26T17:04:42Z",
 "read": "2026-12-22T16:23:14Z"
 },
 "gh/crunchyroll": {
@@ -3531,7 +3527,7 @@
 },
 "full": "2026-12-26T16:03:48Z",
 "jobs": 85,
-"next": "2026-12-26T16:49:17Z",
+"next": "2026-12-26T17:05:02Z",
 "read": "2026-12-25T15:56:19Z"
 },
 "gh/currenciesdirect": {
@@ -3541,7 +3537,7 @@
 },
 "full": "2026-12-25T19:58:01Z",
 "jobs": 4,
-"next": "2026-12-26T16:49:11Z",
+"next": "2026-12-26T17:04:56Z",
 "read": "2026-12-23T19:42:34Z"
 },
 "gh/databricks": {
@@ -3549,9 +3545,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/databricks/jobs": "W/\"1c71f3d1ae7a06b5d3b8a963bafa851d\""
 },
-"full": "2026-12-25T16:40:22Z",
+"full": "2026-12-26T16:49:35Z",
 "jobs": 719,
-"next": "2026-12-26T16:48:50Z",
+"next": "2026-12-26T17:04:35Z",
 "read": "2026-12-22T16:22:40Z"
 },
 "gh/datadog": {
@@ -3559,9 +3555,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/datadog/jobs": "W/\"9e7bd93cec3f94dd199941184fcd9b70\""
 },
-"full": "2026-12-25T16:40:22Z",
+"full": "2026-12-26T16:49:36Z",
 "jobs": 375,
-"next": "2026-12-26T16:48:51Z",
+"next": "2026-12-26T17:04:36Z",
 "read": "2026-12-22T16:22:17Z"
 },
 "gh/dataiku": {
@@ -3571,7 +3567,7 @@
 },
 "full": "2026-12-25T23:01:55Z",
 "jobs": 32,
-"next": "2026-12-26T16:49:16Z",
+"next": "2026-12-26T17:05:01Z",
 "read": "2026-12-23T22:45:10Z"
 },
 "gh/deepintent": {
@@ -3581,7 +3577,7 @@
 },
 "full": "2026-12-25T19:57:53Z",
 "jobs": 39,
-"next": "2026-12-26T16:49:05Z",
+"next": "2026-12-26T17:04:50Z",
 "read": "2026-12-23T19:42:20Z"
 },
 "gh/deliveroo": {
@@ -3591,7 +3587,7 @@
 },
 "full": "2026-12-25T16:55:42Z",
 "jobs": 182,
-"next": "2026-12-26T16:48:55Z",
+"next": "2026-12-26T17:04:40Z",
 "read": "2026-12-22T16:23:11Z"
 },
 "gh/devrev": {
@@ -3601,7 +3597,7 @@
 },
 "full": "2026-12-25T19:57:53Z",
 "jobs": 2,
-"next": "2026-12-26T16:49:06Z",
+"next": "2026-12-26T17:04:51Z",
 "read": "2026-12-23T19:42:19Z"
 },
 "gh/digitalocean98": {
@@ -3609,9 +3605,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/digitalocean98/jobs": "W/\"f5e90c45f05840d869806e9c8fedefec\""
 },
-"full": "2026-12-25T16:40:25Z",
+"full": "2026-12-26T16:49:38Z",
 "jobs": 122,
-"next": "2026-12-26T16:48:53Z",
+"next": "2026-12-26T17:04:38Z",
 "read": "2026-12-22T16:23:02Z"
 },
 "gh/disco": {
@@ -3621,7 +3617,7 @@
 },
 "full": "2026-12-25T19:57:53Z",
 "jobs": 54,
-"next": "2026-12-26T16:49:06Z",
+"next": "2026-12-26T17:04:51Z",
 "read": "2026-12-23T19:42:19Z"
 },
 "gh/dkbcodefactory": {
@@ -3629,9 +3625,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/dkbcodefactory/jobs": "W/\"527a2b2d6db8c0d9d6a06397ff88aad0\""
 },
-"full": "2026-12-25T16:40:11Z",
+"full": "2026-12-26T16:49:29Z",
 "jobs": 19,
-"next": "2026-12-26T16:48:44Z",
+"next": "2026-12-26T17:04:29Z",
 "read": "2026-12-22T16:21:45Z"
 },
 "gh/doordashindia": {
@@ -3641,7 +3637,7 @@
 },
 "full": "2026-12-25T16:55:47Z",
 "jobs": 16,
-"next": "2026-12-26T16:49:02Z",
+"next": "2026-12-26T17:04:47Z",
 "read": "2026-12-22T16:23:25Z"
 },
 "gh/dropbox": {
@@ -3649,9 +3645,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/dropbox/jobs": "W/\"7053d255c460ef6861f44b611773b26f\""
 },
-"full": "2026-12-25T16:40:26Z",
+"full": "2026-12-26T16:49:39Z",
 "jobs": 82,
-"next": "2026-12-26T16:48:54Z",
+"next": "2026-12-26T17:04:39Z",
 "read": "2026-12-22T16:23:00Z"
 },
 "gh/druva": {
@@ -3659,9 +3655,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/druva/jobs": "W/\"872441045ee5c1cc88c906cebd0ae5cc\""
 },
-"full": "2026-12-25T16:40:24Z",
+"full": "2026-12-26T16:49:37Z",
 "jobs": 17,
-"next": "2026-12-26T16:48:52Z",
+"next": "2026-12-26T17:04:37Z",
 "read": "2026-12-22T16:22:47Z"
 },
 "gh/earnin": {
@@ -3671,7 +3667,7 @@
 },
 "full": "2026-12-25T19:57:53Z",
 "jobs": 31,
-"next": "2026-12-26T16:49:06Z",
+"next": "2026-12-26T17:04:51Z",
 "read": "2026-12-23T19:42:24Z"
 },
 "gh/echodynecorp": {
@@ -3681,7 +3677,7 @@
 },
 "full": "2026-12-25T19:57:54Z",
 "jobs": 73,
-"next": "2026-12-26T16:49:06Z",
+"next": "2026-12-26T17:04:51Z",
 "read": "2026-12-23T19:42:20Z"
 },
 "gh/elastic": {
@@ -3689,9 +3685,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/elastic/jobs": "W/\"e09ba57878987ddce4ba08ef4f65ac08\""
 },
-"full": "2026-12-25T16:40:23Z",
+"full": "2026-12-26T16:49:36Z",
 "jobs": 316,
-"next": "2026-12-26T16:48:51Z",
+"next": "2026-12-26T17:04:36Z",
 "read": "2026-12-22T16:22:26Z"
 },
 "gh/energyexemplarllc": {
@@ -3701,7 +3697,7 @@
 },
 "full": "2026-12-25T19:57:54Z",
 "jobs": 43,
-"next": "2026-12-26T16:49:07Z",
+"next": "2026-12-26T17:04:52Z",
 "read": "2026-12-23T19:42:21Z"
 },
 "gh/epicgames": {
@@ -3711,7 +3707,7 @@
 },
 "full": "2026-12-25T23:01:58Z",
 "jobs": 105,
-"next": "2026-12-26T16:49:16Z",
+"next": "2026-12-26T17:05:01Z",
 "read": "2026-12-23T22:45:10Z"
 },
 "gh/epickids": {
@@ -3721,7 +3717,7 @@
 },
 "full": "2026-12-25T19:57:54Z",
 "jobs": 7,
-"next": "2026-12-26T16:49:07Z",
+"next": "2026-12-26T17:04:52Z",
 "read": "2026-12-23T19:42:21Z"
 },
 "gh/episodesix": {
@@ -3731,7 +3727,7 @@
 },
 "full": "2026-12-25T19:57:54Z",
 "jobs": 19,
-"next": "2026-12-26T16:49:07Z",
+"next": "2026-12-26T17:04:52Z",
 "read": "2026-12-23T19:42:21Z"
 },
 "gh/ethoslife": {
@@ -3741,7 +3737,7 @@
 },
 "full": "2026-12-25T19:57:54Z",
 "jobs": 75,
-"next": "2026-12-26T16:49:07Z",
+"next": "2026-12-26T17:04:52Z",
 "read": "2026-12-23T19:42:25Z"
 },
 "gh/falconx": {
@@ -3751,7 +3747,7 @@
 },
 "full": "2026-12-25T19:57:55Z",
 "jobs": 17,
-"next": "2026-12-26T16:49:07Z",
+"next": "2026-12-26T17:04:52Z",
 "read": "2026-12-23T19:42:23Z"
 },
 "gh/fanaticscommerce": {
@@ -3761,7 +3757,7 @@
 },
 "full": "2026-12-25T19:57:55Z",
 "jobs": 206,
-"next": "2026-12-26T16:49:08Z",
+"next": "2026-12-26T17:04:52Z",
 "read": "2026-12-23T19:42:22Z"
 },
 "gh/figma": {
@@ -3769,9 +3765,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/figma/jobs": "W/\"835e35d93edcb7b1c312ef6ed6b22076\""
 },
-"full": "2026-12-25T16:40:21Z",
+"full": "2026-12-26T16:49:35Z",
 "jobs": 152,
-"next": "2026-12-26T16:48:50Z",
+"next": "2026-12-26T17:04:35Z",
 "read": "2026-12-22T16:22:13Z"
 },
 "gh/finanzcheck": {
@@ -3779,9 +3775,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/finanzcheck/jobs": "W/\"4d6aa683cafed6649560a0237b0c7583\""
 },
-"full": "2026-12-25T16:40:14Z",
+"full": "2026-12-26T16:49:31Z",
 "jobs": 25,
-"next": "2026-12-26T16:48:46Z",
+"next": "2026-12-26T17:04:31Z",
 "read": "2026-12-22T16:21:50Z"
 },
 "gh/firy": {
@@ -3791,7 +3787,7 @@
 },
 "full": "2026-12-25T19:57:55Z",
 "jobs": 18,
-"next": "2026-12-26T16:49:08Z",
+"next": "2026-12-26T17:04:52Z",
 "read": "2026-12-23T19:42:23Z"
 },
 "gh/five9": {
@@ -3801,7 +3797,7 @@
 },
 "full": "2026-12-25T19:57:55Z",
 "jobs": 96,
-"next": "2026-12-26T16:49:08Z",
+"next": "2026-12-26T17:04:53Z",
 "read": "2026-12-23T19:42:26Z"
 },
 "gh/fivetran": {
@@ -3811,7 +3807,7 @@
 },
 "full": "2026-12-25T16:55:45Z",
 "jobs": 170,
-"next": "2026-12-26T16:48:59Z",
+"next": "2026-12-26T17:04:44Z",
 "read": "2026-12-22T16:23:18Z"
 },
 "gh/flix": {
@@ -3819,9 +3815,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/flix/jobs": "W/\"db4259699691a34b2b7d86397fd10115\""
 },
-"full": "2026-12-25T16:40:18Z",
+"full": "2026-12-26T16:49:33Z",
 "jobs": 166,
-"next": "2026-12-26T16:48:48Z",
+"next": "2026-12-26T17:04:33Z",
 "read": "2026-12-22T16:22:04Z"
 },
 "gh/flowtraders": {
@@ -3831,7 +3827,7 @@
 },
 "full": "2026-12-25T23:01:59Z",
 "jobs": 42,
-"next": "2026-12-26T16:49:17Z",
+"next": "2026-12-26T17:05:01Z",
 "read": "2026-12-23T22:45:10Z"
 },
 "gh/freenow": {
@@ -3839,9 +3835,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/freenow/jobs": "W/\"09aefc0c2d96e9c065aab057f04eaa35\""
 },
-"full": "2026-12-25T16:40:12Z",
+"full": "2026-12-26T16:49:29Z",
 "jobs": 0,
-"next": "2026-12-26T16:48:44Z",
+"next": "2026-12-26T17:04:29Z",
 "read": "2026-12-22T16:21:45Z"
 },
 "gh/gersonlehrmangroup": {
@@ -3851,7 +3847,7 @@
 },
 "full": "2026-12-25T19:57:56Z",
 "jobs": 109,
-"next": "2026-12-26T16:49:08Z",
+"next": "2026-12-26T17:04:53Z",
 "read": "2026-12-23T19:42:26Z"
 },
 "gh/gitlab": {
@@ -3859,9 +3855,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/gitlab/jobs": "W/\"57aaf00bc4c3bdebb2884052670b985b\""
 },
-"full": "2026-12-25T16:40:23Z",
+"full": "2026-12-26T16:49:36Z",
 "jobs": 246,
-"next": "2026-12-26T16:48:51Z",
+"next": "2026-12-26T17:04:36Z",
 "read": "2026-12-22T16:22:42Z"
 },
 "gh/glance": {
@@ -3871,7 +3867,7 @@
 },
 "full": "2026-12-25T19:57:56Z",
 "jobs": 24,
-"next": "2026-12-26T16:49:08Z",
+"next": "2026-12-26T17:04:53Z",
 "read": "2026-12-23T19:42:24Z"
 },
 "gh/gleanwork": {
@@ -3879,9 +3875,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/gleanwork/jobs": "W/\"fa077a7693d4cf3cb42f8c9ce3c1cc2c\""
 },
-"full": "2026-12-25T16:40:29Z",
+"full": "2026-12-26T16:49:42Z",
 "jobs": 111,
-"next": "2026-12-26T16:48:57Z",
+"next": "2026-12-26T17:04:42Z",
 "read": "2026-12-22T16:23:11Z"
 },
 "gh/globalhealthcareexchangeinc": {
@@ -3891,7 +3887,7 @@
 },
 "full": "2026-12-25T19:57:55Z",
 "jobs": 28,
-"next": "2026-12-26T16:49:08Z",
+"next": "2026-12-26T17:04:53Z",
 "read": "2026-12-23T19:42:24Z"
 },
 "gh/globalli": {
@@ -3901,7 +3897,7 @@
 },
 "full": "2026-12-25T19:57:56Z",
 "jobs": 16,
-"next": "2026-12-26T16:49:08Z",
+"next": "2026-12-26T17:04:53Z",
 "read": "2026-12-23T19:42:25Z"
 },
 "gh/godaddy": {
@@ -3911,7 +3907,7 @@
 },
 "full": "2026-12-25T19:57:56Z",
 "jobs": 18,
-"next": "2026-12-26T16:49:08Z",
+"next": "2026-12-26T17:04:53Z",
 "read": "2026-12-23T19:42:26Z"
 },
 "gh/gomotive": {
@@ -3921,7 +3917,7 @@
 },
 "full": "2026-12-25T16:55:45Z",
 "jobs": 186,
-"next": "2026-12-26T16:49:00Z",
+"next": "2026-12-26T17:04:45Z",
 "read": "2026-12-22T16:23:20Z"
 },
 "gh/gostudent": {
@@ -3929,9 +3925,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/gostudent/jobs": "W/\"2a46c2edaeda248bb7673b7df35cd5d0\""
 },
-"full": "2026-12-25T16:40:17Z",
+"full": "2026-12-26T16:49:32Z",
 "jobs": 22,
-"next": "2026-12-26T16:48:47Z",
+"next": "2026-12-26T17:04:32Z",
 "read": "2026-12-22T16:21:57Z"
 },
 "gh/grafanalabs": {
@@ -3939,9 +3935,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/grafanalabs/jobs": "W/\"09b7aff190589a26328448e4d70f3f8e\""
 },
-"full": "2026-12-25T16:40:20Z",
+"full": "2026-12-26T16:49:34Z",
 "jobs": 97,
-"next": "2026-12-26T16:48:50Z",
+"next": "2026-12-26T17:04:34Z",
 "read": "2026-12-22T16:22:14Z"
 },
 "gh/graphcore": {
@@ -3951,7 +3947,7 @@
 },
 "full": "2026-12-25T23:01:54Z",
 "jobs": 135,
-"next": "2026-12-26T16:49:16Z",
+"next": "2026-12-26T17:05:01Z",
 "read": "2026-12-23T22:45:10Z"
 },
 "gh/grover": {
@@ -3959,9 +3955,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/grover/jobs": "W/\"d379a845a450ccf6441f7c1de98c9aed\""
 },
-"full": "2026-12-25T16:40:13Z",
+"full": "2026-12-26T16:49:30Z",
 "jobs": 6,
-"next": "2026-12-26T16:48:45Z",
+"next": "2026-12-26T17:04:30Z",
 "read": "2026-12-22T16:21:46Z"
 },
 "gh/groww": {
@@ -3971,7 +3967,7 @@
 },
 "full": "2026-12-25T16:55:46Z",
 "jobs": 8,
-"next": "2026-12-26T16:49:02Z",
+"next": "2026-12-26T17:04:47Z",
 "read": "2026-12-22T16:23:21Z"
 },
 "gh/hackerrank": {
@@ -3979,9 +3975,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/hackerrank/jobs": "W/\"b52f3a4a87aa54a249bdf51965747483\""
 },
-"full": "2026-12-25T16:40:26Z",
+"full": "2026-12-26T16:49:39Z",
 "jobs": 30,
-"next": "2026-12-26T16:48:54Z",
+"next": "2026-12-26T17:04:39Z",
 "read": "2026-12-22T16:22:59Z"
 },
 "gh/harnessinc": {
@@ -3989,9 +3985,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/harnessinc/jobs": "W/\"4014ca9618aa3b55aa7be131460eaf9e\""
 },
-"full": "2026-12-25T16:40:25Z",
+"full": "2026-12-26T16:49:38Z",
 "jobs": 60,
-"next": "2026-12-26T16:48:53Z",
+"next": "2026-12-26T17:04:38Z",
 "read": "2026-12-22T16:22:55Z"
 },
 "gh/hellofresh": {
@@ -3999,9 +3995,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/hellofresh/jobs": "W/\"551dc188f4b9c28d61bda051d3124f96\""
 },
-"full": "2026-12-25T16:40:18Z",
+"full": "2026-12-26T16:49:33Z",
 "jobs": 331,
-"next": "2026-12-26T16:48:48Z",
+"next": "2026-12-26T17:04:33Z",
 "read": "2026-12-22T16:21:59Z"
 },
 "gh/helsing": {
@@ -4009,9 +4005,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/helsing/jobs": "W/\"ba6661e10e67a21b1d2967cd27b70882\""
 },
-"full": "2026-12-25T16:40:02Z",
+"full": "2026-12-26T16:49:26Z",
 "jobs": 153,
-"next": "2026-12-26T16:48:41Z",
+"next": "2026-12-26T17:04:26Z",
 "read": "2026-12-22T16:21:43Z"
 },
 "gh/hginsights": {
@@ -4021,7 +4017,7 @@
 },
 "full": "2026-12-25T19:57:56Z",
 "jobs": 14,
-"next": "2026-12-26T16:49:09Z",
+"next": "2026-12-26T17:04:53Z",
 "read": "2026-12-23T19:42:28Z"
 },
 "gh/highradius": {
@@ -4029,9 +4025,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/highradius/jobs": "W/\"62ed76d9b479260c6debb57349b94f94\""
 },
-"full": "2026-12-25T16:40:25Z",
+"full": "2026-12-26T16:49:38Z",
 "jobs": 61,
-"next": "2026-12-26T16:48:54Z",
+"next": "2026-12-26T17:04:38Z",
 "read": "2026-12-22T16:22:56Z"
 },
 "gh/hops": {
@@ -4041,7 +4037,7 @@
 },
 "full": "2026-12-25T18:27:14Z",
 "jobs": 3,
-"next": "2026-12-26T16:49:07Z",
+"next": "2026-12-26T17:04:51Z",
 "read": "2026-12-23T18:10:38Z"
 },
 "gh/hubspotjobs": {
@@ -4051,7 +4047,7 @@
 },
 "full": "2026-12-25T16:55:45Z",
 "jobs": 33,
-"next": "2026-12-26T16:49:01Z",
+"next": "2026-12-26T17:04:45Z",
 "read": "2026-12-22T16:23:19Z"
 },
 "gh/idnow": {
@@ -4059,9 +4055,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/idnow/jobs": "W/\"8b1f86269a0ed2c0ef4ab1c23a498231\""
 },
-"full": "2026-12-25T16:40:06Z",
+"full": "2026-12-26T16:49:27Z",
 "jobs": 9,
-"next": "2026-12-26T16:48:42Z",
+"next": "2026-12-26T17:04:27Z",
 "read": "2026-12-22T16:21:35Z"
 },
 "gh/imc": {
@@ -4069,9 +4065,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/imc/jobs": "W/\"cb5785963e931340796cc15a6772737c\""
 },
-"full": "2026-12-25T16:40:28Z",
+"full": "2026-12-26T16:49:40Z",
 "jobs": 141,
-"next": "2026-12-26T16:48:56Z",
+"next": "2026-12-26T17:04:40Z",
 "read": "2026-12-22T16:23:07Z"
 },
 "gh/inceptive": {
@@ -4079,9 +4075,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/inceptive/jobs": "W/\"c7e4401bd77b262df0a7d72051c7dfae\""
 },
-"full": "2026-12-25T16:40:17Z",
+"full": "2026-12-26T16:49:32Z",
 "jobs": 8,
-"next": "2026-12-26T16:48:47Z",
+"next": "2026-12-26T17:04:32Z",
 "read": "2026-12-22T16:21:56Z"
 },
 "gh/indiesemiconductor": {
@@ -4091,7 +4087,7 @@
 },
 "full": "2026-12-25T18:27:12Z",
 "jobs": 25,
-"next": "2026-12-26T16:49:03Z",
+"next": "2026-12-26T17:04:48Z",
 "read": "2026-12-23T18:10:34Z"
 },
 "gh/inmobi": {
@@ -4101,7 +4097,7 @@
 },
 "full": "2026-12-25T16:55:46Z",
 "jobs": 55,
-"next": "2026-12-26T16:49:02Z",
+"next": "2026-12-26T17:04:47Z",
 "read": "2026-12-22T16:23:23Z"
 },
 "gh/instead": {
@@ -4111,7 +4107,7 @@
 },
 "full": "2026-12-25T19:57:57Z",
 "jobs": 15,
-"next": "2026-12-26T16:49:09Z",
+"next": "2026-12-26T17:04:54Z",
 "read": "2026-12-23T19:42:26Z"
 },
 "gh/insurityindia": {
@@ -4121,7 +4117,7 @@
 },
 "full": "2026-12-25T19:58:10Z",
 "jobs": 29,
-"next": "2026-12-26T16:49:15Z",
+"next": "2026-12-26T17:05:00Z",
 "read": "2026-12-23T19:42:45Z"
 },
 "gh/intercom": {
@@ -4129,9 +4125,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/intercom/jobs": "W/\"bce4020fb6dbe07d6f576662bad62dc8\""
 },
-"full": "2026-12-25T16:40:21Z",
+"full": "2026-12-26T16:49:35Z",
 "jobs": 168,
-"next": "2026-12-26T16:48:50Z",
+"next": "2026-12-26T17:04:35Z",
 "read": "2026-12-22T16:22:10Z"
 },
 "gh/ionos": {
@@ -4139,9 +4135,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/ionos/jobs": "W/\"a49afe2ac90098e74d0344e2cfa782ee\""
 },
-"full": "2026-12-25T16:40:18Z",
+"full": "2026-12-26T16:49:33Z",
 "jobs": 36,
-"next": "2026-12-26T16:48:48Z",
+"next": "2026-12-26T17:04:33Z",
 "read": "2026-12-22T16:22:01Z"
 },
 "gh/ionos2": {
@@ -4149,9 +4145,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/ionos2/jobs": "W/\"df5b5b42e460b7c96d12d1b49618b1ca\""
 },
-"full": "2026-12-25T16:40:19Z",
+"full": "2026-12-26T16:49:33Z",
 "jobs": 58,
-"next": "2026-12-26T16:48:49Z",
+"next": "2026-12-26T17:04:33Z",
 "read": "2026-12-22T16:22:01Z"
 },
 "gh/isaraerospace": {
@@ -4159,9 +4155,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/isaraerospace/jobs": "W/\"c0afa6c22f4d1a65a5812f35cbb0d8ad\""
 },
-"full": "2026-12-25T16:40:03Z",
+"full": "2026-12-26T16:49:26Z",
 "jobs": 183,
-"next": "2026-12-26T16:48:42Z",
+"next": "2026-12-26T17:04:26Z",
 "read": "2026-12-22T16:21:48Z"
 },
 "gh/isomorphiclabs": {
@@ -4171,7 +4167,7 @@
 },
 "full": "2026-12-25T23:01:53Z",
 "jobs": 41,
-"next": "2026-12-26T16:49:15Z",
+"next": "2026-12-26T17:05:00Z",
 "read": "2026-12-23T22:45:09Z"
 },
 "gh/ivalua": {
@@ -4181,7 +4177,7 @@
 },
 "full": "2026-12-25T19:57:57Z",
 "jobs": 28,
-"next": "2026-12-26T16:49:09Z",
+"next": "2026-12-26T17:04:54Z",
 "read": "2026-12-23T19:42:26Z"
 },
 "gh/janestreet": {
@@ -4191,7 +4187,7 @@
 },
 "full": "2026-12-25T23:01:57Z",
 "jobs": 212,
-"next": "2026-12-26T16:49:16Z",
+"next": "2026-12-26T17:05:01Z",
 "read": "2026-12-23T22:45:10Z"
 },
 "gh/jetbrains": {
@@ -4199,9 +4195,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/jetbrains/jobs": "W/\"759dc484d5ccc54e807baf836d13abf5\""
 },
-"full": "2026-12-25T16:40:20Z",
+"full": "2026-12-26T16:49:34Z",
 "jobs": 6,
-"next": "2026-12-26T16:48:49Z",
+"next": "2026-12-26T17:04:34Z",
 "read": "2026-12-22T16:22:03Z"
 },
 "gh/jfrog": {
@@ -4211,7 +4207,7 @@
 },
 "full": "2026-12-25T16:55:43Z",
 "jobs": 85,
-"next": "2026-12-26T16:48:56Z",
+"next": "2026-12-26T17:04:41Z",
 "read": "2026-12-22T16:23:14Z"
 },
 "gh/jumptrading": {
@@ -4219,9 +4215,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/jumptrading/jobs": "W/\"5413ad7c8efaddfcf3710d3a33d16be4\""
 },
-"full": "2026-12-25T16:40:27Z",
+"full": "2026-12-26T16:49:40Z",
 "jobs": 57,
-"next": "2026-12-26T16:48:55Z",
+"next": "2026-12-26T17:04:40Z",
 "read": "2026-12-22T16:23:04Z"
 },
 "gh/jwp": {
@@ -4231,7 +4227,7 @@
 },
 "full": "2026-12-25T18:26:39Z",
 "jobs": 3,
-"next": "2026-12-26T16:48:57Z",
+"next": "2026-12-26T17:04:42Z",
 "read": "2026-12-23T18:10:39Z"
 },
 "gh/kadmos3": {
@@ -4239,9 +4235,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/kadmos3/jobs": "W/\"27465cf2dafee569bf13d8b5814cc618\""
 },
-"full": "2026-12-25T16:40:15Z",
+"full": "2026-12-26T16:49:31Z",
 "jobs": 2,
-"next": "2026-12-26T16:48:46Z",
+"next": "2026-12-26T17:04:31Z",
 "read": "2026-12-22T16:21:52Z"
 },
 "gh/karat": {
@@ -4251,7 +4247,7 @@
 },
 "full": "2026-12-25T19:57:57Z",
 "jobs": 10,
-"next": "2026-12-26T16:49:09Z",
+"next": "2026-12-26T17:04:54Z",
 "read": "2026-12-23T19:42:27Z"
 },
 "gh/karya": {
@@ -4261,7 +4257,7 @@
 },
 "full": "2026-12-25T19:58:10Z",
 "jobs": 35,
-"next": "2026-12-26T16:49:15Z",
+"next": "2026-12-26T17:05:00Z",
 "read": "2026-12-23T19:42:45Z"
 },
 "gh/kaseya": {
@@ -4271,7 +4267,7 @@
 },
 "full": "2026-12-25T19:57:58Z",
 "jobs": 69,
-"next": "2026-12-26T16:49:09Z",
+"next": "2026-12-26T17:04:54Z",
 "read": "2026-12-23T19:42:32Z"
 },
 "gh/keensoftwarehouseas": {
@@ -4281,7 +4277,7 @@
 },
 "full": "2026-12-25T18:26:39Z",
 "jobs": 2,
-"next": "2026-12-26T16:48:57Z",
+"next": "2026-12-26T17:04:42Z",
 "read": "2026-12-23T18:10:39Z"
 },
 "gh/keyfactorinc": {
@@ -4291,7 +4287,7 @@
 },
 "full": "2026-12-25T18:27:12Z",
 "jobs": 32,
-"next": "2026-12-26T16:49:03Z",
+"next": "2026-12-26T17:04:48Z",
 "read": "2026-12-23T18:10:34Z"
 },
 "gh/kinexon": {
@@ -4301,7 +4297,7 @@
 },
 "full": "2026-12-25T19:12:45Z",
 "jobs": 33,
-"next": "2026-12-26T16:49:01Z",
+"next": "2026-12-26T17:04:46Z",
 "read": "2026-12-22T18:53:08Z"
 },
 "gh/klaviyo": {
@@ -4309,9 +4305,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/klaviyo/jobs": "W/\"89ad957ce77a10acc7de57201a768e7c\""
 },
-"full": "2026-12-25T16:40:21Z",
+"full": "2026-12-26T16:49:35Z",
 "jobs": 113,
-"next": "2026-12-26T16:48:50Z",
+"next": "2026-12-26T17:04:35Z",
 "read": "2026-12-22T16:22:15Z"
 },
 "gh/knowbe4": {
@@ -4321,7 +4317,7 @@
 },
 "full": "2026-12-25T19:57:58Z",
 "jobs": 71,
-"next": "2026-12-26T16:49:09Z",
+"next": "2026-12-26T17:04:54Z",
 "read": "2026-12-23T19:42:28Z"
 },
 "gh/konovo": {
@@ -4331,7 +4327,7 @@
 },
 "full": "2026-12-25T19:57:58Z",
 "jobs": 26,
-"next": "2026-12-26T16:49:09Z",
+"next": "2026-12-26T17:04:54Z",
 "read": "2026-12-23T19:42:28Z"
 },
 "gh/konux": {
@@ -4339,9 +4335,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/konux/jobs": "W/\"8a914e5e98a96ccd2da52f0f5a765126\""
 },
-"full": "2026-12-25T16:40:13Z",
+"full": "2026-12-26T16:49:30Z",
 "jobs": 2,
-"next": "2026-12-26T16:48:45Z",
+"next": "2026-12-26T17:04:30Z",
 "read": "2026-12-22T16:21:47Z"
 },
 "gh/kswh": {
@@ -4351,7 +4347,7 @@
 },
 "full": "2026-12-25T18:26:39Z",
 "jobs": 2,
-"next": "2026-12-26T16:48:57Z",
+"next": "2026-12-26T17:04:42Z",
 "read": "2026-12-23T18:10:40Z"
 },
 "gh/legion": {
@@ -4361,7 +4357,7 @@
 },
 "full": "2026-12-25T19:57:58Z",
 "jobs": 22,
-"next": "2026-12-26T16:49:09Z",
+"next": "2026-12-26T17:04:54Z",
 "read": "2026-12-23T19:42:30Z"
 },
 "gh/logicmonitor": {
@@ -4371,7 +4367,7 @@
 },
 "full": "2026-12-25T19:57:58Z",
 "jobs": 35,
-"next": "2026-12-26T16:49:10Z",
+"next": "2026-12-26T17:04:54Z",
 "read": "2026-12-23T19:42:29Z"
 },
 "gh/lookout": {
@@ -4381,7 +4377,7 @@
 },
 "full": "2026-12-26T16:03:48Z",
 "jobs": 1,
-"next": "2026-12-26T16:49:18Z",
+"next": "2026-12-26T17:05:03Z",
 "read": "2026-12-25T15:56:19Z"
 },
 "gh/lyft": {
@@ -4391,7 +4387,7 @@
 },
 "full": "2026-12-25T18:27:13Z",
 "jobs": 154,
-"next": "2026-12-26T16:49:03Z",
+"next": "2026-12-26T17:04:48Z",
 "read": "2026-12-23T18:10:34Z"
 },
 "gh/machinify-india": {
@@ -4401,7 +4397,7 @@
 },
 "full": "2026-12-26T16:03:47Z",
 "jobs": 11,
-"next": "2026-12-26T16:49:17Z",
+"next": "2026-12-26T17:05:02Z",
 "read": "2026-12-25T15:56:19Z"
 },
 "gh/marvelfusion": {
@@ -4409,9 +4405,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/marvelfusion/jobs": "W/\"1c581cded7467e63aa14ffed3ea97ed7\""
 },
-"full": "2026-12-25T16:40:11Z",
+"full": "2026-12-26T16:49:29Z",
 "jobs": 20,
-"next": "2026-12-26T16:48:44Z",
+"next": "2026-12-26T17:04:29Z",
 "read": "2026-12-22T16:21:44Z"
 },
 "gh/mitratech": {
@@ -4421,7 +4417,7 @@
 },
 "full": "2026-12-25T19:57:58Z",
 "jobs": 21,
-"next": "2026-12-26T16:49:10Z",
+"next": "2026-12-26T17:04:55Z",
 "read": "2026-12-23T19:42:31Z"
 },
 "gh/moia": {
@@ -4431,7 +4427,7 @@
 },
 "full": "2026-12-25T23:02:00Z",
 "jobs": 2,
-"next": "2026-12-26T16:49:17Z",
+"next": "2026-12-26T17:05:02Z",
 "read": "2026-12-23T22:45:11Z"
 },
 "gh/mongodb": {
@@ -4439,9 +4435,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/mongodb/jobs": "W/\"d5c171b760c386607e14d253a8867ebd\""
 },
-"full": "2026-12-25T16:40:22Z",
+"full": "2026-12-26T16:49:35Z",
 "jobs": 441,
-"next": "2026-12-26T16:48:51Z",
+"next": "2026-12-26T17:04:35Z",
 "read": "2026-12-22T16:22:51Z"
 },
 "gh/monzo": {
@@ -4451,7 +4447,7 @@
 },
 "full": "2026-12-25T23:01:54Z",
 "jobs": 63,
-"next": "2026-12-26T16:49:16Z",
+"next": "2026-12-26T17:05:01Z",
 "read": "2026-12-23T22:45:09Z"
 },
 "gh/moonfare": {
@@ -4459,9 +4455,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/moonfare/jobs": "W/\"5f882f2acb345da312e5425dc00737a3\""
 },
-"full": "2026-12-25T16:40:15Z",
+"full": "2026-12-26T16:49:31Z",
 "jobs": 8,
-"next": "2026-12-26T16:48:46Z",
+"next": "2026-12-26T17:04:31Z",
 "read": "2026-12-22T16:21:50Z"
 },
 "gh/mozilla": {
@@ -4471,7 +4467,7 @@
 },
 "full": "2026-12-25T18:27:13Z",
 "jobs": 129,
-"next": "2026-12-26T16:49:04Z",
+"next": "2026-12-26T17:04:48Z",
 "read": "2026-12-23T18:10:35Z"
 },
 "gh/n26": {
@@ -4479,9 +4475,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/n26/jobs": "W/\"eed154ff9bb5e6d49a3f9a24eb1c33b7\""
 },
-"full": "2026-12-25T16:40:00Z",
+"full": "2026-12-26T16:49:26Z",
 "jobs": 17,
-"next": "2026-12-26T16:48:41Z",
+"next": "2026-12-26T17:04:26Z",
 "read": "2026-12-22T16:21:33Z"
 },
 "gh/nasuni": {
@@ -4491,7 +4487,7 @@
 },
 "full": "2026-12-25T19:57:59Z",
 "jobs": 21,
-"next": "2026-12-26T16:49:10Z",
+"next": "2026-12-26T17:04:55Z",
 "read": "2026-12-23T19:42:32Z"
 },
 "gh/navvis": {
@@ -4499,9 +4495,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/navvis/jobs": "W/\"36e8f48c34e4d83c61b4321681bf0ceb\""
 },
-"full": "2026-12-25T16:40:14Z",
+"full": "2026-12-26T16:49:30Z",
 "jobs": 30,
-"next": "2026-12-26T16:48:46Z",
+"next": "2026-12-26T17:04:30Z",
 "read": "2026-12-22T16:21:51Z"
 },
 "gh/nearai": {
@@ -4511,7 +4507,7 @@
 },
 "full": "2026-12-25T18:26:40Z",
 "jobs": 1,
-"next": "2026-12-26T16:48:58Z",
+"next": "2026-12-26T17:04:43Z",
 "read": "2026-12-23T18:10:40Z"
 },
 "gh/nebius": {
@@ -4519,9 +4515,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/nebius/jobs": "W/\"e830e5e0b53860ae2db05174a3e9f570\""
 },
-"full": "2026-12-25T16:40:19Z",
+"full": "2026-12-26T16:49:34Z",
 "jobs": 316,
-"next": "2026-12-26T16:48:49Z",
+"next": "2026-12-26T17:04:34Z",
 "read": "2026-12-22T16:22:29Z"
 },
 "gh/neo4j": {
@@ -4529,9 +4525,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/neo4j/jobs": "W/\"d532c59ef33fdccabcfb5a225921b512\""
 },
-"full": "2026-12-25T16:40:26Z",
+"full": "2026-12-26T16:49:39Z",
 "jobs": 54,
-"next": "2026-12-26T16:48:54Z",
+"next": "2026-12-26T17:04:39Z",
 "read": "2026-12-22T16:22:58Z"
 },
 "gh/netskope": {
@@ -4539,9 +4535,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/netskope/jobs": "W/\"8fc5acf051fd13daf8d929efbc615395\""
 },
-"full": "2026-12-25T16:40:25Z",
+"full": "2026-12-26T16:49:38Z",
 "jobs": 131,
-"next": "2026-12-26T16:48:53Z",
+"next": "2026-12-26T17:04:38Z",
 "read": "2026-12-22T16:22:50Z"
 },
 "gh/newrelic": {
@@ -4549,9 +4545,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/newrelic/jobs": "W/\"952769da7122ab5a5382e51893dadfbe\""
 },
-"full": "2026-12-25T16:40:27Z",
+"full": "2026-12-26T16:49:39Z",
 "jobs": 34,
-"next": "2026-12-26T16:48:55Z",
+"next": "2026-12-26T17:04:39Z",
 "read": "2026-12-22T16:23:01Z"
 },
 "gh/newsweek": {
@@ -4561,7 +4557,7 @@
 },
 "full": "2026-12-25T19:57:59Z",
 "jobs": 31,
-"next": "2026-12-26T16:49:10Z",
+"next": "2026-12-26T17:04:55Z",
 "read": "2026-12-23T19:42:31Z"
 },
 "gh/nextiva": {
@@ -4571,7 +4567,7 @@
 },
 "full": "2026-12-25T19:57:59Z",
 "jobs": 19,
-"next": "2026-12-26T16:49:10Z",
+"next": "2026-12-26T17:04:55Z",
 "read": "2026-12-23T19:42:30Z"
 },
 "gh/nice": {
@@ -4581,7 +4577,7 @@
 },
 "full": "2026-12-25T19:57:59Z",
 "jobs": 160,
-"next": "2026-12-26T16:49:10Z",
+"next": "2026-12-26T17:04:55Z",
 "read": "2026-12-23T19:42:42Z"
 },
 "gh/nix": {
@@ -4591,7 +4587,7 @@
 },
 "full": "2026-12-25T18:26:41Z",
 "jobs": 77,
-"next": "2026-12-26T16:48:59Z",
+"next": "2026-12-26T17:04:44Z",
 "read": "2026-12-23T18:10:43Z"
 },
 "gh/nuitee": {
@@ -4601,17 +4597,17 @@
 },
 "full": "2026-12-25T18:26:40Z",
 "jobs": 40,
-"next": "2026-12-26T16:48:58Z",
+"next": "2026-12-26T17:04:43Z",
 "read": "2026-12-23T18:10:41Z"
 },
 "gh/okta": {
 "bad": 0,
 "etags": {
-"https://boards-api.greenhouse.io/v1/boards/okta/jobs": "W/\"3ac774f372cd7e936208823bed8139fd\""
+"https://boards-api.greenhouse.io/v1/boards/okta/jobs": "W/\"ac4b59d84ca052f90485219632d4e10c\""
 },
 "full": "2026-12-25T16:55:38Z",
-"jobs": 314,
-"next": "2026-12-26T16:48:51Z",
+"jobs": 313,
+"next": "2026-12-26T17:04:36Z",
 "read": "2026-12-22T16:23:11Z"
 },
 "gh/omiocorp": {
@@ -4619,9 +4615,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/omiocorp/jobs": "W/\"0bc124c8033a362c8eb57b18aa469a4d\""
 },
-"full": "2026-12-25T16:40:07Z",
+"full": "2026-12-26T16:49:28Z",
 "jobs": 13,
-"next": "2026-12-26T16:48:43Z",
+"next": "2026-12-26T17:04:28Z",
 "read": "2026-12-22T16:21:37Z"
 },
 "gh/onespan": {
@@ -4631,7 +4627,7 @@
 },
 "full": "2026-12-25T19:58:00Z",
 "jobs": 30,
-"next": "2026-12-26T16:49:10Z",
+"next": "2026-12-26T17:04:55Z",
 "read": "2026-12-23T19:42:37Z"
 },
 "gh/onetrust": {
@@ -4641,7 +4637,7 @@
 },
 "full": "2026-12-25T16:55:45Z",
 "jobs": 117,
-"next": "2026-12-26T16:49:00Z",
+"next": "2026-12-26T17:04:44Z",
 "read": "2026-12-22T16:23:28Z"
 },
 "gh/oportun": {
@@ -4651,7 +4647,7 @@
 },
 "full": "2026-12-25T19:58:00Z",
 "jobs": 49,
-"next": "2026-12-26T16:49:11Z",
+"next": "2026-12-26T17:04:55Z",
 "read": "2026-12-23T19:42:35Z"
 },
 "gh/optiverus": {
@@ -4659,9 +4655,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/optiverus/jobs": "W/\"fab806a437b95c14a640ba11bccdb869\""
 },
-"full": "2026-12-25T16:40:28Z",
+"full": "2026-12-26T16:49:41Z",
 "jobs": 131,
-"next": "2026-12-26T16:48:56Z",
+"next": "2026-12-26T17:04:41Z",
 "read": "2026-12-22T16:23:05Z"
 },
 "gh/orcristtechnologies": {
@@ -4669,9 +4665,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/orcristtechnologies/jobs": "W/\"70ac2f8cfc0b59d9c379936b12a87098\""
 },
-"full": "2026-12-25T16:40:15Z",
+"full": "2026-12-26T16:49:31Z",
 "jobs": 3,
-"next": "2026-12-26T16:48:46Z",
+"next": "2026-12-26T17:04:31Z",
 "read": "2026-12-22T16:21:56Z"
 },
 "gh/orioninnovation": {
@@ -4681,7 +4677,7 @@
 },
 "full": "2026-12-25T18:26:41Z",
 "jobs": 89,
-"next": "2026-12-26T16:48:59Z",
+"next": "2026-12-26T17:04:44Z",
 "read": "2026-12-23T18:10:43Z"
 },
 "gh/pagerduty": {
@@ -4689,9 +4685,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/pagerduty/jobs": "W/\"ee06068a1436b49c125fe87e57fd1922\""
 },
-"full": "2026-12-25T16:40:27Z",
+"full": "2026-12-26T16:49:40Z",
 "jobs": 47,
-"next": "2026-12-26T16:48:55Z",
+"next": "2026-12-26T17:04:40Z",
 "read": "2026-12-22T16:23:01Z"
 },
 "gh/payoneer": {
@@ -4701,7 +4697,7 @@
 },
 "full": "2026-12-25T16:55:44Z",
 "jobs": 107,
-"next": "2026-12-26T16:48:58Z",
+"next": "2026-12-26T17:04:43Z",
 "read": "2026-12-22T16:23:17Z"
 },
 "gh/picarroinc": {
@@ -4711,7 +4707,7 @@
 },
 "full": "2026-12-25T18:26:40Z",
 "jobs": 22,
-"next": "2026-12-26T16:48:58Z",
+"next": "2026-12-26T17:04:43Z",
 "read": "2026-12-23T18:10:41Z"
 },
 "gh/picoquantitativetrading": {
@@ -4721,7 +4717,7 @@
 },
 "full": "2026-12-25T19:58:00Z",
 "jobs": 36,
-"next": "2026-12-26T16:49:11Z",
+"next": "2026-12-26T17:04:56Z",
 "read": "2026-12-23T19:42:34Z"
 },
 "gh/pingidentity": {
@@ -4731,7 +4727,7 @@
 },
 "full": "2026-12-25T19:58:00Z",
 "jobs": 62,
-"next": "2026-12-26T16:49:11Z",
+"next": "2026-12-26T17:04:56Z",
 "read": "2026-12-23T19:42:34Z"
 },
 "gh/pinterest": {
@@ -4739,9 +4735,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/pinterest/jobs": "W/\"cbdae07ea8b1bf01f99f94cc3b75d005\""
 },
-"full": "2026-12-25T16:40:26Z",
+"full": "2026-12-26T16:49:39Z",
 "jobs": 135,
-"next": "2026-12-26T16:48:55Z",
+"next": "2026-12-26T17:04:39Z",
 "read": "2026-12-22T16:23:01Z"
 },
 "gh/planetlabs": {
@@ -4751,7 +4747,7 @@
 },
 "full": "2026-12-25T18:27:13Z",
 "jobs": 122,
-"next": "2026-12-26T16:49:04Z",
+"next": "2026-12-26T17:04:49Z",
 "read": "2026-12-23T18:10:34Z"
 },
 "gh/plume": {
@@ -4761,7 +4757,7 @@
 },
 "full": "2026-12-25T19:58:01Z",
 "jobs": 24,
-"next": "2026-12-26T16:49:11Z",
+"next": "2026-12-26T17:04:56Z",
 "read": "2026-12-23T19:42:33Z"
 },
 "gh/point72": {
@@ -4771,7 +4767,7 @@
 },
 "full": "2026-12-25T19:58:01Z",
 "jobs": 202,
-"next": "2026-12-26T16:49:11Z",
+"next": "2026-12-26T17:04:56Z",
 "read": "2026-12-23T19:42:35Z"
 },
 "gh/project44": {
@@ -4781,7 +4777,7 @@
 },
 "full": "2026-12-25T16:55:45Z",
 "jobs": 8,
-"next": "2026-12-26T16:49:01Z",
+"next": "2026-12-26T17:04:45Z",
 "read": "2026-12-22T16:23:19Z"
 },
 "gh/projectaservicesgmbhcokg": {
@@ -4789,9 +4785,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/projectaservicesgmbhcokg/jobs": "W/\"1d6316f14ecbf17632edc01ef3903825\""
 },
-"full": "2026-12-25T16:40:10Z",
+"full": "2026-12-26T16:49:28Z",
 "jobs": 71,
-"next": "2026-12-26T16:48:43Z",
+"next": "2026-12-26T17:04:28Z",
 "read": "2026-12-22T16:21:49Z"
 },
 "gh/pubmatic": {
@@ -4801,7 +4797,7 @@
 },
 "full": "2026-12-25T16:55:45Z",
 "jobs": 84,
-"next": "2026-12-26T16:48:59Z",
+"next": "2026-12-26T17:04:43Z",
 "read": "2026-12-22T16:23:17Z"
 },
 "gh/purestorage": {
@@ -4811,7 +4807,7 @@
 },
 "full": "2026-12-25T16:55:38Z",
 "jobs": 455,
-"next": "2026-12-26T16:48:52Z",
+"next": "2026-12-26T17:04:37Z",
 "read": "2026-12-22T16:23:12Z"
 },
 "gh/quberesearchandtechnologies": {
@@ -4821,7 +4817,7 @@
 },
 "full": "2026-12-25T16:55:43Z",
 "jobs": 204,
-"next": "2026-12-26T16:48:56Z",
+"next": "2026-12-26T17:04:41Z",
 "read": "2026-12-22T16:23:12Z"
 },
 "gh/raisin": {
@@ -4829,9 +4825,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/raisin/jobs": "W/\"9eb737c4a1a1087d3c6e358cfdbd743d\""
 },
-"full": "2026-12-25T16:40:04Z",
+"full": "2026-12-26T16:49:26Z",
 "jobs": 26,
-"next": "2026-12-26T16:48:42Z",
+"next": "2026-12-26T17:04:26Z",
 "read": "2026-12-22T16:21:34Z"
 },
 "gh/rapidsos": {
@@ -4841,7 +4837,7 @@
 },
 "full": "2026-12-25T18:26:40Z",
 "jobs": 12,
-"next": "2026-12-26T16:48:58Z",
+"next": "2026-12-26T17:04:43Z",
 "read": "2026-12-23T18:10:41Z"
 },
 "gh/razorpaysoftwareprivatelimited": {
@@ -4851,7 +4847,7 @@
 },
 "full": "2026-12-25T16:55:46Z",
 "jobs": 20,
-"next": "2026-12-26T16:49:02Z",
+"next": "2026-12-26T17:04:47Z",
 "read": "2026-12-22T16:23:22Z"
 },
 "gh/reddit": {
@@ -4859,9 +4855,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/reddit/jobs": "W/\"08528ed55ca89b8499531e76a16dc954\""
 },
-"full": "2026-12-25T16:40:26Z",
+"full": "2026-12-26T16:49:39Z",
 "jobs": 170,
-"next": "2026-12-26T16:48:54Z",
+"next": "2026-12-26T17:04:39Z",
 "read": "2026-12-22T16:22:59Z"
 },
 "gh/refurbed": {
@@ -4869,9 +4865,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/refurbed/jobs": "W/\"f303616021fba3ac45214a99b1e12156\""
 },
-"full": "2026-12-25T16:40:16Z",
+"full": "2026-12-26T16:49:31Z",
 "jobs": 13,
-"next": "2026-12-26T16:48:47Z",
+"next": "2026-12-26T17:04:31Z",
 "read": "2026-12-22T16:21:53Z"
 },
 "gh/rhythmx-ai": {
@@ -4881,7 +4877,7 @@
 },
 "full": "2026-12-25T19:58:01Z",
 "jobs": 5,
-"next": "2026-12-26T16:49:11Z",
+"next": "2026-12-26T17:04:56Z",
 "read": "2026-12-23T19:42:38Z"
 },
 "gh/robinhood": {
@@ -4891,7 +4887,7 @@
 },
 "full": "2026-12-25T23:01:52Z",
 "jobs": 217,
-"next": "2026-12-26T16:49:15Z",
+"next": "2026-12-26T17:05:00Z",
 "read": "2026-12-23T22:45:09Z"
 },
 "gh/roblox": {
@@ -4899,9 +4895,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/roblox/jobs": "W/\"0f941bd3cd6a461f0397c718cd3f45bd\""
 },
-"full": "2026-12-25T16:40:24Z",
+"full": "2026-12-26T16:49:37Z",
 "jobs": 254,
-"next": "2026-12-26T16:48:52Z",
+"next": "2026-12-26T17:04:37Z",
 "read": "2026-12-22T16:22:42Z"
 },
 "gh/rocketfactoryaugsburgag": {
@@ -4909,9 +4905,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/rocketfactoryaugsburgag/jobs": "W/\"9373549a0bbedfb83bd2dd710d087a0c\""
 },
-"full": "2026-12-25T16:40:13Z",
+"full": "2026-12-26T16:49:30Z",
 "jobs": 74,
-"next": "2026-12-26T16:48:45Z",
+"next": "2026-12-26T17:04:30Z",
 "read": "2026-12-22T16:21:53Z"
 },
 "gh/rubrik": {
@@ -4919,9 +4915,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/rubrik/jobs": "W/\"ed46e541bb3ac13888fb6ff110d096b8\""
 },
-"full": "2026-12-25T16:40:22Z",
+"full": "2026-12-26T16:49:35Z",
 "jobs": 234,
-"next": "2026-12-26T16:48:50Z",
+"next": "2026-12-26T17:04:35Z",
 "read": "2026-12-22T16:22:23Z"
 },
 "gh/rzr": {
@@ -4931,7 +4927,7 @@
 },
 "full": "2026-12-25T19:58:02Z",
 "jobs": 37,
-"next": "2026-12-26T16:49:11Z",
+"next": "2026-12-26T17:04:56Z",
 "read": "2026-12-23T19:42:36Z"
 },
 "gh/saasgroup": {
@@ -4941,7 +4937,7 @@
 },
 "full": "2026-12-25T18:26:40Z",
 "jobs": 15,
-"next": "2026-12-26T16:48:59Z",
+"next": "2026-12-26T17:04:44Z",
 "read": "2026-12-23T18:10:43Z"
 },
 "gh/samsara": {
@@ -4949,9 +4945,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/samsara/jobs": "W/\"2c0f27af5688181136565d1304f4766e\""
 },
-"full": "2026-12-25T16:40:24Z",
+"full": "2026-12-26T16:49:37Z",
 "jobs": 313,
-"next": "2026-12-26T16:48:52Z",
+"next": "2026-12-26T17:04:37Z",
 "read": "2026-12-22T16:22:31Z"
 },
 "gh/saucelabs": {
@@ -4961,7 +4957,7 @@
 },
 "full": "2026-12-25T19:58:02Z",
 "jobs": 12,
-"next": "2026-12-26T16:49:12Z",
+"next": "2026-12-26T17:04:56Z",
 "read": "2026-12-23T19:42:37Z"
 },
 "gh/scaleai": {
@@ -4971,7 +4967,7 @@
 },
 "full": "2026-12-25T16:55:44Z",
 "jobs": 145,
-"next": "2026-12-26T16:48:58Z",
+"next": "2026-12-26T17:04:42Z",
 "read": "2026-12-22T16:23:13Z"
 },
 "gh/scopely": {
@@ -4981,7 +4977,7 @@
 },
 "full": "2026-12-25T19:12:45Z",
 "jobs": 159,
-"next": "2026-12-26T16:49:02Z",
+"next": "2026-12-26T17:04:46Z",
 "read": "2026-12-22T18:53:08Z"
 },
 "gh/scout24": {
@@ -4989,9 +4985,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/scout24/jobs": "W/\"d2548fc74c8a2d363ccfeaf0f7876a1d\""
 },
-"full": "2026-12-25T16:40:18Z",
+"full": "2026-12-26T16:49:33Z",
 "jobs": 10,
-"next": "2026-12-26T16:48:48Z",
+"next": "2026-12-26T17:04:33Z",
 "read": "2026-12-22T16:21:59Z"
 },
 "gh/sentinellabs": {
@@ -4999,9 +4995,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/sentinellabs/jobs": "W/\"2c0e59a3dce9bd67daad4817e953022b\""
 },
-"full": "2026-12-25T16:40:25Z",
+"full": "2026-12-26T16:49:38Z",
 "jobs": 164,
-"next": "2026-12-26T16:48:53Z",
+"next": "2026-12-26T17:04:38Z",
 "read": "2026-12-22T16:22:56Z"
 },
 "gh/simplesurance": {
@@ -5009,9 +5005,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/simplesurance/jobs": "W/\"93c6da1cc96e9bd06d5294fb6f6216e1\""
 },
-"full": "2026-12-25T16:40:08Z",
+"full": "2026-12-26T16:49:28Z",
 "jobs": 6,
-"next": "2026-12-26T16:48:43Z",
+"next": "2026-12-26T17:04:28Z",
 "read": "2026-12-22T16:21:40Z"
 },
 "gh/simpplr": {
@@ -5021,7 +5017,7 @@
 },
 "full": "2026-12-25T19:58:02Z",
 "jobs": 4,
-"next": "2026-12-26T16:49:12Z",
+"next": "2026-12-26T17:04:57Z",
 "read": "2026-12-23T19:42:37Z"
 },
 "gh/simscale": {
@@ -5031,7 +5027,7 @@
 },
 "full": "2026-12-25T18:27:13Z",
 "jobs": 2,
-"next": "2026-12-26T16:49:05Z",
+"next": "2026-12-26T17:04:50Z",
 "read": "2026-12-23T18:10:36Z"
 },
 "gh/singlestore": {
@@ -5041,7 +5037,7 @@
 },
 "full": "2026-12-26T16:03:48Z",
 "jobs": 35,
-"next": "2026-12-26T16:49:18Z",
+"next": "2026-12-26T17:05:03Z",
 "read": "2026-12-25T15:56:19Z"
 },
 "gh/skdse": {
@@ -5049,9 +5045,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/skdse/jobs": "W/\"2bc9817caa1e2731225437f6e4f7d4ba\""
 },
-"full": "2026-12-25T16:40:14Z",
+"full": "2026-12-26T16:49:31Z",
 "jobs": 203,
-"next": "2026-12-26T16:48:46Z",
+"next": "2026-12-26T17:04:31Z",
 "read": "2026-12-22T16:22:23Z"
 },
 "gh/skildai-careers": {
@@ -5061,7 +5057,7 @@
 },
 "full": "2026-12-25T19:58:03Z",
 "jobs": 56,
-"next": "2026-12-26T16:49:12Z",
+"next": "2026-12-26T17:04:57Z",
 "read": "2026-12-23T19:42:37Z"
 },
 "gh/skillzinc": {
@@ -5071,7 +5067,7 @@
 },
 "full": "2026-12-25T19:58:03Z",
 "jobs": 11,
-"next": "2026-12-26T16:49:12Z",
+"next": "2026-12-26T17:04:57Z",
 "read": "2026-12-23T19:42:37Z"
 },
 "gh/smartsheet": {
@@ -5079,9 +5075,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/smartsheet/jobs": "W/\"9e44157837af33fc5ce4d0dd605ba355\""
 },
-"full": "2026-12-25T16:40:25Z",
+"full": "2026-12-26T16:49:39Z",
 "jobs": 76,
-"next": "2026-12-26T16:48:54Z",
+"next": "2026-12-26T17:04:39Z",
 "read": "2026-12-22T16:23:03Z"
 },
 "gh/smavagmbh": {
@@ -5089,9 +5085,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/smavagmbh/jobs": "W/\"04eeac5832e9d430bb454661a200b1fb\""
 },
-"full": "2026-12-25T16:40:11Z",
+"full": "2026-12-26T16:49:29Z",
 "jobs": 24,
-"next": "2026-12-26T16:48:44Z",
+"next": "2026-12-26T17:04:29Z",
 "read": "2026-12-22T16:21:42Z"
 },
 "gh/solarisbank": {
@@ -5099,9 +5095,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/solarisbank/jobs": "W/\"2127c1fb8bddd7a0391ff30974ad68d1\""
 },
-"full": "2026-12-25T16:40:04Z",
+"full": "2026-12-26T16:49:27Z",
 "jobs": 15,
-"next": "2026-12-26T16:48:42Z",
+"next": "2026-12-26T17:04:27Z",
 "read": "2026-12-22T16:21:34Z"
 },
 "gh/solarwinds": {
@@ -5111,7 +5107,7 @@
 },
 "full": "2026-12-25T19:58:03Z",
 "jobs": 75,
-"next": "2026-12-26T16:49:12Z",
+"next": "2026-12-26T17:04:57Z",
 "read": "2026-12-23T19:42:38Z"
 },
 "gh/sonicwall": {
@@ -5121,7 +5117,7 @@
 },
 "full": "2026-12-25T19:58:04Z",
 "jobs": 43,
-"next": "2026-12-26T16:49:12Z",
+"next": "2026-12-26T17:04:57Z",
 "read": "2026-12-23T19:42:43Z"
 },
 "gh/soundcloud71": {
@@ -5129,9 +5125,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/soundcloud71/jobs": "W/\"35b349653bed3b41fa7b263b140e627f\""
 },
-"full": "2026-12-25T16:40:05Z",
+"full": "2026-12-26T16:49:27Z",
 "jobs": 14,
-"next": "2026-12-26T16:48:42Z",
+"next": "2026-12-26T17:04:27Z",
 "read": "2026-12-22T16:21:35Z"
 },
 "gh/spacexglobal": {
@@ -5141,7 +5137,7 @@
 },
 "full": "2026-12-25T18:27:13Z",
 "jobs": 136,
-"next": "2026-12-26T16:49:04Z",
+"next": "2026-12-26T17:04:49Z",
 "read": "2026-12-23T18:10:37Z"
 },
 "gh/sportygroup": {
@@ -5151,7 +5147,7 @@
 },
 "full": "2026-12-25T18:26:40Z",
 "jobs": 37,
-"next": "2026-12-26T16:48:59Z",
+"next": "2026-12-26T17:04:44Z",
 "read": "2026-12-23T18:10:42Z"
 },
 "gh/spryker": {
@@ -5159,9 +5155,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/spryker/jobs": "W/\"7f33b47f9c507df7526dacaf8f3890a3\""
 },
-"full": "2026-12-25T16:40:15Z",
+"full": "2026-12-26T16:49:31Z",
 "jobs": 1,
-"next": "2026-12-26T16:48:46Z",
+"next": "2026-12-26T17:04:31Z",
 "read": "2026-12-22T16:21:53Z"
 },
 "gh/squarepointcapital": {
@@ -5169,9 +5165,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/squarepointcapital/jobs": "W/\"d5f7e68947bd738e9c05b54b5ea2c765\""
 },
-"full": "2026-12-25T16:40:28Z",
+"full": "2026-12-26T16:49:41Z",
 "jobs": 84,
-"next": "2026-12-26T16:48:56Z",
+"next": "2026-12-26T17:04:41Z",
 "read": "2026-12-22T16:23:08Z"
 },
 "gh/staffbase": {
@@ -5179,9 +5175,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/staffbase/jobs": "W/\"00a0235aea9b87ff932ecb7defa62600\""
 },
-"full": "2026-12-25T16:40:07Z",
+"full": "2026-12-26T16:49:27Z",
 "jobs": 27,
-"next": "2026-12-26T16:48:42Z",
+"next": "2026-12-26T17:04:27Z",
 "read": "2026-12-22T16:21:36Z"
 },
 "gh/startree": {
@@ -5191,7 +5187,7 @@
 },
 "full": "2026-12-25T19:58:04Z",
 "jobs": 3,
-"next": "2026-12-26T16:49:12Z",
+"next": "2026-12-26T17:04:57Z",
 "read": "2026-12-23T19:42:39Z"
 },
 "gh/stripe": {
@@ -5199,9 +5195,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/stripe/jobs": "W/\"5b0e32a0c612b4ccc27cc48777a15764\""
 },
-"full": "2026-12-25T16:40:22Z",
+"full": "2026-12-26T16:49:36Z",
 "jobs": 721,
-"next": "2026-12-26T16:48:51Z",
+"next": "2026-12-26T17:04:36Z",
 "read": "2026-12-22T16:22:24Z"
 },
 "gh/suki": {
@@ -5211,7 +5207,7 @@
 },
 "full": "2026-12-25T19:58:05Z",
 "jobs": 7,
-"next": "2026-12-26T16:49:12Z",
+"next": "2026-12-26T17:04:57Z",
 "read": "2026-12-23T19:42:39Z"
 },
 "gh/sumologic": {
@@ -5219,9 +5215,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/sumologic/jobs": "W/\"261e941edaf97cdfbc1c4cd9bfd8baff\""
 },
-"full": "2026-12-25T16:40:24Z",
+"full": "2026-12-26T16:49:38Z",
 "jobs": 26,
-"next": "2026-12-26T16:48:53Z",
+"next": "2026-12-26T17:04:38Z",
 "read": "2026-12-22T16:22:45Z"
 },
 "gh/sumup": {
@@ -5229,9 +5225,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/sumup/jobs": "W/\"fc25382ac5f5ea3efcf13d843bf6b521\""
 },
-"full": "2026-12-25T16:40:16Z",
+"full": "2026-12-26T16:49:32Z",
 "jobs": 311,
-"next": "2026-12-26T16:48:47Z",
+"next": "2026-12-26T17:04:32Z",
 "read": "2026-12-22T16:21:58Z"
 },
 "gh/superchat": {
@@ -5239,9 +5235,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/superchat/jobs": "W/\"a78e2a5d01292712ed1f5e7bda22e788\""
 },
-"full": "2026-12-25T16:40:09Z",
+"full": "2026-12-26T16:49:28Z",
 "jobs": 14,
-"next": "2026-12-26T16:48:43Z",
+"next": "2026-12-26T17:04:28Z",
 "read": "2026-12-22T16:21:39Z"
 },
 "gh/supplyhouse": {
@@ -5251,7 +5247,7 @@
 },
 "full": "2026-12-25T19:58:05Z",
 "jobs": 19,
-"next": "2026-12-26T16:49:13Z",
+"next": "2026-12-26T17:04:57Z",
 "read": "2026-12-23T19:42:38Z"
 },
 "gh/syndigo": {
@@ -5261,7 +5257,7 @@
 },
 "full": "2026-12-25T19:58:05Z",
 "jobs": 34,
-"next": "2026-12-26T16:49:13Z",
+"next": "2026-12-26T17:04:58Z",
 "read": "2026-12-23T19:42:41Z"
 },
 "gh/taketwo": {
@@ -5271,7 +5267,7 @@
 },
 "full": "2026-12-25T19:58:05Z",
 "jobs": 41,
-"next": "2026-12-26T16:49:13Z",
+"next": "2026-12-26T17:04:58Z",
 "read": "2026-12-23T19:42:41Z"
 },
 "gh/talonone": {
@@ -5279,9 +5275,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/talonone/jobs": "W/\"09aefc0c2d96e9c065aab057f04eaa35\""
 },
-"full": "2026-12-25T16:40:08Z",
+"full": "2026-12-26T16:49:28Z",
 "jobs": 0,
-"next": "2026-12-26T16:48:43Z",
+"next": "2026-12-26T17:04:28Z",
 "read": "2026-12-22T16:21:37Z"
 },
 "gh/tegnaindia": {
@@ -5291,7 +5287,7 @@
 },
 "full": "2026-12-25T19:58:11Z",
 "jobs": 5,
-"next": "2026-12-26T16:49:15Z",
+"next": "2026-12-26T17:05:00Z",
 "read": "2026-12-23T19:42:46Z"
 },
 "gh/tensordyne": {
@@ -5299,9 +5295,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/tensordyne/jobs": "W/\"a00816f32ee6db7a454995495b9fa098\""
 },
-"full": "2026-12-25T16:40:16Z",
+"full": "2026-12-26T16:49:32Z",
 "jobs": 25,
-"next": "2026-12-26T16:48:47Z",
+"next": "2026-12-26T17:04:32Z",
 "read": "2026-12-22T16:21:55Z"
 },
 "gh/terraquantum": {
@@ -5311,7 +5307,7 @@
 },
 "full": "2026-12-25T18:27:13Z",
 "jobs": 5,
-"next": "2026-12-26T16:49:04Z",
+"next": "2026-12-26T17:04:49Z",
 "read": "2026-12-23T18:10:35Z"
 },
 "gh/thequalitygroupgmbh2": {
@@ -5321,7 +5317,7 @@
 },
 "full": "2026-12-25T18:27:14Z",
 "jobs": 86,
-"next": "2026-12-26T16:49:05Z",
+"next": "2026-12-26T17:04:50Z",
 "read": "2026-12-23T18:10:37Z"
 },
 "gh/tide": {
@@ -5331,7 +5327,7 @@
 },
 "full": "2026-12-25T19:58:05Z",
 "jobs": 81,
-"next": "2026-12-26T16:49:13Z",
+"next": "2026-12-26T17:04:58Z",
 "read": "2026-12-23T19:42:40Z"
 },
 "gh/timeleft": {
@@ -5341,7 +5337,7 @@
 },
 "full": "2026-12-25T18:26:40Z",
 "jobs": 5,
-"next": "2026-12-26T16:48:59Z",
+"next": "2026-12-26T17:04:44Z",
 "read": "2026-12-23T18:10:42Z"
 },
 "gh/toast": {
@@ -5349,9 +5345,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/toast/jobs": "W/\"67eeaa91ac35c838a3e8081783a3302b\""
 },
-"full": "2026-12-25T16:40:29Z",
+"full": "2026-12-26T16:49:41Z",
 "jobs": 306,
-"next": "2026-12-26T16:48:57Z",
+"next": "2026-12-26T17:04:41Z",
 "read": "2026-12-22T16:23:10Z"
 },
 "gh/togetherai": {
@@ -5361,7 +5357,7 @@
 },
 "full": "2026-12-25T16:55:44Z",
 "jobs": 81,
-"next": "2026-12-26T16:48:57Z",
+"next": "2026-12-26T17:04:42Z",
 "read": "2026-12-22T16:23:15Z"
 },
 "gh/towerresearchcapital": {
@@ -5369,9 +5365,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/towerresearchcapital/jobs": "W/\"61e740d31f1835d5165cd62a66cba739\""
 },
-"full": "2026-12-25T16:40:28Z",
+"full": "2026-12-26T16:49:41Z",
 "jobs": 89,
-"next": "2026-12-26T16:48:56Z",
+"next": "2026-12-26T17:04:41Z",
 "read": "2026-12-22T16:23:05Z"
 },
 "gh/tracelinkinc": {
@@ -5381,7 +5377,7 @@
 },
 "full": "2026-12-25T19:58:06Z",
 "jobs": 22,
-"next": "2026-12-26T16:49:13Z",
+"next": "2026-12-26T17:04:58Z",
 "read": "2026-12-23T19:42:43Z"
 },
 "gh/traderepublicbank": {
@@ -5389,9 +5385,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/traderepublicbank/jobs": "W/\"52bb2bfae2a85b88e011b9a5fd37dc17\""
 },
-"full": "2026-12-25T16:40:01Z",
+"full": "2026-12-26T16:49:26Z",
 "jobs": 36,
-"next": "2026-12-26T16:48:41Z",
+"next": "2026-12-26T17:04:26Z",
 "read": "2026-12-22T16:21:33Z"
 },
 "gh/tripactions": {
@@ -5399,9 +5395,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/tripactions/jobs": "W/\"d0d9f14d3f297b5b0843213c7d1050d9\""
 },
-"full": "2026-12-25T16:40:19Z",
+"full": "2026-12-26T16:49:34Z",
 "jobs": 232,
-"next": "2026-12-26T16:48:49Z",
+"next": "2026-12-26T17:04:34Z",
 "read": "2026-12-22T16:22:08Z"
 },
 "gh/tripadvisor": {
@@ -5411,7 +5407,7 @@
 },
 "full": "2026-12-25T23:01:59Z",
 "jobs": 25,
-"next": "2026-12-26T16:49:17Z",
+"next": "2026-12-26T17:05:02Z",
 "read": "2026-12-23T22:45:10Z"
 },
 "gh/trivago": {
@@ -5419,9 +5415,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/trivago/jobs": "W/\"dc950a14b4e58ef6276025bb59f2bd68\""
 },
-"full": "2026-12-25T16:40:06Z",
+"full": "2026-12-26T16:49:27Z",
 "jobs": 14,
-"next": "2026-12-26T16:48:42Z",
+"next": "2026-12-26T17:04:27Z",
 "read": "2026-12-22T16:21:40Z"
 },
 "gh/truecaller": {
@@ -5431,7 +5427,7 @@
 },
 "full": "2026-12-25T19:58:06Z",
 "jobs": 39,
-"next": "2026-12-26T16:49:13Z",
+"next": "2026-12-26T17:04:58Z",
 "read": "2026-12-23T19:42:42Z"
 },
 "gh/truveta": {
@@ -5441,7 +5437,7 @@
 },
 "full": "2026-12-25T19:58:06Z",
 "jobs": 36,
-"next": "2026-12-26T16:49:13Z",
+"next": "2026-12-26T17:04:58Z",
 "read": "2026-12-23T19:42:42Z"
 },
 "gh/twilio": {
@@ -5449,9 +5445,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/twilio/jobs": "W/\"4d85c8a807c993c7254493ebf07422bb\""
 },
-"full": "2026-12-25T16:40:24Z",
+"full": "2026-12-26T16:49:37Z",
 "jobs": 111,
-"next": "2026-12-26T16:48:52Z",
+"next": "2026-12-26T17:04:37Z",
 "read": "2026-12-22T16:22:43Z"
 },
 "gh/unframe": {
@@ -5459,9 +5455,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/unframe/jobs": "W/\"b18dd7cd8a9ce3dda05a36aefdb3f24b\""
 },
-"full": "2026-12-25T16:40:17Z",
+"full": "2026-12-26T16:49:32Z",
 "jobs": 30,
-"next": "2026-12-26T16:48:47Z",
+"next": "2026-12-26T17:04:32Z",
 "read": "2026-12-22T16:21:55Z"
 },
 "gh/vay": {
@@ -5469,9 +5465,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/vay/jobs": "W/\"cd37fa30b39a2ae1f88ea3d67b1e621c\""
 },
-"full": "2026-12-25T16:40:12Z",
+"full": "2026-12-26T16:49:29Z",
 "jobs": 14,
-"next": "2026-12-26T16:48:45Z",
+"next": "2026-12-26T17:04:29Z",
 "read": "2026-12-22T16:21:45Z"
 },
 "gh/veeamsoftware": {
@@ -5481,7 +5477,7 @@
 },
 "full": "2026-12-25T16:55:45Z",
 "jobs": 232,
-"next": "2026-12-26T16:49:00Z",
+"next": "2026-12-26T17:04:45Z",
 "read": "2026-12-22T16:23:24Z"
 },
 "gh/vercel": {
@@ -5489,9 +5485,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/vercel/jobs": "W/\"d2bb182854981b07da4048f8d1e53364\""
 },
-"full": "2026-12-25T16:40:21Z",
+"full": "2026-12-26T16:49:35Z",
 "jobs": 81,
-"next": "2026-12-26T16:48:50Z",
+"next": "2026-12-26T17:04:35Z",
 "read": "2026-12-22T16:22:13Z"
 },
 "gh/verve": {
@@ -5501,7 +5497,7 @@
 },
 "full": "2026-12-25T19:58:07Z",
 "jobs": 48,
-"next": "2026-12-26T16:49:14Z",
+"next": "2026-12-26T17:04:58Z",
 "read": "2026-12-23T19:42:42Z"
 },
 "gh/vonage": {
@@ -5511,7 +5507,7 @@
 },
 "full": "2026-12-25T19:58:07Z",
 "jobs": 24,
-"next": "2026-12-26T16:49:14Z",
+"next": "2026-12-26T17:04:58Z",
 "read": "2026-12-23T19:42:43Z"
 },
 "gh/waymo": {
@@ -5521,7 +5517,7 @@
 },
 "full": "2026-12-25T23:01:53Z",
 "jobs": 303,
-"next": "2026-12-26T16:49:15Z",
+"next": "2026-12-26T17:05:00Z",
 "read": "2026-12-23T22:45:09Z"
 },
 "gh/wekatest": {
@@ -5531,7 +5527,7 @@
 },
 "full": "2026-12-25T19:58:07Z",
 "jobs": 48,
-"next": "2026-12-26T16:49:14Z",
+"next": "2026-12-26T17:04:59Z",
 "read": "2026-12-23T19:42:43Z"
 },
 "gh/wizinc": {
@@ -5539,19 +5535,19 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/wizinc/jobs": "W/\"dc146eecd9f2dfac7dacab292dd55642\""
 },
-"full": "2026-12-25T16:40:25Z",
+"full": "2026-12-26T16:49:38Z",
 "jobs": 80,
-"next": "2026-12-26T16:48:53Z",
+"next": "2026-12-26T17:04:38Z",
 "read": "2026-12-22T16:22:50Z"
 },
 "gh/wolt": {
 "bad": 0,
 "etags": {
-"https://boards-api.greenhouse.io/v1/boards/wolt/jobs": "W/\"8c6909e0053040be9f0e7c07e2a06300\""
+"https://boards-api.greenhouse.io/v1/boards/wolt/jobs": "W/\"a35a901f3ac231d129dbf6c6a24fe93a\""
 },
-"full": "2026-12-25T16:40:16Z",
+"full": "2026-12-26T16:49:32Z",
 "jobs": 190,
-"next": "2026-12-26T16:48:47Z",
+"next": "2026-12-26T17:04:32Z",
 "read": "2026-12-22T16:21:55Z"
 },
 "gh/wooga": {
@@ -5559,9 +5555,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/wooga/jobs": "W/\"499ff225a1ddc28d1c0f9de2e5a45e8d\""
 },
-"full": "2026-12-25T16:40:13Z",
+"full": "2026-12-26T16:49:30Z",
 "jobs": 2,
-"next": "2026-12-26T16:48:45Z",
+"next": "2026-12-26T17:04:30Z",
 "read": "2026-12-22T16:21:47Z"
 },
 "gh/workatbackbase": {
@@ -5571,7 +5567,7 @@
 },
 "full": "2026-12-25T19:57:51Z",
 "jobs": 41,
-"next": "2026-12-26T16:49:02Z",
+"next": "2026-12-26T17:04:47Z",
 "read": "2026-12-23T19:42:15Z"
 },
 "gh/worldquant": {
@@ -5579,9 +5575,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/worldquant/jobs": "W/\"4ad7165dcf001a72826f46a4f665e0c6\""
 },
-"full": "2026-12-25T16:40:28Z",
+"full": "2026-12-26T16:49:41Z",
 "jobs": 80,
-"next": "2026-12-26T16:48:56Z",
+"next": "2026-12-26T17:04:41Z",
 "read": "2026-12-22T16:23:07Z"
 },
 "gh/xometryeurope": {
@@ -5591,7 +5587,7 @@
 },
 "full": "2026-12-25T18:27:14Z",
 "jobs": 28,
-"next": "2026-12-26T16:49:05Z",
+"next": "2026-12-26T17:04:50Z",
 "read": "2026-12-23T18:10:37Z"
 },
 "gh/yext": {
@@ -5601,7 +5597,7 @@
 },
 "full": "2026-12-25T19:58:08Z",
 "jobs": 27,
-"next": "2026-12-26T16:49:14Z",
+"next": "2026-12-26T17:04:59Z",
 "read": "2026-12-23T19:42:44Z"
 },
 "gh/yugabyte": {
@@ -5611,7 +5607,7 @@
 },
 "full": "2026-12-25T19:58:08Z",
 "jobs": 21,
-"next": "2026-12-26T16:49:14Z",
+"next": "2026-12-26T17:04:59Z",
 "read": "2026-12-23T19:42:44Z"
 },
 "gh/zenoti": {
@@ -5619,9 +5615,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/zenoti/jobs": "W/\"0d7cbfafaf5b5a2a2b26c1f6facb0d19\""
 },
-"full": "2026-12-25T16:40:26Z",
+"full": "2026-12-26T16:49:39Z",
 "jobs": 56,
-"next": "2026-12-26T16:48:54Z",
+"next": "2026-12-26T17:04:39Z",
 "read": "2026-12-22T16:22:57Z"
 },
 "gh/zetaglobal": {
@@ -5631,7 +5627,7 @@
 },
 "full": "2026-12-25T16:55:44Z",
 "jobs": 92,
-"next": "2026-12-26T16:48:58Z",
+"next": "2026-12-26T17:04:43Z",
 "read": "2026-12-22T16:23:16Z"
 },
 "gh/zocdoc": {
@@ -5641,7 +5637,7 @@
 },
 "full": "2026-12-25T19:58:08Z",
 "jobs": 63,
-"next": "2026-12-26T16:49:14Z",
+"next": "2026-12-26T17:04:59Z",
 "read": "2026-12-23T19:42:45Z"
 },
 "gh/zscaler": {
@@ -5649,9 +5645,9 @@
 "etags": {
 "https://boards-api.greenhouse.io/v1/boards/zscaler/jobs": "W/\"5a55c2813462382d05645242c9f2d7a4\""
 },
-"full": "2026-12-25T16:40:23Z",
+"full": "2026-12-26T16:49:36Z",
 "jobs": 320,
-"next": "2026-12-26T16:48:52Z",
+"next": "2026-12-26T17:04:36Z",
 "read": "2026-12-22T16:22:53Z"
 },
 "gh/zyngacareers": {
@@ -5661,7 +5657,7 @@
 },
 "full": "2026-12-25T19:58:09Z",
 "jobs": 30,
-"next": "2026-12-26T16:49:14Z",
+"next": "2026-12-26T17:04:59Z",
 "read": "2026-12-23T19:42:45Z"
 },
 "le/innogames": {
@@ -5671,7 +5667,7 @@
 },
 "full": "2026-12-25T20:59:08Z",
 "jobs": 3,
-"next": "2026-12-26T16:48:33Z",
+"next": "2026-12-26T17:19:27Z",
 "read": "2026-12-22T19:47:51Z"
 },
 "le/unzer": {
@@ -5681,7 +5677,7 @@
 },
 "full": "2026-12-25T20:59:07Z",
 "jobs": 11,
-"next": "2026-12-26T16:48:32Z",
+"next": "2026-12-26T17:19:26Z",
 "read": "2026-12-22T19:47:50Z"
 },
 "lv/100ms": {
@@ -5691,7 +5687,7 @@
 },
 "full": "2026-12-25T19:58:24Z",
 "jobs": 11,
-"next": "2026-12-26T16:49:12Z",
+"next": "2026-12-26T17:04:54Z",
 "read": "2026-12-23T19:42:32Z"
 },
 "lv/Sprinto": {
@@ -5701,7 +5697,7 @@
 },
 "full": "2026-12-26T16:19:02Z",
 "jobs": 31,
-"next": "2026-12-26T16:49:13Z",
+"next": "2026-12-26T17:04:56Z",
 "read": "2026-12-25T15:56:23Z"
 },
 "lv/Wayground": {
@@ -5711,7 +5707,7 @@
 },
 "full": "2026-12-26T16:04:07Z",
 "jobs": 9,
-"next": "2026-12-26T16:49:35Z",
+"next": "2026-12-26T17:05:20Z",
 "read": "2026-12-25T15:56:24Z"
 },
 "lv/achievers": {
@@ -5721,7 +5717,7 @@
 },
 "full": "2026-12-25T19:58:41Z",
 "jobs": 18,
-"next": "2026-12-26T16:49:18Z",
+"next": "2026-12-26T17:05:02Z",
 "read": "2026-12-23T19:42:15Z"
 },
 "lv/aeratechnology": {
@@ -5731,7 +5727,7 @@
 },
 "full": "2026-12-25T19:58:24Z",
 "jobs": 19,
-"next": "2026-12-26T16:49:18Z",
+"next": "2026-12-26T17:05:03Z",
 "read": "2026-12-23T19:42:22Z"
 },
 "lv/ampd-energy": {
@@ -5741,7 +5737,7 @@
 },
 "full": "2026-12-25T19:57:56Z",
 "jobs": 9,
-"next": "2026-12-26T16:49:17Z",
+"next": "2026-12-26T17:05:01Z",
 "read": "2026-12-23T19:42:14Z"
 },
 "lv/appzen": {
@@ -5751,7 +5747,7 @@
 },
 "full": "2026-12-25T19:58:01Z",
 "jobs": 15,
-"next": "2026-12-26T16:49:24Z",
+"next": "2026-12-26T17:05:09Z",
 "read": "2026-12-23T19:42:15Z"
 },
 "lv/asapp-2": {
@@ -5761,7 +5757,7 @@
 },
 "full": "2026-12-25T19:58:11Z",
 "jobs": 14,
-"next": "2026-12-26T16:49:01Z",
+"next": "2026-12-26T17:04:45Z",
 "read": "2026-12-23T19:42:16Z"
 },
 "lv/cambiumnetworks": {
@@ -5771,7 +5767,7 @@
 },
 "full": "2026-12-25T19:58:06Z",
 "jobs": 3,
-"next": "2026-12-26T16:48:42Z",
+"next": "2026-12-26T17:04:28Z",
 "read": "2026-12-23T19:42:18Z"
 },
 "lv/coupa": {
@@ -5779,9 +5775,9 @@
 "etags": {
 "https://api.lever.co/v0/postings/coupa?mode=json": "W/\"caf58-XTRNQbxmNIMzPykpCalDpxS9Ujw\""
 },
-"full": "2026-12-25T16:40:02Z",
+"full": "2026-12-26T16:49:51Z",
 "jobs": 41,
-"next": "2026-12-26T16:49:07Z",
+"next": "2026-12-26T17:04:51Z",
 "read": "2026-12-22T16:21:49Z"
 },
 "lv/cred": {
@@ -5789,9 +5785,9 @@
 "etags": {
 "https://api.lever.co/v0/postings/cred?mode=json": "W/\"23f8d-bdJC44P5cuECDa0QB2xatqXNOfw\""
 },
-"full": "2026-12-25T16:40:36Z",
+"full": "2026-12-26T16:49:51Z",
 "jobs": 15,
-"next": "2026-12-26T16:49:07Z",
+"next": "2026-12-26T17:04:51Z",
 "read": "2026-12-22T16:21:56Z"
 },
 "lv/crytek": {
@@ -5799,9 +5795,9 @@
 "etags": {
 "https://api.lever.co/v0/postings/crytek?mode=json": "W/\"161d6-xpzoik/hXdMgWn9JcMMajE9y+pY\""
 },
-"full": "2026-12-25T16:40:05Z",
+"full": "2026-12-26T16:49:30Z",
 "jobs": 7,
-"next": "2026-12-26T16:48:44Z",
+"next": "2026-12-26T17:04:30Z",
 "read": "2026-12-22T16:21:36Z"
 },
 "lv/dexcarehealth": {
@@ -5811,7 +5807,7 @@
 },
 "full": "2026-12-25T19:58:03Z",
 "jobs": 1,
-"next": "2026-12-26T16:48:48Z",
+"next": "2026-12-26T17:04:33Z",
 "read": "2026-12-23T19:42:18Z"
 },
 "lv/dnb": {
@@ -5821,7 +5817,7 @@
 },
 "full": "2026-12-25T19:58:39Z",
 "jobs": 82,
-"next": "2026-12-26T16:49:15Z",
+"next": "2026-12-26T17:04:57Z",
 "read": "2026-12-23T19:42:19Z"
 },
 "lv/dozee": {
@@ -5831,20 +5827,18 @@
 },
 "full": "2026-12-25T19:58:28Z",
 "jobs": 39,
-"next": "2026-12-26T16:49:38Z",
+"next": "2026-12-26T17:05:23Z",
 "read": "2026-12-23T19:42:34Z"
 },
 "lv/emma-sleep": {
-"bad": 1,
-"error": "TimeoutError",
+"bad": 0,
 "etags": {
 "https://api.lever.co/v0/postings/emma-sleep?mode=json": "W/\"a4bf6-a+61lT+F8mIbLX57zN/ZlPd62Qk\""
 },
-"full": "2026-12-25T16:40:27Z",
+"full": "2026-12-26T16:49:26Z",
 "jobs": 58,
-"next": "",
-"read": "2026-12-22T16:21:35Z",
-"trouble": "2026-12-26T16:34:08Z"
+"next": "2026-12-26T17:04:26Z",
+"read": "2026-12-22T16:21:35Z"
 },
 "lv/entrata": {
 "bad": 0,
@@ -5853,7 +5847,7 @@
 },
 "full": "2026-12-25T19:58:05Z",
 "jobs": 34,
-"next": "2026-12-26T16:49:05Z",
+"next": "2026-12-26T17:04:53Z",
 "read": "2026-12-23T19:42:21Z"
 },
 "lv/everbridge": {
@@ -5863,7 +5857,7 @@
 },
 "full": "2026-12-25T19:57:52Z",
 "jobs": 26,
-"next": "2026-12-26T16:49:27Z",
+"next": "2026-12-26T17:05:12Z",
 "read": "2026-12-23T19:42:26Z"
 },
 "lv/finn": {
@@ -5871,9 +5865,9 @@
 "etags": {
 "https://api.lever.co/v0/postings/finn?mode=json": "W/\"6294d-jF2voFUIFiRx7PAmRsIziwLjMSA\""
 },
-"full": "2026-12-25T16:40:19Z",
+"full": "2026-12-26T16:49:38Z",
 "jobs": 33,
-"next": "2026-12-26T16:48:54Z",
+"next": "2026-12-26T17:04:38Z",
 "read": "2026-12-22T16:21:35Z"
 },
 "lv/floqast": {
@@ -5883,7 +5877,7 @@
 },
 "full": "2026-12-25T19:58:09Z",
 "jobs": 44,
-"next": "2026-12-26T16:49:06Z",
+"next": "2026-12-26T17:04:49Z",
 "read": "2026-12-23T19:42:23Z"
 },
 "lv/freiheit-2": {
@@ -5891,9 +5885,9 @@
 "etags": {
 "https://api.lever.co/v0/postings/freiheit-2?mode=json": "W/\"1fd1a-Dxv9AVsP+vefDAMxsj7AD6RSniQ\""
 },
-"full": "2026-12-25T16:40:21Z",
+"full": "2026-12-26T16:49:36Z",
 "jobs": 10,
-"next": "2026-12-26T16:48:52Z",
+"next": "2026-12-26T17:04:36Z",
 "read": "2026-12-22T16:21:37Z"
 },
 "lv/gohighlevel": {
@@ -5901,9 +5895,9 @@
 "etags": {
 "https://api.lever.co/v0/postings/gohighlevel?mode=json": "W/\"29d889-qAr+Li01zX72IlXvbFrwfADB3c8\""
 },
-"full": "2026-12-25T16:40:11Z",
+"full": "2026-12-26T16:49:28Z",
 "jobs": 79,
-"next": "2026-12-26T16:48:42Z",
+"next": "2026-12-26T17:04:28Z",
 "read": "2026-12-22T16:21:51Z"
 },
 "lv/hevodata": {
@@ -5913,7 +5907,7 @@
 },
 "full": "2026-12-25T19:58:34Z",
 "jobs": 39,
-"next": "2026-12-26T16:48:56Z",
+"next": "2026-12-26T17:04:41Z",
 "read": "2026-12-23T19:42:35Z"
 },
 "lv/insiderone": {
@@ -5921,9 +5915,9 @@
 "etags": {
 "https://api.lever.co/v0/postings/insiderone?mode=json": "W/\"28b87e-SAaAGF6Mnb+/1Htkol80FsOvxLQ\""
 },
-"full": "2026-12-25T16:40:29Z",
+"full": "2026-12-26T16:49:59Z",
 "jobs": 106,
-"next": "2026-12-26T16:49:16Z",
+"next": "2026-12-26T17:04:59Z",
 "read": "2026-12-22T16:21:45Z"
 },
 "lv/ion": {
@@ -5933,7 +5927,7 @@
 },
 "full": "2026-12-26T16:04:06Z",
 "jobs": 109,
-"next": "2026-12-26T16:49:35Z",
+"next": "2026-12-26T17:05:19Z",
 "read": "2026-12-25T15:56:21Z"
 },
 "lv/jumpcloud": {
@@ -5941,9 +5935,9 @@
 "etags": {
 "https://api.lever.co/v0/postings/jumpcloud?mode=json": "W/\"7cccf-gITqdN0klxybxbcMwJqGtDEgzkk\""
 },
-"full": "2026-12-25T16:39:59Z",
+"full": "2026-12-26T16:49:53Z",
 "jobs": 28,
-"next": "2026-12-26T16:49:10Z",
+"next": "2026-12-26T17:04:53Z",
 "read": "2026-12-22T16:21:49Z"
 },
 "lv/justwatch": {
@@ -5951,9 +5945,9 @@
 "etags": {
 "https://api.lever.co/v0/postings/justwatch?mode=json": "W/\"1da2a-bze5nKmqBruRruA8zHW33I8kb+Y\""
 },
-"full": "2026-12-25T16:40:12Z",
+"full": "2026-12-26T16:49:34Z",
 "jobs": 10,
-"next": "2026-12-26T16:48:49Z",
+"next": "2026-12-26T17:04:34Z",
 "read": "2026-12-22T16:21:34Z"
 },
 "lv/meesho": {
@@ -5961,9 +5955,9 @@
 "etags": {
 "https://api.lever.co/v0/postings/meesho?mode=json": "W/\"fc8cf-fued/yif1l0SBdTwbvxczZ3+lYk\""
 },
-"full": "2026-12-25T16:40:16Z",
+"full": "2026-12-26T16:49:47Z",
 "jobs": 63,
-"next": "2026-12-26T16:49:04Z",
+"next": "2026-12-26T17:04:47Z",
 "read": "2026-12-22T16:22:02Z"
 },
 "lv/mendix": {
@@ -5971,9 +5965,9 @@
 "etags": {
 "https://api.lever.co/v0/postings/mendix?mode=json": "W/\"dfa9c-mvyKb14MEmALv09f3MQ3/i5Zo0U\""
 },
-"full": "2026-12-25T16:40:35Z",
+"full": "2026-12-26T16:49:33Z",
 "jobs": 29,
-"next": "2026-12-26T16:48:46Z",
+"next": "2026-12-26T17:04:33Z",
 "read": "2026-12-22T16:21:40Z"
 },
 "lv/mindtickle": {
@@ -5981,9 +5975,9 @@
 "etags": {
 "https://api.lever.co/v0/postings/mindtickle?mode=json": "W/\"5eee3-MMvQ7bJLmE1GsJWlxEjsiV3zHas\""
 },
-"full": "2026-12-25T16:40:13Z",
+"full": "2026-12-26T16:49:47Z",
 "jobs": 17,
-"next": "2026-12-26T16:49:04Z",
+"next": "2026-12-26T17:04:47Z",
 "read": "2026-12-22T16:21:52Z"
 },
 "lv/modeln": {
@@ -5993,7 +5987,7 @@
 },
 "full": "2026-12-25T19:58:12Z",
 "jobs": 10,
-"next": "2026-12-26T16:49:25Z",
+"next": "2026-12-26T17:05:11Z",
 "read": "2026-12-23T19:42:24Z"
 },
 "lv/moonpay": {
@@ -6003,7 +5997,7 @@
 },
 "full": "2026-12-25T19:57:48Z",
 "jobs": 21,
-"next": "2026-12-26T16:48:46Z",
+"next": "2026-12-26T17:04:32Z",
 "read": "2026-12-23T19:42:25Z"
 },
 "lv/netomi": {
@@ -6013,7 +6007,7 @@
 },
 "full": "2026-12-25T19:57:54Z",
 "jobs": 19,
-"next": "2026-12-26T16:48:55Z",
+"next": "2026-12-26T17:04:39Z",
 "read": "2026-12-23T19:42:27Z"
 },
 "lv/neuron7": {
@@ -6023,7 +6017,7 @@
 },
 "full": "2026-12-25T19:58:29Z",
 "jobs": 19,
-"next": "2026-12-26T16:49:31Z",
+"next": "2026-12-26T17:05:15Z",
 "read": "2026-12-23T19:42:26Z"
 },
 "lv/nium": {
@@ -6031,9 +6025,9 @@
 "etags": {
 "https://api.lever.co/v0/postings/nium?mode=json": "W/\"deae3-KNw90ipV4izt83i/kkA6UzbDjH4\""
 },
-"full": "2026-12-25T16:40:13Z",
+"full": "2026-12-26T16:49:43Z",
 "jobs": 40,
-"next": "2026-12-26T16:48:59Z",
+"next": "2026-12-26T17:04:43Z",
 "read": "2026-12-22T16:21:46Z"
 },
 "lv/octoenergy": {
@@ -6041,9 +6035,9 @@
 "etags": {
 "https://api.lever.co/v0/postings/octoenergy?mode=json": "W/\"2726c4-nlbrV5kXRHx5BjnXUNQ2akjcdsM\""
 },
-"full": "2026-12-25T16:40:05Z",
+"full": "2026-12-26T16:50:30Z",
 "jobs": 162,
-"next": "2026-12-26T16:49:36Z",
+"next": "2026-12-26T17:05:30Z",
 "read": "2026-12-22T16:21:39Z"
 },
 "lv/onit": {
@@ -6053,7 +6047,7 @@
 },
 "full": "2026-12-25T19:58:37Z",
 "jobs": 14,
-"next": "2026-12-26T16:49:38Z",
+"next": "2026-12-26T17:05:22Z",
 "read": "2026-12-23T19:42:27Z"
 },
 "lv/palantir": {
@@ -6061,9 +6055,9 @@
 "etags": {
 "https://api.lever.co/v0/postings/palantir?mode=json": "W/\"5f2b39-CzNhzV4GtBGjj4Ni/LNI/bZuzDI\""
 },
-"full": "2026-12-25T16:40:36Z",
+"full": "2026-12-26T16:50:10Z",
 "jobs": 315,
-"next": "2026-12-26T16:49:23Z",
+"next": "2026-12-26T17:05:10Z",
 "read": "2026-12-22T16:21:44Z"
 },
 "lv/paralleldomain": {
@@ -6073,7 +6067,7 @@
 },
 "full": "2026-12-25T18:26:43Z",
 "jobs": 7,
-"next": "2026-12-26T16:48:58Z",
+"next": "2026-12-26T17:04:42Z",
 "read": "2026-12-23T18:10:32Z"
 },
 "lv/parallelwireless": {
@@ -6083,7 +6077,7 @@
 },
 "full": "2026-12-26T16:03:57Z",
 "jobs": 55,
-"next": "2026-12-26T16:49:26Z",
+"next": "2026-12-26T17:05:11Z",
 "read": "2026-12-25T15:56:18Z"
 },
 "lv/paytm": {
@@ -6091,9 +6085,9 @@
 "etags": {
 "https://api.lever.co/v0/postings/paytm?mode=json": "W/\"2cc716-O/tCndajmNBAvVAF0DYla78PtpU\""
 },
-"full": "2026-12-25T16:40:26Z",
+"full": "2026-12-26T16:50:15Z",
 "jobs": 188,
-"next": "2026-12-26T16:49:29Z",
+"next": "2026-12-26T17:05:15Z",
 "read": "2026-12-22T16:21:54Z"
 },
 "lv/paytmpayments": {
@@ -6101,9 +6095,9 @@
 "etags": {
 "https://api.lever.co/v0/postings/paytmpayments?mode=json": "W/\"e40729-kaVsQYJFq+ykJO+OyqZc8C8L1TE\""
 },
-"full": "2026-12-25T16:40:44Z",
+"full": "2026-12-26T16:50:00Z",
 "jobs": 1189,
-"next": "2026-12-26T16:49:16Z",
+"next": "2026-12-26T17:05:00Z",
 "read": "2026-12-22T16:21:55Z"
 },
 "lv/pditechnologies": {
@@ -6113,7 +6107,7 @@
 },
 "full": "2026-12-25T19:58:45Z",
 "jobs": 26,
-"next": "2026-12-26T16:49:28Z",
+"next": "2026-12-26T17:05:23Z",
 "read": "2026-12-23T19:42:28Z"
 },
 "lv/peoplegrove": {
@@ -6123,7 +6117,7 @@
 },
 "full": "2026-12-26T16:03:25Z",
 "jobs": 9,
-"next": "2026-12-26T16:48:54Z",
+"next": "2026-12-26T17:04:38Z",
 "read": "2026-12-25T15:56:30Z"
 },
 "lv/perforce": {
@@ -6133,7 +6127,7 @@
 },
 "full": "2026-12-26T16:18:52Z",
 "jobs": 12,
-"next": "2026-12-26T16:49:00Z",
+"next": "2026-12-26T17:04:44Z",
 "read": "2026-12-25T15:56:22Z"
 },
 "lv/pigment": {
@@ -6141,9 +6135,9 @@
 "etags": {
 "https://api.lever.co/v0/postings/pigment?mode=json": "W/\"1c5b10-TeERV0GzhC7jEcT7gWcqrYGC4MI\""
 },
-"full": "2026-12-25T16:40:45Z",
+"full": "2026-12-26T16:49:53Z",
 "jobs": 117,
-"next": "2026-12-26T16:49:12Z",
+"next": "2026-12-26T17:04:53Z",
 "read": "2026-12-22T16:21:43Z"
 },
 "lv/saviynt": {
@@ -6151,9 +6145,9 @@
 "etags": {
 "https://api.lever.co/v0/postings/saviynt?mode=json": "W/\"dac32-PbPMsYamwWI6W8TAKUsRIH4wfy4\""
 },
-"full": "2026-12-25T16:40:30Z",
+"full": "2026-12-26T16:50:04Z",
 "jobs": 59,
-"next": "2026-12-26T16:49:20Z",
+"next": "2026-12-26T17:05:04Z",
 "read": "2026-12-22T16:21:49Z"
 },
 "lv/sonarsource": {
@@ -6161,9 +6155,9 @@
 "etags": {
 "https://api.lever.co/v0/postings/sonarsource?mode=json": "W/\"1c73de-Vj/kBaqyDuV3RLp14ZL3ITxsyRA\""
 },
-"full": "2026-12-25T16:40:31Z",
+"full": "2026-12-26T16:49:29Z",
 "jobs": 110,
-"next": "2026-12-26T16:48:43Z",
+"next": "2026-12-26T17:04:29Z",
 "read": "2026-12-22T16:21:38Z"
 },
 "lv/spreetail": {
@@ -6173,7 +6167,7 @@
 },
 "full": "2026-12-25T19:58:42Z",
 "jobs": 34,
-"next": "2026-12-26T16:49:32Z",
+"next": "2026-12-26T17:05:30Z",
 "read": "2026-12-23T19:42:30Z"
 },
 "lv/sysdig": {
@@ -6181,9 +6175,9 @@
 "etags": {
 "https://api.lever.co/v0/postings/sysdig?mode=json": "W/\"5de04-2pgzNOENZx6MyPeaaBj3elypaqA\""
 },
-"full": "2026-12-25T16:40:33Z",
+"full": "2026-12-26T16:50:06Z",
 "jobs": 43,
-"next": "2026-12-26T16:49:20Z",
+"next": "2026-12-26T17:05:06Z",
 "read": "2026-12-22T16:21:52Z"
 },
 "lv/upscale-ai": {
@@ -6193,7 +6187,7 @@
 },
 "full": "2026-12-26T16:04:06Z",
 "jobs": 42,
-"next": "2026-12-26T16:49:33Z",
+"next": "2026-12-26T17:05:18Z",
 "read": "2026-12-25T15:56:20Z"
 },
 "lv/valgenesis": {
@@ -6203,7 +6197,7 @@
 },
 "full": "2026-12-26T16:03:52Z",
 "jobs": 11,
-"next": "2026-12-26T16:49:22Z",
+"next": "2026-12-26T17:05:06Z",
 "read": "2026-12-25T15:56:19Z"
 },
 "lv/veeva": {
@@ -6211,9 +6205,9 @@
 "etags": {
 "https://api.lever.co/v0/postings/veeva?mode=json": "W/\"ba70a1-BDcG28FuA0dTm+Z2EaySRXawV2Q\""
 },
-"full": "2026-12-25T16:40:22Z",
+"full": "2026-12-26T16:50:09Z",
 "jobs": 869,
-"next": "2026-12-26T16:49:24Z",
+"next": "2026-12-26T17:05:09Z",
 "read": "2026-12-22T16:21:44Z"
 },
 "lv/vendavo": {
@@ -6223,7 +6217,7 @@
 },
 "full": "2026-12-25T19:58:31Z",
 "jobs": 8,
-"next": "2026-12-26T16:49:13Z",
+"next": "2026-12-26T17:04:55Z",
 "read": "2026-12-23T19:42:30Z"
 },
 "lv/wmg": {
@@ -6233,7 +6227,7 @@
 },
 "full": "2026-12-25T19:58:30Z",
 "jobs": 34,
-"next": "2026-12-26T16:48:55Z",
+"next": "2026-12-26T17:04:40Z",
 "read": "2026-12-23T19:42:31Z"
 },
 "lv/xsolla": {
@@ -6243,7 +6237,7 @@
 },
 "full": "2026-12-25T18:27:04Z",
 "jobs": 177,
-"next": "2026-12-26T16:49:32Z",
+"next": "2026-12-26T17:05:27Z",
 "read": "2026-12-23T18:10:34Z"
 },
 "lv/zeta": {
@@ -6251,9 +6245,9 @@
 "etags": {
 "https://api.lever.co/v0/postings/zeta?mode=json": "W/\"e9455-/6WTgY7J+9bapB995Qjwng+0/Yw\""
 },
-"full": "2026-12-25T16:40:14Z",
+"full": "2026-12-26T16:49:37Z",
 "jobs": 31,
-"next": "2026-12-26T16:48:53Z",
+"next": "2026-12-26T17:04:37Z",
 "read": "2026-12-22T16:21:45Z"
 },
 "lv/zurichinstruments": {
@@ -6263,7 +6257,7 @@
 },
 "full": "2026-12-25T18:27:12Z",
 "jobs": 13,
-"next": "2026-12-26T16:49:16Z",
+"next": "2026-12-26T17:05:00Z",
 "read": "2026-12-23T18:10:34Z"
 },
 "or/akamai": {
@@ -6271,9 +6265,9 @@
 "etags": {
 "no tag": ""
 },
-"full": "2026-12-26T10:42:42Z",
+"full": "2026-12-26T16:49:28Z",
 "jobs": 18,
-"next": "2026-12-26T16:48:34Z",
+"next": "2026-12-26T17:19:28Z",
 "read": "2026-12-25T16:25:49Z"
 },
 "or/amex": {
@@ -6283,7 +6277,7 @@
 },
 "full": "2026-12-26T16:18:33Z",
 "jobs": 59,
-"next": "2026-12-26T16:48:33Z",
+"next": "2026-12-26T17:19:28Z",
 "read": "2026-12-22T19:48:00Z"
 },
 "or/bny": {
@@ -6291,9 +6285,9 @@
 "etags": {
 "no tag": ""
 },
-"full": "2026-12-26T10:42:43Z",
+"full": "2026-12-26T16:49:31Z",
 "jobs": 132,
-"next": "2026-12-26T16:48:36Z",
+"next": "2026-12-26T17:19:31Z",
 "read": "2026-12-25T16:25:52Z"
 },
 "or/cummins": {
@@ -6301,9 +6295,9 @@
 "etags": {
 "no tag": ""
 },
-"full": "2026-12-26T10:42:46Z",
+"full": "2026-12-26T16:49:34Z",
 "jobs": 143,
-"next": "2026-12-26T16:48:40Z",
+"next": "2026-12-26T17:19:34Z",
 "read": "2026-12-25T16:26:12Z"
 },
 "or/dell": {
@@ -6313,7 +6307,7 @@
 },
 "full": "2026-12-26T16:18:34Z",
 "jobs": 60,
-"next": "2026-12-26T16:48:34Z",
+"next": "2026-12-26T17:19:28Z",
 "read": "2026-12-22T19:47:58Z"
 },
 "or/diebold": {
@@ -6321,9 +6315,9 @@
 "etags": {
 "no tag": ""
 },
-"full": "2026-12-26T10:42:45Z",
+"full": "2026-12-26T16:49:32Z",
 "jobs": 21,
-"next": "2026-12-26T16:48:36Z",
+"next": "2026-12-26T17:19:32Z",
 "read": "2026-12-25T16:26:05Z"
 },
 "or/dtcc": {
@@ -6341,9 +6335,9 @@
 "etags": {
 "no tag": ""
 },
-"full": "2026-12-26T10:42:51Z",
+"full": "2026-12-26T16:49:38Z",
 "jobs": 369,
-"next": "2026-12-26T16:48:42Z",
+"next": "2026-12-26T17:19:38Z",
 "read": "2026-12-25T16:26:34Z"
 },
 "or/fortive": {
@@ -6351,9 +6345,9 @@
 "etags": {
 "no tag": ""
 },
-"full": "2026-12-26T10:42:42Z",
+"full": "2026-12-26T16:49:28Z",
 "jobs": 45,
-"next": "2026-12-26T16:48:33Z",
+"next": "2026-12-26T17:19:28Z",
 "read": "2026-12-25T16:26:03Z"
 },
 "or/goldmansachs": {
@@ -6361,9 +6355,9 @@
 "etags": {
 "no tag": ""
 },
-"full": "2026-12-26T10:42:43Z",
+"full": "2026-12-26T16:49:30Z",
 "jobs": 145,
-"next": "2026-12-26T16:48:35Z",
+"next": "2026-12-26T17:19:30Z",
 "read": "2026-12-25T16:25:56Z"
 },
 "or/harmonic": {
@@ -6371,9 +6365,9 @@
 "etags": {
 "no tag": ""
 },
-"full": "2026-12-26T10:42:40Z",
+"full": "2026-12-26T16:49:27Z",
 "jobs": 12,
-"next": "2026-12-26T16:48:33Z",
+"next": "2026-12-26T17:19:27Z",
 "read": "2026-12-25T16:26:04Z"
 },
 "or/honeywell": {
@@ -6381,9 +6375,9 @@
 "etags": {
 "no tag": ""
 },
-"full": "2026-12-26T10:42:46Z",
-"jobs": 234,
-"next": "2026-12-26T16:48:38Z",
+"full": "2026-12-26T16:49:33Z",
+"jobs": 235,
+"next": "2026-12-26T17:19:33Z",
 "read": "2026-12-25T16:25:51Z"
 },
 "or/honeywell-aerospace": {
@@ -6391,9 +6385,9 @@
 "etags": {
 "no tag": ""
 },
-"full": "2026-12-26T10:42:40Z",
+"full": "2026-12-26T16:49:28Z",
 "jobs": 55,
-"next": "2026-12-26T16:48:33Z",
+"next": "2026-12-26T17:19:28Z",
 "read": "2026-12-25T16:25:46Z"
 },
 "or/ibs": {
@@ -6411,9 +6405,9 @@
 "etags": {
 "no tag": ""
 },
-"full": "2026-12-26T10:42:40Z",
+"full": "2026-12-26T16:49:28Z",
 "jobs": 36,
-"next": "2026-12-26T16:48:33Z",
+"next": "2026-12-26T17:19:28Z",
 "read": "2026-12-25T16:25:57Z"
 },
 "or/kroll": {
@@ -6431,17 +6425,19 @@
 "etags": {
 "no tag": ""
 },
-"full": "2026-12-26T10:42:46Z",
+"full": "2026-12-26T16:49:33Z",
 "jobs": 201,
-"next": "2026-12-26T16:48:39Z",
+"next": "2026-12-26T17:19:33Z",
 "read": "2026-12-25T16:26:23Z"
 },
 "or/oracle": {
 "bad": 0,
-"etags": {},
+"etags": {
+"no tag": ""
+},
 "full": "2026-12-26T16:18:44Z",
 "jobs": 435,
-"next": "2026-12-26T16:48:44Z",
+"next": "2026-12-26T17:19:40Z",
 "read": "2026-12-22T19:49:18Z"
 },
 "or/pearson": {
@@ -6449,9 +6445,9 @@
 "etags": {
 "no tag": ""
 },
-"full": "2026-12-26T10:42:42Z",
+"full": "2026-12-26T16:49:30Z",
 "jobs": 55,
-"next": "2026-12-26T16:48:35Z",
+"next": "2026-12-26T17:19:30Z",
 "read": "2026-12-25T16:26:12Z"
 },
 "or/ti": {
@@ -6459,9 +6455,9 @@
 "etags": {
 "no tag": ""
 },
-"full": "2026-12-26T10:42:42Z",
+"full": "2026-12-26T16:49:28Z",
 "jobs": 119,
-"next": "2026-12-26T16:48:34Z",
+"next": "2026-12-26T17:19:28Z",
 "read": "2026-12-25T16:25:49Z"
 },
 "or/uber": {
@@ -6471,7 +6467,7 @@
 },
 "full": "2026-12-26T16:18:45Z",
 "jobs": 933,
-"next": "2026-12-26T16:48:45Z",
+"next": "2026-12-26T17:19:34Z",
 "read": "2026-12-22T19:48:07Z"
 },
 "or/ulsolutions": {
@@ -6479,9 +6475,9 @@
 "etags": {
 "no tag": ""
 },
-"full": "2026-12-26T10:42:41Z",
+"full": "2026-12-26T16:49:31Z",
 "jobs": 43,
-"next": "2026-12-26T16:48:36Z",
+"next": "2026-12-26T17:19:31Z",
 "read": "2026-12-25T16:26:05Z"
 },
 "or/vertiv": {
@@ -6489,9 +6485,9 @@
 "etags": {
 "no tag": ""
 },
-"full": "2026-12-26T10:42:46Z",
+"full": "2026-12-26T16:49:33Z",
 "jobs": 242,
-"next": "2026-12-26T16:48:38Z",
+"next": "2026-12-26T17:19:33Z",
 "read": "2026-12-25T16:26:01Z"
 },
 "pe/1komma5grad": {
@@ -7470,7 +7466,7 @@
 },
 "full": "2026-12-25T23:31:46Z",
 "jobs": 11,
-"next": "2026-12-26T16:47:57Z",
+"next": "2026-12-26T17:49:26Z",
 "read": "2026-12-23T22:45:09Z"
 },
 "pe/tawo-gmbh": {
@@ -7676,7 +7672,7 @@
 },
 "full": "2026-12-25T23:31:46Z",
 "jobs": 20,
-"next": "2026-12-26T16:47:56Z",
+"next": "2026-12-26T17:49:26Z",
 "read": "2026-12-23T22:45:09Z"
 },
 "rc/channable": {
@@ -7686,7 +7682,7 @@
 },
 "full": "2026-12-25T23:31:46Z",
 "jobs": 8,
-"next": "2026-12-26T16:47:56Z",
+"next": "2026-12-26T17:49:26Z",
 "read": "2026-12-23T22:45:09Z"
 },
 "rc/distribusion": {
@@ -7726,7 +7722,7 @@
 },
 "full": "2026-12-25T20:28:27Z",
 "jobs": 35,
-"next": "2026-12-26T16:47:56Z",
+"next": "2026-12-26T17:49:26Z",
 "read": "2026-12-23T19:42:13Z"
 },
 "rc/gridscale": {
@@ -7746,7 +7742,7 @@
 },
 "full": "2026-12-25T20:28:27Z",
 "jobs": 46,
-"next": "2026-12-26T16:47:56Z",
+"next": "2026-12-26T17:49:26Z",
 "read": "2026-12-23T19:42:13Z"
 },
 "rc/inovex": {
@@ -7826,7 +7822,7 @@
 },
 "full": "2026-12-25T20:28:28Z",
 "jobs": 195,
-"next": "2026-12-26T16:47:56Z",
+"next": "2026-12-26T17:49:27Z",
 "read": "2026-12-23T19:42:13Z"
 },
 "rc/tytantechnologiesgmbh": {
@@ -8973,7 +8969,7 @@
 },
 "full": "2026-12-25T20:28:27Z",
 "jobs": 11,
-"next": "2026-12-26T16:46:55Z",
+"next": "2026-12-26T18:49:26Z",
 "read": "2026-12-23T19:42:13Z"
 },
 "xf/adesso": {
@@ -9001,9 +8997,9 @@
 "etags": {
 "no tag": ""
 },
-"full": "2026-12-25T16:25:45Z",
+"full": "2026-12-26T16:49:27Z",
 "jobs": 178,
-"next": "2026-12-26T16:46:56Z",
+"next": "2026-12-26T18:49:27Z",
 "read": "2026-12-25T16:25:45Z"
 },
 "xf/atlasconsolidatedpteltd": {
@@ -9013,7 +9009,7 @@
 },
 "full": "2026-12-25T20:28:27Z",
 "jobs": 6,
-"next": "2026-12-26T16:46:55Z",
+"next": "2026-12-26T18:49:26Z",
 "read": "2026-12-23T19:42:13Z"
 },
 "xf/basf": {
@@ -9061,9 +9057,9 @@
 "etags": {
 "no tag": ""
 },
-"full": "2026-12-25T16:25:45Z",
-"jobs": 198,
-"next": "2026-12-26T16:46:56Z",
+"full": "2026-12-26T16:49:27Z",
+"jobs": 197,
+"next": "2026-12-26T18:49:27Z",
 "read": "2026-12-25T16:25:45Z"
 },
 "xf/colt": {
@@ -9091,9 +9087,9 @@
 "etags": {
 "no tag": ""
 },
-"full": "2026-12-25T16:25:43Z",
+"full": "2026-12-26T16:49:26Z",
 "jobs": 44,
-"next": "2026-12-26T16:46:55Z",
+"next": "2026-12-26T18:49:26Z",
 "read": "2026-12-25T16:25:43Z"
 },
 "xf/elsa": {
@@ -9103,7 +9099,7 @@
 },
 "full": "2026-12-25T20:28:27Z",
 "jobs": 7,
-"next": "2026-12-26T16:46:55Z",
+"next": "2026-12-26T18:49:26Z",
 "read": "2026-12-23T19:42:13Z"
 },
 "xf/exxonmobil": {
@@ -9111,9 +9107,9 @@
 "etags": {
 "no tag": ""
 },
-"full": "2026-12-25T16:25:43Z",
+"full": "2026-12-26T16:49:27Z",
 "jobs": 229,
-"next": "2026-12-26T16:46:56Z",
+"next": "2026-12-26T18:49:27Z",
 "read": "2026-12-25T16:25:43Z"
 },
 "xf/gft": {
@@ -9151,9 +9147,9 @@
 "etags": {
 "no tag": ""
 },
-"full": "2026-12-25T16:25:44Z",
+"full": "2026-12-26T16:49:28Z",
 "jobs": 94,
-"next": "2026-12-26T16:46:56Z",
+"next": "2026-12-26T18:49:28Z",
 "read": "2026-12-25T16:25:44Z"
 },
 "xf/heydata": {
@@ -9201,9 +9197,9 @@
 "etags": {
 "no tag": ""
 },
-"full": "2026-12-25T16:25:43Z",
+"full": "2026-12-26T16:49:27Z",
 "jobs": 556,
-"next": "2026-12-26T16:46:56Z",
+"next": "2026-12-26T18:49:27Z",
 "read": "2026-12-25T16:25:43Z"
 },
 "xf/mangopay": {
@@ -9221,9 +9217,9 @@
 "etags": {
 "no tag": ""
 },
-"full": "2026-12-25T16:25:43Z",
+"full": "2026-12-26T16:49:26Z",
 "jobs": 143,
-"next": "2026-12-26T16:46:55Z",
+"next": "2026-12-26T18:49:26Z",
 "read": "2026-12-25T16:25:43Z"
 },
 "xf/nomura": {
@@ -9231,9 +9227,9 @@
 "etags": {
 "no tag": ""
 },
-"full": "2026-12-25T16:25:44Z",
+"full": "2026-12-26T16:49:27Z",
 "jobs": 338,
-"next": "2026-12-26T16:46:56Z",
+"next": "2026-12-26T18:49:27Z",
 "read": "2026-12-25T16:25:44Z"
 },
 "xf/nutanix": {
@@ -9261,9 +9257,9 @@
 "etags": {
 "no tag": ""
 },
-"full": "2026-12-25T16:25:45Z",
+"full": "2026-12-26T16:49:28Z",
 "jobs": 141,
-"next": "2026-12-26T16:46:56Z",
+"next": "2026-12-26T18:49:28Z",
 "read": "2026-12-25T16:25:45Z"
 },
 "xf/providence": {
@@ -9271,9 +9267,9 @@
 "etags": {
 "no tag": ""
 },
-"full": "2026-12-25T16:25:45Z",
+"full": "2026-12-26T16:49:27Z",
 "jobs": 86,
-"next": "2026-12-26T16:46:56Z",
+"next": "2026-12-26T18:49:27Z",
 "read": "2026-12-25T16:25:45Z"
 },
 "xf/responsive": {
@@ -9281,9 +9277,9 @@
 "etags": {
 "no tag": ""
 },
-"full": "2026-12-25T16:25:46Z",
+"full": "2026-12-26T16:49:28Z",
 "jobs": 11,
-"next": "2026-12-26T16:46:57Z",
+"next": "2026-12-26T18:49:28Z",
 "read": "2026-12-25T16:25:46Z"
 },
 "xf/rohde-schwarz": {
@@ -9411,9 +9407,9 @@
 "etags": {
 "no tag": ""
 },
-"full": "2026-12-25T16:25:47Z",
+"full": "2026-12-26T16:49:29Z",
 "jobs": 391,
-"next": "2026-12-26T16:46:59Z",
+"next": "2026-12-26T18:49:29Z",
 "read": "2026-12-25T16:25:47Z"
 },
 "xf/zf": {
