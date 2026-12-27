@@ -473,3 +473,40 @@ def test_sitemap(web, folder):
     assert (a[0].where, a[0].date, a[0].url) == ("Hamburg or Berlin Germany", "", f"{top}/jobs/{names[0]}") and a[1:4] == ("DE", "Senior AI Engineer Recommendations", "ABOUT YOU")
     assert b[1:3] == ("DE", "Data Engineer") and buyer[4] == "title" and r.complete and len(r.ids) == 3
     assert "Python" in a[5] and "German" not in a[5] and calls[-1] != f"{top}/jobs/{names[2]}"              # only the job itself, and no page for a title that does not fit
+
+
+def test_portal(web, folder, monkeypatch):
+    """Sites with title and place in every address: only India, the date and the real title from the page, and no page for a title that does not fit."""
+    monkeypatch.setattr(sites, "PORTALS", {"acorn": "jobs.acorn.example", "birch": ("jobs.birch.example", "birch.example")})
+    names = {"acorn": ["job/bengaluru/data-engineer-c/44/101", "job/berlin/data-engineer/44/102", "job/pune/pastry-chef/44/103", "job/pune/old-data-engineer/44/104", "de/job/bengaluru/dateningenieur/44/101",
+                       "job/hyderabad/data-engineer-abroad/44/105", "job/noida/data-engineer-empty/44/106", "job/noida/data-engineer-closed/44/107", "about/india"],
+             "birch": ["careers/job/201-data-engineer-bangalore-india?domain=birch.example&amp;x=1", "careers/job/202-data-engineer-berlin-germany?domain=birch.example"]}
+    ago = lambda n: sites.before(n)
+    ad = lambda title, date, city="Bengaluru", land="IN": '<script type="application/ld+json">' + json.dumps({"@type": "JobPosting", "title": title, "datePosted": date, "description": f"<p>{AD}</p>",
+                                                          "jobLocation": [{"address": {"addressLocality": city, "addressCountry": land}}]}) + "</script>"
+    pages = {"101": ad("Data Engineer (C++ &amp; Python)", ago(2)), "104": ad("Data Engineer", ago(45)), "105": ad("Data Engineer", ago(1), "Hyderabad", "Pakistan"), "106": "<p>Sorry</p>",
+             "201-data-engineer-bangalore-india": ad("Data Engineer II", ago(3) + "T06:00:00", land={"@type": "Country", "name": "IN"})}
+
+    def answer(url, _):
+        if "sitemap.xml" in url:
+            b = "birch" if "birch" in url else "acorn"
+            return ("<urlset>" + "".join(f"<url><loc>https://jobs.{b}.example/{x}</loc></url>" for x in names[b]) + "</urlset>").encode()
+        if url.endswith("/107"):
+            raise sources.urllib.error.HTTPError(url, 404, "", {}, None)
+        return pages[url.partition("?")[0].rpartition("/")[2]].encode()
+    calls, p = web(answer), core.profile(core.read_kit(folder))
+    read = lambda b, known=frozenset(): sources.read_board(p, sources.Board("sm", b, b.title(), "all", "IN"), {}, set(known))
+    r = read("acorn")
+    a = next(x for x in r.new if x[0].id == "101")
+    assert (a[2], a[0].where, a[0].date, a[1], a[4]) == ("Data Engineer (C++ & Python)", "Bengaluru, India", ago(2), "IN", None) and "Python" in a[5]
+    assert r.ids == {"101", "103", "104", "105", "106", "107"} and r.complete and r.old == ["104"] and r.outside == ["105", "107"] and r.failed["106"][1] is None and set(r.failed) == r.late == {"106"}      # Berlin comes from another list
+    assert next(x for x in r.new if x[0].id == "103")[4] == "title" and not any("pastry" in u for u in calls)
+    n = len(calls)
+    assert not read("acorn", r.ids).new and len(calls) == n + 1                                             # known jobs: only the sitemap
+    names["acorn"].pop(0)
+    names["acorn"].pop(3)
+    assert "101" not in read("acorn", r.ids).ids                                                            # gone from the list = closed
+    b, = read("birch").new
+    assert (b[2], b[0].id, b[0].date, b[0].url) == ("Data Engineer II", "201", ago(3), "https://jobs.birch.example/careers/job/201-data-engineer-bangalore-india?domain=birch.example&x=1")
+    names["acorn"] = ["about/india"]
+    assert read("acorn").state == "error"                                                                   # another kind of file closes nothing

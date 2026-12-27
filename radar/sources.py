@@ -152,6 +152,7 @@ def read_board(p, board, etags, known, since="", again=(), stop=float("inf")):
                 r.facts[j.id] = (whole(j.ref)[:200], j.seen)
             if j.id in known and j.id not in again:
                 continue
+            known_as = j.id
             spot, title, firm = None, re.sub(r"[\s_]+", " ", whole(j.title or "")[:300]).strip(), board.name or whole(j.company)
             try:
                 # cut to lengths at which no strange text can slow the patterns down (tested)
@@ -175,13 +176,24 @@ def read_board(p, board, etags, known, since="", again=(), stop=float("inf")):
                 if not why and time.time() > stop:
                     r.late.add(j.id)
                     continue
+                if not why and j.system == "sm" and j.board in sites.PORTALS:                        # date, real title and place stand only on the page
+                    j, text = sites.advert(j)
+                    if not j:
+                        r.outside.append(known_as)
+                        continue
+                    if j.date and j.date < (since or sites.before(30)):
+                        r.old.append(j.id)
+                        continue
+                    title = re.sub(r"[\s_]+", " ", whole(j.title)[:300]).strip()
+                    why = title_out(p, title, firm)
+                    j = j._replace(text=text)
                 r.new.append((j._replace(text=None), spot, title, firm, why, None if why else whole(full_text(j)[:40000])))
             except Paused:
                 r.late.add(j.id)
                 r.refused = True
             except Exception:                                    # one broken ad never stops the board
                 r.late.add(j.id)
-                r.failed[j.id] = (j._replace(text=None), spot, title, firm)
+                r.failed[j.id] = (j._replace(text=None), None if j.system == "sm" and j.board in sites.PORTALS else spot, title, firm)          # a page without a job: never shown
     except sites.Cut:
         r.state = "cut"
     except Paused:

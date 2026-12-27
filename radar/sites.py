@@ -1,7 +1,7 @@
 """Readers for more job systems and for company sites with an open list. sources.py uses them.
 XML or JSON in one file: Personio pe, feeds xf, Recruitee rc, Workable wk, Lever in Europe le. In pages: Workday wd, Oracle or, Eightfold ef, Amazon am, Apple ap. Job pages named in a sitemap: sm."""
 import datetime, email.utils, hashlib, itertools, json, pathlib, re, time, xml.etree.ElementTree as ET
-from urllib.parse import urlencode, urlsplit
+from urllib.parse import quote, unquote, urlencode, urlsplit
 from . import core, sources
 
 LANDS = {"de": "Germany", "in": "India"}
@@ -18,6 +18,15 @@ FEEDS = {"google": "https://www.google.com/about/careers/applications/jobs/feed.
 # Only companies whose cluster answers. wd1, wd3, wd5 and wd504 refused four searches in a row (429, December 22, 2026): left alone
 WORKDAY = dict(x.split("=") for x in """salesforce=salesforce.wd12/External_Career_Site expedia=expedia.wd108/search postman=postman.wd108/careers jiostar=jiostar.wd102/JioStar""".split())
 SITEMAPS = {"aboutyou": ("https://corporate.aboutyou.de/__sitemap__/en.xml", "/en/career/jobs/")}
+# Career sites that name every job in their sitemap, with title and place in the address. Only the jobs in India are taken: company -> host, or (host, domain) for the sites of Eightfold
+PORTALS = {"synopsys": "careers.synopsys.com", "citi": "jobs.citi.com", "amgen": "careers.amgen.com", "arm": "careers.arm.com", "optum": "careers.unitedhealthgroup.com",
+           "paloaltonetworks": "jobs.paloaltonetworks.com", "cargill": "careers.cargill.com", "barclays": "search.jobs.barclays", "moodys": "careers.moodys.com", "comcast": "jobs.comcast.com",
+           "veeam": "careers.veeam.com", "blackrock": "careers.blackrock.com", "chevron": "careers.chevron.com", "parexel": "jobs.parexel.com", "intuit": "jobs.intuit.com", "sanofi": "jobs.sanofi.com",
+           "bd": "jobs.bd.com", "questdiagnostics": "careers.questdiagnostics.com", "carrier": "jobs.carrier.com", "astrazeneca": "careers.astrazeneca.com", "baxter": "jobs.baxter.com",
+           "capitalone": "www.capitalonecareers.com", "boeing": "jobs.boeing.com", "schwab": "www.schwabjobs.com", "ikea": "jobs.ikea.com",
+           "qualcomm": ("careers.qualcomm.com", "qualcomm.com"), "micron": ("careers.micron.com", "micron.com"), "vodafone": ("jobs.vodafone.com", "vodafone.com"), "slb": ("apply.slb.com", "slb.com"),
+           "kraftheinz": ("jobs.kraftheinz.com", "kraftheinz.com"), "trinet": ("jobs.trinet.com", "trinet.com"), "ralliant": ("ralliant.eightfold.ai", "ralliant.com"),
+           "whirlpool": ("jobs.whirlpool.com", "whirlpool.com")}
 ORACLE = {"oracle": ("eeho.fa.us2.oraclecloud.com", "CX_45001"), "uber": ("iaziqy.fa.ocs.oraclecloud.com", "UberCareers"),
           "amex": ("egug.fa.us2.oraclecloud.com", "CX_1"), "dell": ("enterpriseplatform.dell.com", "CX_1001"),
           "goldmansachs": ("hdpc.fa.us2.oraclecloud.com", "LateralHiring"), "honeywell": ("ibqbjb.fa.ocs.oraclecloud.com", "Honeywell"), "honeywell-aerospace": ("icfcjb.fa.ocs.oraclecloud.com", "Aerospace"),
@@ -246,6 +255,8 @@ def apple(b):
 
 def sitemap(b):
     """A company site that names every job page in its sitemap. Title and place stand in the address, the text on the page. All dates there are the day of the reading: not used."""
+    if b in PORTALS:
+        return [lambda start: portal(b)]
     url, path = SITEMAPS[b]
 
     def get(start):
@@ -256,6 +267,56 @@ def sitemap(b):
             jobs.append(sources.Job("sm", b, short(link), b, title, where.replace("-", " ").strip().title().replace(" Or ", " or "), "", "", link, None))
         return jobs, len(jobs), len(jobs)
     return [get]
+
+
+def portal(b):
+    """The jobs in India of a site in PORTALS. Addresses: /job/bengaluru/staff-engineer/44408/105003917776 or /careers/job/446722765024-staff-engineer-bangalore-india?domain=..."""
+    host, domain = PORTALS[b] if isinstance(PORTALS[b], tuple) else (PORTALS[b], "")
+    raw = sources.call("sm", f"https://{host}/careers/sitemap.xml?domain={domain}" if domain else f"https://{host}/sitemap.xml", raw=True)[0].decode("utf-8", "replace")
+    links = [core.html.unescape(x) for x in re.findall(r"<loc>\s*(https://[^<\s]+)", raw)]
+    jobs, some = {}, 0
+    for link in links:
+        path = unquote(urlsplit(link).path)
+        m = re.search(r"/careers/job/(?P<id>\d+)-(?P<title>[^/]+)$" if domain else r"/job/(?P<place>[^/]+)/(?P<title>[^/]+)/\d+/(?P<id>\d+)/?$", path)
+        if not m or urlsplit(link).hostname != host:
+            continue
+        some += 1
+        title = re.sub(r"[-_\s]+", " ", m["title"]).strip()
+        where = title if domain else m["place"].replace("-", " ")
+        if core.place(where) != "IN" or m["id"] in jobs and "/en/" not in path:
+            continue
+        jobs[m["id"]] = sources.Job("sm", b, m["id"], b, title[:1].upper() + title[1:], where if domain else where.title(), "in", "", quote(link, safe=":/?=&%+,;@()!'~"), None)
+    if not some:
+        raise LookupError("no jobs in the sitemap")              # another kind of file: never a reason to close all jobs
+    return list(jobs.values()), len(jobs), len(jobs)
+
+
+def advert(j):
+    """The page of a job of portal() -> (the job with its real title, place and date, text). None as job: it is closed or not in India."""
+    try:
+        page = sources.call("sm", j.url, raw=True)[0].decode("utf-8", "replace")
+    except sources.urllib.error.HTTPError as e:
+        if e.code in (404, 410):                                 # some sitemaps name jobs for days after they are closed
+            return None, ""
+        raise
+    found = []
+    for x in re.findall(r"(?s)<script[^>]*ld\+json[^>]*>(.*?)</script>", page):
+        if "JobPosting" in x:
+            x = json.loads(x, strict=False)
+            found += [y for y in (x if isinstance(x, list) else x.get("@graph") or [x]) if isinstance(y, dict) and y.get("@type") == "JobPosting" and y.get("description")]
+    ad, spots_ = found[0], []                                    # no such block: an error, and the job is tried again
+    places = ad.get("jobLocation") or []
+    for x in places if isinstance(places, list) else [places]:
+        a = (x.get("address") if isinstance(x, dict) else None) or {}
+        land = a.get("addressCountry") if isinstance(a, dict) else ""
+        if isinstance(a, dict):
+            spots_.append((str(a.get("addressLocality") or ""), str(land.get("name") or "") if isinstance(land, dict) else str(land or "")))
+    lands = [c for _, c in spots_ if c]
+    if lands and not any(core.place("", c) == "IN" or "india" in c.lower() for c in lands):
+        return None, ""
+    where = spots([x for x in spots_ if x[0]], "in")
+    title = re.sub(r"\s+", " ", core.html.unescape(str(ad.get("title") or ""))).strip()
+    return j._replace(title=title or j.title, where=where if core.place(where) == "IN" else "India", date=day(ad.get("datePosted"))), str(ad["description"])
 
 
 def posting(x):
@@ -303,6 +364,8 @@ def full_text(j):
     if j.system == "ef":
         host, domain = EIGHTFOLD[j.board.rpartition("-")[0]]
         return sources.call("ef", f"https://{host}/api/pcsx/position_details?position_id={j.id}&domain={domain}&hl=en")[0]["data"]["jobDescription"]
+    if j.board in PORTALS and j.system == "sm":
+        return advert(j)[1]
     page = sources.call(j.system, j.url, raw=True)[0].decode("utf-8", "replace")
     if j.system == "sm":
         page = re.sub(r"(?s)<(script|style|svg)\b.*?</\1>", " ", page)
