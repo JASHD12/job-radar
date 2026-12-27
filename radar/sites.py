@@ -14,7 +14,9 @@ FEEDS = {"google": "https://www.google.com/about/careers/applications/jobs/feed.
             "adidas": "jobs.adidas-group.com", "dlr": "jobs.dlr.de", "basf": "basf.jobs", "boehringer": "jobs.boehringer-ingelheim.com", "rwe": "jobs.rwe.com",
             "netapp": "jobs.netapp.com", "providence": "careers.providence.in", "nomura": "careers.nomura.com", "payu": "careers.payu.in", "mahindra": "jobs.mahindracareers.com",
             "heromotocorp": "jobs.heromotocorp.com", "exxonmobil": "jobs.exxonmobil.com", "volvo": "jobs.volvogroup.com", "colt": "joblistings.colt.net", "dynatrace": "apply.careers.dynatrace.com",
-            "idemia": "careers.idemia.com", "bt": "jobs.bt.com", "ametek": "jobs.ametek.com", "swissre": "careers.swissre.com", "responsive": "careers.responsive.io"}.items()}}
+            "idemia": "careers.idemia.com", "bt": "jobs.bt.com", "ametek": "jobs.ametek.com", "swissre": "careers.swissre.com", "responsive": "careers.responsive.io",
+            "vodafoneidea": "careers.vodafoneidea.com", "tatamotors": "careers.tatamotors.com", "reckitt": "careers.reckitt.com", "novonordisk": "careers.novonordisk.com", "danfoss": "jobs.danfoss.com",
+            "knorr-bremse": "careers.knorr-bremse.com", "dolby": "careers.dolby.com", "anz": "careers.anz.com", "worldline": "jobs.worldline.com", "hexagon": "careers.hexagon.com", "nec": "careers.nec.com"}.items()}}
 # Only companies whose cluster answers. wd1, wd3, wd5 and wd504 refused four searches in a row (429, December 22, 2026): left alone
 WORKDAY = dict(x.split("=") for x in """salesforce=salesforce.wd12/External_Career_Site expedia=expedia.wd108/search postman=postman.wd108/careers jiostar=jiostar.wd102/JioStar""".split())
 SITEMAPS = {"aboutyou": ("https://corporate.aboutyou.de/__sitemap__/en.xml", "/en/career/jobs/")}
@@ -34,7 +36,8 @@ ORACLE = {"oracle": ("eeho.fa.us2.oraclecloud.com", "CX_45001"), "uber": ("iaziq
           "ti": ("edbz.fa.us2.oraclecloud.com", "CX"), "vertiv": ("egup.fa.us2.oraclecloud.com", "CX"), "bny": ("eofe.fa.us2.oraclecloud.com", "CX_1001"), "jefferies": ("hdid.fa.us2.oraclecloud.com", "CX_1"),
           "dtcc": ("ebxr.fa.us2.oraclecloud.com", "CX_1"), "ibs": ("fa-etbm-saasfaprod1.fa.ocs.oraclecloud.com", "jobsearch"), "cummins": ("fa-espx-saasfaprod1.fa.ocs.oraclecloud.com", "CX_1"),
           "fortive": ("ejta.fa.us6.oraclecloud.com", "CX_2001"), "pearson": ("hccz.fa.em3.oraclecloud.com", "CX_2"), "kroll": ("hcxs.fa.us2.oraclecloud.com", "CX_1"),
-          "ulsolutions": ("fa-eups-saasfaprod1.fa.ocs.oraclecloud.com", "ULSolutionsCareers"), "harmonic": ("egmn.fa.us2.oraclecloud.com", "CX_1"), "diebold": ("eeug.fa.us6.oraclecloud.com", "CX")}
+          "ulsolutions": ("fa-eups-saasfaprod1.fa.ocs.oraclecloud.com", "ULSolutionsCareers"), "harmonic": ("egmn.fa.us2.oraclecloud.com", "CX_1"), "diebold": ("eeug.fa.us6.oraclecloud.com", "CX"),
+          "onsemi": ("hctz.fa.us2.oraclecloud.com", "CX_1001"), "tejas": ("iablcp.fa.ocs.oraclecloud.com", "TejasNetworks")}
 EIGHTFOLD = {"infineon": ("jobs.infineon.com", "infineon.com"), "morganstanley": ("morganstanley.eightfold.ai", "morganstanley.com"),
              "nvidia": ("jobs.nvidia.com", "nvidia.com"), "paypal": ("paypal.eightfold.ai", "paypal.com"),
              "eaton": ("eaton.eightfold.ai", "eaton.com"), "appliedmaterials": ("appliedmaterials.eightfold.ai", "appliedmaterials.com"),

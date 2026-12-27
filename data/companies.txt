@@ -83,3 +83,8 @@ or all - goldmansachs=Goldman_Sachs honeywell=Honeywell honeywell-aerospace=Hone
 xf all - netapp=NetApp providence=Providence nomura=Nomura payu=PayU mahindra=Mahindra heromotocorp=Hero_MotoCorp exxonmobil=ExxonMobil volvo=Volvo colt=Colt dynatrace=Dynatrace idemia=IDEMIA bt=BT ametek=AMETEK swissre=Swiss_Re responsive=Responsive
 ef all - eaton-in=Eaton appliedmaterials-in=Applied_Materials ericsson-in=Ericsson ukg-in=UKG hp-in=HP globalfoundries-in=GlobalFoundries dexcom-in=Dexcom
 sm all IN synopsys=Synopsys citi=Citi amgen=Amgen arm=Arm optum=Optum paloaltonetworks=Palo_Alto_Networks cargill=Cargill barclays=Barclays moodys=Moody's comcast=Comcast veeam=Veeam blackrock=BlackRock chevron=Chevron parexel=Parexel intuit=Intuit sanofi=Sanofi bd=BD questdiagnostics=Quest_Diagnostics carrier=Carrier astrazeneca=AstraZeneca baxter=Baxter capitalone=Capital_One boeing=Boeing schwab=Charles_Schwab ikea=IKEA
+sm all IN qualcomm=Qualcomm micron=Micron vodafone=Vodafone slb=SLB kraftheinz=Kraft_Heinz trinet=TriNet ralliant=Ralliant whirlpool=Whirlpool
+or all - onsemi=onsemi tejas=Tejas_Networks
+xf all - vodafoneidea=Vodafone_Idea tatamotors=Tata_Motors reckitt=Reckitt novonordisk=Novo_Nordisk danfoss=Danfoss knorr-bremse=Knorr-Bremse dolby=Dolby anz=ANZ worldline=Worldline hexagon=Hexagon nec=NEC
+gh all - rockstargames=Rockstar_Games roku=Roku observeai=Observe.AI tenstorrent=Tenstorrent verifone=Verifone flexport=Flexport fourkites=FourKites mixpanel=Mixpanel duolingo=Duolingo
+as all - gen-digital=Gen_Digital cloudbees=CloudBees
