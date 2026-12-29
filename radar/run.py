@@ -115,11 +115,14 @@ class Run:
             self.st.write_json(name, value)
         self.st.write(page.NAME, page.text(self, [line_of(r, 0) for r in self.dropped()], self.problems(), rows), page.BLOCK)
         self.st.write(page.MORE, page.more(self, rows), page.BLOCK)
-        if age(self.run.get("companies") or "2000-01-01T00:00:00Z") > 3 or not (self.st.root / page.FAR).exists():           # two large files that nobody needs to the minute
+        if age(self.run.get("companies") or "2000-01-01T00:00:00Z") > 3 or not all((self.st.root / name).exists() for name in page.FAR.values()):           # two large files that nobody needs to the minute
             self.run["companies"] = stamp()
-            far = page.shown(self, True)
-            best = page.few(far)
-            self.st.write(page.FAR, page.abroad(self, best, len(far)), page.BLOCK)
+            best = []
+            for area, name in page.FAR.items():
+                far = page.shown(self, area)
+                few = page.few(far)
+                best += few
+                self.st.write(name, page.abroad(self, few, len(far)), page.BLOCK)
             self.st.write(page.FIRMS, page.companies(self, rows + best, sites.ours().values()), page.BLOCK)
         self.st.push()
 
@@ -163,7 +166,7 @@ class Run:
         said = core.found({"own": self.p["names"], "gap": self.p["gap"]}, text)[0]                          # what the ad itself names, not the kit's word for it
         skill = lambda s: self.p["own"].get(core.words(s), s)
         weight = lambda s: -core.math.log((self.p["n"] + 1) / (self.p["df"][skill(s)] + 0.5)) * self.p["proof"].get(skill(s), 0)
-        rec.update(v=v, score=points, why=why, said=len(said or own), visa=core.visa(text) if rec["w"] == "AB" else "", own=sorted(said or own, key=lambda s: (weight(s), s))[:8], has=sorted(own), miss=sorted(gap), german=core.in_german(text), applied=self.done(rec, text), kit=self.pid, out=None)
+        rec.update(v=v, score=points, why=why, said=len(said or own), visa=core.visa(text, rec["w"] == "WW") if rec["w"] in core.FAR else "", own=sorted(said or own, key=lambda s: (weight(s), s))[:8], has=sorted(own), miss=sorted(gap), german=core.in_german(text), applied=self.done(rec, text), kit=self.pid, out=None)
         return self.rise(rec)
 
     def rise(self, rec):
@@ -173,13 +176,13 @@ class Run:
             rec["risen"] = stamp()                               # from now on the page shows it, perhaps only because of a new kit
         if rank > best:
             rec.pop("ai", None)
-        return rank > best and rec["w"] != "AB"                  # abroad: no mails and no AI calls
+        return rank > best and rec["w"] not in core.FAR                  # abroad: no mails and no AI calls
 
     def judge_again(self):
         """A new kit or new rules: judge all jobs with a stored text again, newest first."""
         stop = time.time() + self.cfg["seconds"]["judge_again"]
         old = [k for k, r in self.jobs.items() if r["kit"] != self.pid and age(r["first"]) <= 24 * self.cfg["keep_days"]["texts"] and not r.get("gone")]
-        for k in sorted(old, key=lambda k: (self.jobs[k]["w"] != "AB", self.jobs[k]["first"]), reverse=True):
+        for k in sorted(old, key=lambda k: (self.jobs[k]["w"] not in core.FAR, self.jobs[k]["first"]), reverse=True):
             if time.time() > stop:
                 break
             r = self.jobs[k]
@@ -209,9 +212,9 @@ class Run:
             if time.time() > stop:
                 return name, None
             b, again = self.boards.get(name, {}), self.status.get("again", {}).get(name, ())
-            full = dry or age(b.get("full")) > self.cfg["full_hours"].get(name[:2], 24) or name[:2] == "fh" and b.get("reader") != sites.READER        # from time to time all pages: only then closed jobs are noticed
+            full = dry or age(b.get("full")) > self.cfg["full_hours"].get(name[:2], 24) or b.get("reader") != sites.READER.get(name[:2], sites.READER[""])        # from time to time all pages: only then closed jobs are noticed
             return name, (full, sources.read_board(self.p, self.list[name], {} if full else b.get("etags", {}), known[name], since, again, stop))
-        known = {n: set() if dry else set(self.st.seen(*n.split("/", 1))) for n in names}
+        known = {n: set() if dry else set(self.forget(n) or self.st.seen(*n.split("/", 1))) for n in names}
         groups = collections.defaultdict(list)
         for n in names:
             groups[sources.sites.line(*n.split("/", 1))].append(n)
@@ -224,8 +227,16 @@ class Run:
             for pool in pools:
                 pool.shutdown(cancel_futures=True)
 
+    def forget(self, name):
+        """Company sites: which pages are not for us is remembered, so new places need one new look at them. Only once, or the search never gets to the end."""
+        b = self.boards.get(name, {})
+        if name[:2] == "sm" and b.get("read") and b.get("reader") != sites.READER[""]:
+            seen = self.st.seen(*name.split("/", 1))
+            self.st.save_seen(*name.split("/", 1), {i: s for i, s in seen.items() if f"{name}/{i}" in self.jobs})
+            b.update(reader=sites.READER[""], full="")
+
     def make(self, j, spot, title, firm):
-        where = letter.abroad(j.where) if spot == "AB" else j.where
+        where = letter.abroad(j.where, core.world if spot == "WW" else core.abroad) if spot in core.FAR else j.where
         return {"s": j.system, "b": j.board, "id": j.id, "t": title, "c": firm, "w": spot, "where": where[:120], "d": j.date, "u": j.url[:400], "first": stamp(), "kit": self.pid}
 
     def absorb(self, name, full, r, first=False):
@@ -321,8 +332,7 @@ class Run:
             b["etags"] = {} if late or unsure else r.etags
             if full and not late and (r.complete or name[:2] != "fh"):           # a list cut by the time limit is read in full again, or closed jobs would stay
                 b["full"] = t
-                if name[:2] == "fh":
-                    b["reader"] = sites.READER
+                b["reader"] = sites.READER.get(name[:2], sites.READER[""])
 
     def confirm(self, names):
         """Lists of many companies still show jobs that are closed. Ask the companies: jobs on the page first, each one once a day.
@@ -333,7 +343,7 @@ class Run:
         if not keys:
             return
         top = {k for k, _ in page.shown(self)}
-        keys = sorted(keys, key=lambda k: (k not in top, self.jobs[k]["w"] == "AB", -self.jobs[k]["score"], k))[:most]
+        keys = sorted(keys, key=lambda k: (k not in top, self.jobs[k]["w"] in core.FAR, -self.jobs[k]["score"], k))[:most]
         lines, lists = collections.defaultdict(list), {}
         for k in keys:                                           # one after the other at the same host, or in Ashby's case at the same company
             lines[self.jobs[k]["ref"].partition(":")[0]].append(k)
@@ -502,7 +512,7 @@ class Run:
         ready.sort(key=lambda k: -self.jobs[k]["score"])
         show, rest = ready[:m["daily_max_jobs"]], ready[m["daily_max_jobs"]:]
         last = self.run.get("daily_at") or self.since(1) + "T00:00:00Z"
-        new = [r for r in self.jobs.values() if r["first"] > last and not r.get("open") and r["w"] != "AB"]
+        new = [r for r in self.jobs.values() if r["first"] > last and not r.get("open") and r["w"] not in core.FAR]
         count = collections.Counter("dropped by title" if r.get("out") else r["v"] for r in new)
         bad = self.problems()
         use = self.status.get("ai_use", {}).get(stamp()[:7], [0, 0, 0])
@@ -613,7 +623,7 @@ def first(run):
     for name, (full, r) in run.read(run.due()[1], run.since(run.cfg["first"]["days"])):
         run.absorb(name, full, r, first=True)
         counts[r.state] += 1
-    keys = run.collect([k for k, r in run.jobs.items() if r.get("v") and r["w"] != "AB"])
+    keys = run.collect([k for k, r in run.jobs.items() if r.get("v") and r["w"] not in core.FAR])
     keys.sort(key=lambda k: (ORDER[run.jobs[k]["v"]], -run.jobs[k]["score"]))
     run.ask(keys[:run.cfg["first"]["ai"]], 180)
     better = {"strong": 0, None: 1, "possible": 1, "weak": 3}
@@ -639,7 +649,7 @@ def dry_run(run):
         counts[r.state] += 1
         open_jobs[name[:2]] += len(r.ids)
         for j, spot, title, firm, why, text in r.new:
-            if spot == "AB":                                     # jobs abroad stand only on the website
+            if spot in core.FAR:                                 # jobs abroad stand only on the website
                 continue
             new += 1
             if why:

@@ -423,7 +423,7 @@ def full_text(j):
 RECRUITERS = re.compile(r"(?i)^\W*(?:jobgether|clera|onhires|weekday|toogeza|progress partners|distro|smart working solutions|remote people|hire ?hangar|clanx|pavago|avomind|gramian|turing|idelsoft|arting digital|talentuch|techsa|teamative|resourceful talent|sourcefit|helpware|omniit|20four7va|bilge adam|cynet (?:corp|systems))\b")
 short = lambda name: hashlib.sha1(name.encode()).hexdigest()[:12]                                          # their names are long, and thousands are remembered
 
-READER = 2                                                       # a higher number: read all pages of freehire.me again
+READER = {"fh": 2, "": 3}                                         # a higher number: read all pages of freehire.me, or of all other systems, again
 TEST_PORTAL = re.compile(r"(?i)-(?:dev|test|uat|stage)\d*(?=[-.])|^internaljobs\.")                         # freehire.me also reads the test portals of some companies: their jobs are closed long ago
 ASKED = ("greenhouse", "ashby", "lever", "oracle")                                                         # sources.still_open() can ask these
 COMPANIES = pathlib.Path(__file__).parent.parent / "data/index.txt"
@@ -432,12 +432,17 @@ ASK = {"source_type": "ats,company", "posting_language": "en", "open_within_days
        "sort": "created_at", "order": "desc", "description_format": "text", "limit": 100}
 AREA = {"de": {"countries": "DE", "company_type_exclude": "outstaff,agency"}, "in": {"countries": "IN"},
         "eu": {"regions": "eu,global", "work_mode": "remote", "company_type_exclude": "outsource,outstaff,agency"},
+        "ww": {"countries": ",".join(core.WORLD), "company_type_exclude": "outsource,outstaff,agency"},
         "ab": {"countries": "GB,IE,CH,NL,PL,EE,LV,LT,AT,SE,DK,NO,FI,ES,PT,FR,IT,BE,LU,CZ,HU,RO,BG,GR,AE", "company_type_exclude": "outsource,outstaff,agency"}}
 WORK = {"software": "software_engineering", "web": "backend,frontend,fullstack,mobile", "cloud": "devops,sre,security,architecture,qa,embedded", "data": "data_engineering,data_science,data_analytics,ml_ai,ai_engineering"}
 
 
 def ours(land="ab"):
     """slug at freehire.me -> our name for the company. "+": its own board is read here for Germany and India, so it is asked for only abroad"""
+    if land == "ww":
+        from . import page, run                                   # outside Europe only companies that sponsored visas before: thousands of others have no sign of it
+        known = set().union(*(names for code, names in page.sponsors().items() if code in core.WORLD))
+        return {s: name for s, name in ours().items() if run.plain(name) in known}
     rows = (x.split("=") for x in open(COMPANIES, encoding="utf-8").read().partition("\n")[2].split())
     return {s.lstrip("+"): name.replace("_", " ") for s, name in rows if land == "ab" or s[0] != "+"}
 
@@ -446,7 +451,7 @@ def index(b):
     """freehire.me: open jobs of many company portals. One board = one place and one kind of work, "de-data"."""
     land, _, work = b.partition("-")
     names = ours()
-    query = urlencode({**ASK, **AREA[land], "category": WORK[work], **({"company_slug": ",".join(ours(land))} if land in ("in", "ab") else {})}, safe=",")
+    query = urlencode({**ASK, **AREA[land], "category": WORK[work], **({"company_slug": ",".join(ours(land))} if land in ("in", "ab", "ww") else {})}, safe=",")
 
     def get(start):
         data, jobs = sources.call("fh", f"{INDEX}?{query}&offset={start}")[0], []
@@ -456,13 +461,15 @@ def index(b):
             if TEST_PORTAL.search(re.split("[/:]", str(j.get("external_id") or ""))[0]):
                 continue
             lands = {str(c).lower() for c in j.get("countries") or []}
-            if RECRUITERS.search(j["company"]) or land in ("eu", "ab") and lands & {"de", "in"} or not str(j.get("apply_url")).startswith("https://"):
+            if RECRUITERS.search(j["company"]) or land in ("eu", "ab", "ww") and lands & {"de", "in"} or not str(j.get("apply_url")).startswith("https://"):
                 continue                                                                                   # "eu": the other boards bring the jobs in Germany and India
             where = j.get("location") or ", ".join(j.get("cities") or [])
             sure = lands == {land} or land in lands and (core.vague(where) or re.search(rf"\b{land.upper()}\b", where))     # "Wroclaw" with Poland and Germany is not Germany
-            code = next((c for c in sorted(lands) if c in core.COUNTRY), "") if land == "ab" else land if sure or land == "eu" and not lands else ""
+            code = next((c for c in sorted(lands) if c in core.COUNTRY and (c.upper() in core.WORLD) == (land == "ww")), "") if land in ("ab", "ww") else land if sure or land == "eu" and not lands else ""
+            if land == "ww" and code and not core.world(where) and not core.vague(where):
+                where = f"{where} ; {core.COUNTRY[code]}"
             if land == "ab" and code and not core.abroad(where):                                           # "Derby" alone says little on the page
-                where = f"{where} ; {core.COUNTRY[code]}" if lands <= set(core.COUNTRY) else core.COUNTRY[code]
+                where = f"{where} ; {core.COUNTRY[code]}" if lands <= {c for c in core.COUNTRY if c.upper() not in core.WORLD} else core.COUNTRY[code]
             jobs.append(sources.Job("fh", b, short(j["public_slug"]), names.get(j.get("company_slug"), j["company"]), j["title"], where, code,
                                     day(j.get("posted_at") or j.get("created_at")), j["apply_url"], j.get("description") or "", str((j.get("enrichment") or {}).get("employment_type") or "").replace("_", " "),
                                     f"{j['source']}|{j.get('external_id')}" if j.get("source") in ASKED else "", day(j.get("last_seen_at"))))

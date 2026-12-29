@@ -49,9 +49,14 @@ Run.jobs["as/x/81"] = {**Run.jobs["as/x/1"], "t": "Sales Manager", "v": None, "o
 for i in range(15):                                              # abroad: 12 jobs of one company, two ads that offer help with a visa, one company on the public list
     firm, city, more = ("Oak Example", "Dublin, Ireland", {}) if i < 12 else ("Elm Example", "Zurich, Switzerland", {"visa": "help"}) if i < 14 else ("Pine Example", "London, UK", {})
     Run.jobs[f"as/x/far{i}"] = {**Run.jobs["as/x/1"], "id": f"far{i}", "t": f"Backend Engineer abroad {i}", "c": firm, "w": "AB", "where": city, "u": f"https://example.com/far{i}", "v": "good fit", "why": [], "first": ago(48), "ai": None, **more}
-page.sponsors = lambda: {"UK": {"pineexample"}}
-rows, far = page.shown(Run()), page.shown(Run(), True)
+for i in range(3):                                               # worldwide: a sponsor and an ad with help
+    firm, city, more = ("Pine Example", "Austin, TX", {}) if i < 2 else ("Elm Example", "Singapore", {"visa": "help"})
+    Run.jobs[f"as/x/world{i}"] = {**Run.jobs["as/x/1"], "id": f"world{i}", "t": f"Backend Engineer worldwide {i}", "c": firm, "w": "WW", "where": city, "u": f"https://example.com/world{i}", "v": "good fit", "why": [], "first": ago(48), "ai": None, **more}
+page.sponsors = lambda: {"UK": {"pineexample"}, "US": {"pineexample"}}
+rows, far = page.shown(Run()), page.shown(Run(), "AB")
 (out / "abroad.page").write_bytes(v.page_seal(page.abroad(Run(), page.few(far), len(far)).encode(), page.BLOCK))
+far = page.shown(Run(), "WW")
+(out / "world.page").write_bytes(v.page_seal(page.abroad(Run(), page.few(far), len(far)).encode(), page.BLOCK))
 text = page.text(Run(), ["Sales Engineer · Acorn Example · Germany"], ["gh/acme: error 404 since 2026-12-20, may have moved"], rows)
 (out / "companies.page").write_bytes(v.page_seal(page.companies(Run(), rows, ["Hazel Example"]).encode(), page.BLOCK))
 (out / "more.page").write_bytes(v.page_seal(page.more(Run(), rows).encode(), page.BLOCK))

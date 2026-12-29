@@ -83,6 +83,11 @@ async function main(b) {
   await p.reload(); await p.waitForSelector("text=at most ten per company"); ok("the filters abroad stay after a reload", await number(p) === 3 && files() === 2);
   await p.click("text=Visa help"); await p.click("#mark >> text=New"); ok("nothing new abroad: " + await line(), (await line()).startsWith("No job matches these filters. Abroad the best 13")); await p.click("#mark >> text=To do");
   await far.click(); ok("without the filter the list is as before", await number(p) === 70 && await views(p) === "To do 70 New 10 Applied 1 Hidden 0" && await p.isHidden("#visa"));
+  const wide = p.locator("#where >> text=Worldwide with visa"), wides = () => asked.filter(f => f === "world.page").length; ok("worldwide is not loaded", wides() === 0);
+  await wide.click(); await p.waitForFunction(() => document.querySelectorAll("#jobs > .job").length === 3); const us = flat(await jobs.filter({hasText: "worldwide 0"}).innerText());
+  ok("worldwide " + await line(), await line() === "3 jobs, best first" && wides() === 1 && await p.isHidden("#visa") && us.includes("Austin, TX, USA") && us.includes("has sponsored work visas before (USA)") && await jobs.filter({hasText: "the ad offers help with a visa"}).count() === 1);
+  await p.screenshot({path: shots + "/world.png"}); await far.click(); await p.waitForFunction(() => document.querySelectorAll("#jobs > .job").length === 16); ok("both far places", (await line()).startsWith("16 jobs, best first. Abroad the best 16 of 18"));
+  await p.reload(); await p.waitForFunction(() => document.querySelectorAll("#jobs > .job").length === 16); ok("both stay after a reload", true); await far.click(); await wide.click(); ok("and leave again", await number(p) === 70);
   await first.getByRole("button", {name: "Mark as applied"}).click(); await first.getByRole("button", {name: "Hide"}).click(); ok("marks", /^To do 68 New \d+ Applied 2 Hidden 1$/.test(await views(p)));
   await p.click("#mark >> text=Applied"); await jobs.filter({hasText: "Backend Engineer 6"}).getByRole("button", {name: "Applied"}).click(); await p.click("#mark >> text=To do");
   ok("an application of the kit can be put back", /^To do 69 New \d+ Applied 1 Hidden 1$/.test(await views(p)));

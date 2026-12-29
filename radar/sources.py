@@ -163,18 +163,19 @@ def read_board(p, board, etags, known, since="", again=(), stop=float("inf")):
                     if not spot:
                         r.outside.append(j.id)                   # its page was read: do not read it again in every run
                 index = board.system in INDEXES
-                if not spot or spot in ("IN", "AB") and board.group == "europe" or index and (spot == "AB") != board.token.startswith("ab-"):      # outsourcing firms count only in Germany and remote in Europe
+                far = spot in core.FAR
+                if not spot or (spot == "IN" or far) and board.group == "europe" or index and (spot if far else "") != {"ab": "AB", "ww": "WW"}.get(board.token[:board.token.find("-")], ""):      # outsourcing firms count only in Germany and remote in Europe
                     if index:
                         r.outside.append(j.id)                   # noted as seen, or every search would take all pages again
                     continue
-                if j.date and j.date < (max(since, sites.before(30)) if spot == "AB" else since):
+                if j.date and j.date < (max(since, sites.before(30)) if far else since):
                     r.old.append(j.id)
                     continue
                 why = title_out(p, title, firm) or ("contract" if NOT_FULL.search(core.FULL.sub(" ", j.kind)) else None)
                 if why and bare:                                 # thousands, and it costs nothing to look at the title again
                     r.ids.discard(j.id)
                     continue
-                if why and (index or spot == "AB"):
+                if why and (index or far):
                     r.outside.append(j.id)                       # thousands of other jobs are not worth keeping
                     continue
                 if not why and time.time() > stop:
@@ -186,22 +187,27 @@ def read_board(p, board, etags, known, since="", again=(), stop=float("inf")):
                         r.outside.append(known_as)
                         continue
                     spot = place(j.where[:3000])
-                    if j.date and j.date < (max(since, sites.before(30)) if spot == "AB" else since or sites.before(30)):
+                    far = spot in core.FAR
+                    if j.date and j.date < (max(since, sites.before(30)) if far else since or sites.before(30)):
                         r.old.append(j.id)
                         continue
                     title = re.sub(r"[\s_]+", " ", whole(j.title)[:300]).strip()
                     why = title_out(p, title, firm)
                     j = j._replace(text=text)
-                    if why and spot == "AB":
+                    if why and far:
                         r.outside.append(j.id)
                         continue
-                r.new.append((j._replace(text=None), spot, title, firm, why, None if why else whole(full_text(j)[:40000])))
+                text = None if why else whole(full_text(j)[:40000])
+                if spot == "WW" and not page.visa_sign(text, j.where, firm):
+                    r.outside.append(j.id)                       # no sign of a visa: only noted as seen
+                    continue
+                r.new.append((j._replace(text=None), spot, title, firm, why, text))
             except Paused:
                 r.late.add(j.id)
                 r.refused = True
             except Exception:                                    # one broken ad never stops the board
                 r.late.add(j.id)
-                r.failed[j.id] = (j._replace(text=None), None if sites.on_page(j) else spot, title, firm)          # a page without a job: never shown
+                r.failed[j.id] = (j._replace(text=None), None if sites.on_page(j) or spot == "WW" else spot, title, firm)          # a page without a job: never shown
     except sites.Cut:
         r.state = "cut"
     except Paused:
@@ -240,4 +246,4 @@ def still_open(ref, lists):
         return None
 
 
-from . import sites  # noqa: E402  at the end: sites.py needs call() and Job
+from . import page, sites  # noqa: E402  at the end: they need call(), INDEXES and Job

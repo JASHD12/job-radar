@@ -18,15 +18,15 @@ PLACES = [  # free text, country field, home country -> expected
     ("Remote ; ", "", "DE", "DE"), ("Remote", "US", "DE", None), ("Rio de Janeiro", "", "DE", None), ("Pas-de-Calais, France", "", "DE", "AB"), ("In-Office", "", "-", None),
     ("Hybrid ; Munich, Germany", "", "-", "DE"), ("Remote", "", "EU", "EU"), ("EMEA ; ", "", "-", "EU"), ("Europe or US", "", "-", "EU"), ("Remote ; Europe ; Switzerland", "", "-", "EU"),
     ("Novi Sad, Serbia, EMEA", "", "-", None), ("London ; Southern Europe", "", "-", "AB"), ("Global Office, Dublin", "", "-", "AB"), ("Muenchen", "", "-", "DE"), ("Würzburg", "", "-", "DE"),
-    ("Remote in the US", "", "DE", None), ("Evansville, IN", "", "DE", None), ("Wilmington, DE", "", "DE", None), ("Remote - IN; Remote - MI", "", "-", None),
+    ("Remote in the US", "", "DE", None), ("Evansville, IN", "", "DE", "WW"), ("Wilmington, DE", "", "DE", "WW"), ("Remote - IN; Remote - MI", "", "-", None),
     ("Mohali, IND", "", "-", "IN"), ("IND Remote", "", "-", "IN"), ("Bengaluru", "in", "-", "IN"), ("Mannheim", "de", "-", "DE"), ("Kleinkleckersdorf", "de", "-", "DE"),
     ("Vijaywada, Andhra Pradesh", "", "-", "IN"), ("Gift City", "", "-", "IN"), ("Remote - EMEA", "", "-", "EU"), ("Home based - Worldwide", "", "-", "EU"),
     ("Europe (Remote)", "", "-", "EU"), ("Remote Globally", "", "-", "EU"), ("Wroclaw", "", "DE", "AB"), ("Malmö", "", "DE", "AB"), ("London, UK ; Berlin, DE", "", "-", "DE"),
     ("Berlin; Bengaluru", "", "-", "DE"), ("Remote, Germany", "", "-", "DE"), ("Hybrid", "", "DE", "DE"), ("Remote", "DE", "-", "DE"), ("Lahore, Punjab, Pakistan", "", "-", None),
-    ("Indianapolis", "", "-", None), ("Indiana", "", "-", None), ("Surat Thani", "", "-", None), ("Remote Europe", "", "-", "EU"), ("Remote (Germany)", "", "-", "DE"),
+    ("Indianapolis", "", "-", None), ("Indiana", "", "-", "WW"), ("Surat Thani", "", "-", None), ("Remote Europe", "", "-", "EU"), ("Remote (Germany)", "", "-", "DE"),
     ("Fully Remote", "", "DE", "DE"), ("Remote / Hybrid", "", "DE", "DE"), ("Remote-first", "", "DE", "DE"), ("HQ / Remote", "", "DE", "DE")]
 PLACES += [(x, "", "-", want) for want, texts in {                 # American towns with a German or Indian name
-    None: ["Berlin, CT, United States", "Berlin, Connecticut", "Dresden, OH", "Bremen, IN, United States", "Berlin, MD (Hybrid)", "Berlin, CT 06037",
+    "WW": ["Berlin, CT, United States", "Berlin, Connecticut", "Dresden, OH", "Bremen, IN, United States", "Berlin, MD (Hybrid)", "Berlin, CT 06037",
          "New Berlin, United States", "Delhi, NY, USA", "Delhi, Louisiana"],
     "DE": ["New York ; Berlin", "Berlin, New York", "San Francisco, CA; Berlin", "Austin, TX, Berlin", "Munich, DE", "Germany, United States",
          "Berlin, Germany, United States", "Berlin, Germany | Atlanta, GA"],
@@ -34,10 +34,10 @@ PLACES += [(x, "", "-", want) for want, texts in {                 # American to
 PLACES += [(x, "", "-", want) for want, texts in {                 # the rest of Europe and the Emirates, and towns of the same name far away
     "AB": ["London", "London, England, United Kingdom", "London, UK ; New York, NY", "Zürich", "Kraków, Poland", "Göteborg", "Łódź", "Genève", "Cluj-Napoca, Romania", "Dubai - United Arab Emirates", "Abu Dhabi", "Remote, UK", "Remote - Poland",
            "Remote ; United Kingdom", "Vienna, Austria", "Oxford", "EMEA - London", "Copenhagen ; Remote", "Porto, Portugal"],
-    None: ["London, Ontario", "London, ON, Canada", "New London", "Dublin, OH", "Dublin, Ohio, United States", "Dublin, CA", "Warsaw, IN", "Porto Alegre, Brazil", "Athens, GA", "Manchester, NH", "Birmingham, AL", "Sydney, New South Wales", "New England",
-           "Paris, TX", "Vienna, VA", "Bergen County, NJ", "Malta, NY", "Istanbul", "IT"],
+    "WW": ["London, Ontario", "London, ON, Canada", "Dublin, OH", "Dublin, Ohio, United States", "Dublin, CA", "Warsaw, IN", "Athens, GA", "Manchester, NH", "Birmingham, AL", "Sydney, New South Wales", "Paris, TX", "Vienna, VA", "Bergen County, NJ", "Malta, NY"],
+    None: ["New London", "Porto Alegre, Brazil", "New England", "Istanbul", "IT"],
     "DE": ["London ; Berlin, Germany", "Berlin or London"], "IN": ["London ; Bengaluru"], "EU": ["London ; Remote, Europe"]}.items() for x in texts]
-PLACES += [("Derby", "gb", "-", "AB"), ("Al Quoz", "ae", "-", "AB"), ("Remote", "PL", "-", "AB"), ("Springfield", "us", "-", None)]
+PLACES += [("Derby", "gb", "-", "AB"), ("Al Quoz", "ae", "-", "AB"), ("Remote", "PL", "-", "AB"), ("Springfield", "us", "-", "WW"), ("Remote", "us", "-", None)]
 TITLES = {  # expected reason -> titles
     None: "Backend Engineer ; AI Deployment Strategist ; Robot Learning Engineer ; Engineer II ; Senior Engineer ; Member of Technical Staff, Inference ; Platform Engineer Go/Java ; "
           "Rust Developer ; C# / .NET Developer ; C++ Software Engineer ; Kotlin Backend Engineer ; Junior Kotlin / Java Software Engineer - Custody ; Softwareentwickler (m/w/d) ; "

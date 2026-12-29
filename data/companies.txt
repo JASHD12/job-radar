@@ -67,7 +67,7 @@ rc all - flextrade=FlexTrade infoprolearning=Infopro_Learning paralucent=Paraluc
 xf all - 73strings=73_Strings atlasconsolidatedpteltd=HugoHub elsa=ELSA
 # ---- lists with jobs of many companies ----
 an europe - arbeitnow
-fh all - de-software de-web de-cloud de-data in-software in-web in-cloud in-data eu-software eu-web eu-cloud eu-data ab-software ab-web ab-cloud ab-data
+fh all - de-software de-web de-cloud de-data in-software in-web in-cloud in-data eu-software eu-web eu-cloud eu-data ab-software ab-web ab-cloud ab-data ww-software ww-web ww-cloud ww-data
 # read once on December 23, 2026
 gh all - robinhood=Robinhood waymo=Waymo isomorphiclabs=Isomorphic_Labs braze=Braze affirm=Affirm monzo=Monzo graphcore=Graphcore dataiku=Dataiku catawiki=Catawiki algolia=Algolia janestreet=Jane_Street epicgames=Epic_Games flowtraders=Flow_Traders tripadvisor=Tripadvisor
 gh all DE moia=MOIA
@@ -96,3 +96,7 @@ gh all - airtable=Airtable block=Block carta=Carta cockroachlabs=Cockroach_Labs 
 as all - 1password=1Password anyscale=Anyscale atlan=Atlan crusoe=Crusoe lightspeedhq=Lightspeed pleo=Pleo quora=Quora sentry=Sentry trulioo=Trulioo xero=Xero zip=Zip loopio=Loopio plaid=Plaid hopper=Hopper halter=Halter
 as all DE tonies=tonies
 lv all - crypto=Crypto.com fampay=Fam pocketfm=Pocket_FM
+# most of their jobs are outside Europe and India
+gh all - brex=Brex chime=Chime coreweave=CoreWeave discord=Discord gusto=Gusto instacart=Instacart nextdoor=Nextdoor nuro=Nuro paypay=PayPay questrade=Questrade sofi=SoFi prospa=Prospa
+as all - abridge=Abridge koho=KOHO lambda=Lambda mercor=Mercor neofinancial=Neo_Financial pinecone=Pinecone suno=Suno tracksuit=Tracksuit wealthsimple=Wealthsimple airtasker=Airtasker thinkific=Thinkific physicalintelligence=Physical_Intelligence pika=Pika
+lv all - ninjavan=Ninja_Van deputy=Deputy

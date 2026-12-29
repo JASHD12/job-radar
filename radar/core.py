@@ -295,7 +295,8 @@ def gate(new, old, ads):
 # ---- 2. Rules ----
 COUNTRY = {c: name for name, codes in (x.split("=") for x in ("Germany=de deu;India=in ind;United Kingdom=gb gbr uk;Ireland=ie irl;Switzerland=ch che;Netherlands=nl nld;Poland=pl pol;Estonia=ee est;Latvia=lv lva;"
            "Lithuania=lt ltu;Austria=at aut;Sweden=se swe;Denmark=dk dnk;Norway=no nor;Finland=fi fin;Iceland=is isl;Spain=es esp;Portugal=pt prt;France=fr fra;Italy=it ita;Belgium=be bel;Luxembourg=lu lux;"
-           "Czechia=cz cze;Slovakia=sk svk;Hungary=hu hun;Romania=ro rou;Bulgaria=bg bgr;Croatia=hr hrv;Slovenia=si svn;Greece=gr grc;Cyprus=cy cyp;Malta=mt mlt;United Arab Emirates=ae are").split(";")) for c in codes.split()}      # only for real country fields
+           "Czechia=cz cze;Slovakia=sk svk;Hungary=hu hun;Romania=ro rou;Bulgaria=bg bgr;Croatia=hr hrv;Slovenia=si svn;Greece=gr grc;Cyprus=cy cyp;Malta=mt mlt;United Arab Emirates=ae are;"
+           "United States=us usa;Canada=ca can;Australia=au aus;New Zealand=nz nzl;Singapore=sg sgp;Japan=jp jpn;South Korea=kr kor;Hong Kong=hk hkg;Taiwan=tw twn;Malaysia=my mys").split(";")) for c in codes.split()}      # only for real country fields
 # written without umlauts: place() reads "München", "Muenchen" and "Munchen" as "munchen". `land` = the country or a region, everything else is a city
 GERMANY = re.compile(r"(?i)\b(?:(?P<land>germany|deutschland\w*|bundesweit|dach|bavaria|bayern|hessen?|saxony|sachsen|thuringia|thuringen|brandenburg|saarland|"
                      r"nrw|nordrhein|north rhine|rheinland|rhineland|wurttemberg|schleswig|niedersachsen|mecklenburg|(?-i:DEU|GER))|berlin|munich|munchen|hamburg|"
@@ -433,12 +434,26 @@ NO_NEED = re.compile(r"(?i)\b(plus|nice to have|advantage\w*|bonus|not (?:\w+ ){
 ENGLISH_WORD = re.compile(r"(?i)\b(the|and|to|of|for|with|you|we|our|is|are|on|your|will|or|that|have|at|by|in|as|be)\b")
 
 
-def visa(text):
-    """"no" = the ad refuses a visa or asks for the right to work, "help" = it offers help, "" = it says nothing"""
+STRICT = re.compile(r"(?i)\b(?:not|no|unable|cannot|can['’]t|won['’]t|without|never|nor|neither|exclusively|only)\b[^.;\n]{0,250}\bsponsor(?:ship|ing|s|ed)?\b(?! by)|\bsponsor\w*\b[^.;\n]{0,40}\b(?:not|un)\s?(?:be\s|currently\s)?(?:available|offered|provided|possible|supported)|"
+                    r"\bsponsorship(?: available| offered| provided)?\s*[:?-]\s*(?:no|not|none|n/a)\b|\b(?:only|limited to)\b[^.;\n]{0,90}\b(?:authori[sz]ed to work|right to work|work authori[sz]ation)\b|\b(?:permanent|unrestricted|indefinite)\s(?:US\s)?(?:work authori[sz]ation|right to work)|"
+                    r"^\W*(?:currently |legally )?authori[sz]ed to work in\b|\bUS (?:citizens?(?:hip)?|persons?|nationals)\b|\b(?:must|require[sd]?|requirement|only|need|eligib\w+|able to|ability to|obtain|maintain|hold|active|current)\b[^.;\n]{0,90}\b(?:citizenship|clearance|green card|permanent resident)|"
+                    r"\b(?:citizenship|clearance|permanent residents?)\b[^.;\n]{0,60}\b(?:required|only|must|is a requirement)\b|\bITAR\b|International Traffic in Arms|\bTS/SCI\b|\bpolygraph\b")
+EQUAL = re.compile(r"(?i)\bregardless\b|discriminat|without regard|\brace\b|protected (?:by|class|vet|char)|equal (?:opp|emp)|\bexecutive sponsor")      # "without regard to citizenship"
+
+
+def visa(text, strict=False):
+    """"no" = the ad refuses a visa or asks for the right to work, "help" = it offers help, "" = it says nothing. strict: a job in the USA or
+    another country of WORLD, so what it says about the USA counts, and so do citizenship and clearance"""
     said = ""
+    if strict:
+        text = re.sub(r"\bU\.\s?S\.(?:\s?A\.)?", "US", re.sub(r"[*_]+", "", text))
+        text = re.sub(r"(?im)^\W*(?:visa |work )*sponsorship\W{0,3}:\s*\n\s*(?!\s|yes|no|none|n/a|available|we\b)", "\n", text)           # a heading without an answer
+        text = re.sub(r"(?i)(sponsorship\W{0,3}:)\s*\n\s*", r"\1 ", text)           # the answer stands on the next line
     for line in re.split(r"\n|(?<=[.!?])\s+", text):
         no = PERMIT.search(line)
-        if IN_USA.search(line):                                  # "no visa candidates in the US" says nothing about London
+        if strict and STRICT.search(line) and not EQUAL.search(line):
+            return "no"
+        if IN_USA.search(line) and not strict:                                  # "no visa candidates in the US" says nothing about London
             continue
         if no and not re.search(r"(?i)clearance|citizen|sicherheit", no.group(0)) or NEEDS.search(line) and not ANYWHERE.search(line):
             return "no"
@@ -501,8 +516,45 @@ def abroad(where):
     return ABROAD.search(x) or ABROAD.search(re.sub(r"(?i)(?<=[aou])e", "", x))
 
 
+# countries outside Europe and India: "WW", on the page only under its own filter and only with a sign that a visa is possible
+FAR = ("AB", "WW")
+WORLD = {"US": "USA", "CA": "Canada", "AU": "Australia", "NZ": "New Zealand", "SG": "Singapore", "JP": "Japan", "KR": "South Korea", "HK": "Hong Kong", "TW": "Taiwan", "MY": "Malaysia"}
+CANADIAN = re.compile(r"(?i)\b(?:canada|toronto|montreal|ottawa|calgary|edmonton|winnipeg|mississauga|markham|vancouver(?!,?\s*(?:wa|washington)\b)|(?:waterloo|kitchener|london|burnaby|victoria|halifax|kanata),\s*(?:ontario|(?-i:ON|BC|NS|CA))|"
+                      r"british columbia|quebec|alberta|manitoba|saskatchewan|nova scotia|ontario(?!,?\s*(?:ca|california|oregon|or)\b)|(?-i:CAN))\b|,\s*(?-i:ON|BC|QC|AB)\b")
+ELSEWHERE = re.compile(r"(?i)\b(?:costa rica|mexico(?<!new mexico)|colombia|bogota|medellin|argentina|buenos aires|brazil|brasil|chile|peru|lima|uruguay|panama|israel|tel[ -]aviv|haifa|jerusalem|herzliya|morocco|casablanca|rabat|tunisia|tunis|"
+                       r"indonesia|jakarta|moldova|chisinau|tbilisi|batumi|albania|tirana|china|philippines|manila|vietnam|thailand|pakistan|saudi arabia|egypt|nigeria|kenya|south africa|turkey|serbia|north korea)\b")
+THERE = {"NZ": r"new zealand|aotearoa|auckland|wellington|christchurch|(?-i:NZ|NZL)", "SG": r"singapore|(?-i:SG|SGP)", "HK": r"hong kong|(?-i:HK|HKG)", "TW": r"taiwan|taipei|hsinchu|taichung|tainan|kaohsiung|(?-i:TWN)",
+         "JP": r"japan|tokyo|osaka|kyoto|yokohama|nagoya|fukuoka|(?-i:JP|JPN)", "KR": r"korea|seoul|pangyo|seongnam|busan|(?-i:KR|KOR)", "MY": r"malaysia|kuala lumpur|penang|cyberjaya|petaling jaya|selangor|johor|(?-i:MYS)",
+         "AU": r"australia|sydney|melbourne|brisbane|canberra|adelaide|perth|new south wales|queensland|(?-i:NSW|AUS)",
+         "US": rf"united states|(?-i:USA?)|{STATES}|new york|(?-i:NYC)|washington|san francisco|bay area|silicon valley|los angeles|san diego|san jose|san mateo|palo alto|mountain view|menlo park|sunnyvale|santa clara|santa monica|cupertino|redwood city|"
+               r"foster city|fremont|pleasanton|irvine|seattle|bellevue|redmond|kirkland|boston|chicago|austin|dallas|plano|houston|denver|boulder|atlanta|miami|tampa|orlando|philadelphia|pittsburgh|raleigh|durham|charlotte|"
+               r"phoenix|scottsdale|tempe|portland|salt lake city|minneapolis|detroit|nashville|jersey city|arlington|reston|mclean|brooklyn|manhattan"}
+THERE = {land: re.compile(rf"(?i)\b(?:{names})\b") for land, names in THERE.items()}
+AMERICAN = american(STATE_CODES + ["IN", "DE"])
+US_CODE = re.compile(rf"^\W*(?-i:US|USA)\b|(?<=[\s,(-])(?-i:{'|'.join(STATE_CODES)})(?=\W+\d{{5}}|\W*$)")
+AWAY = re.compile(r"(?i)\b(?:fully|100%?|remote(?:ly)?|home[\s-]?(?:office|based)?|virtual|anywhere|work from home|distributed|nationwide|only|based|within|in|the|or|of|america)\b")
+
+
+def world(where):
+    """Codes of WORLD in the order of the places. Remote alone never counts: it is for people who live there already."""
+    out, whole, home = [], [], False
+    for x in re.split(r"[;|]", where):
+        x = "".join(c for c in unicodedata.normalize("NFKD", x) if not unicodedata.combining(c)).strip()
+        if vague(x) or re.match(r"(?i)\W*(?:fully |100%? )?(?:remote|home|virtual|anywhere)", x):
+            home = home or bool(x)
+            continue
+        if ELSEWHERE.search(x):
+            continue
+        land = ("CA" if CANADIAN.search(x) else "US" if AMERICAN.search(x + " ") else next((c for c, rule in THERE.items() if rule.search(x)), None) or ("US" if US_CODE.search(x) else None))
+        if land:
+            bare = land in ("US", "CA", "AU") and re.fullmatch(r"(?i)\W*(?:united states|usa?|u\.s\.a?\.?|canada|australia)?\W*", AWAY.sub(" ", x))
+            home = home or bool(bare and AWAY.search(re.sub(r"(?i)\bof america\b", "", x)))
+            (whole if bare else out).append(land)
+    return list(dict.fromkeys(out or ([] if home else whole)))           # "Remote ; United States" names no town
+
+
 def place(where, country="", home=""):
-    """DE, IN, EU (remote, open to Europe) or None. `where` is free text, `country` a real country field, `home` where the
+    """DE, IN, EU (remote, open to Europe), AB (rest of Europe), WW (countries of WORLD) or None. `where` is free text, `country` a real country field, `home` where the
     company sits (DE, IN, or EU = "Remote" means all of Europe): it counts only when no place is named at all."""
     where = f"{where} ; {COUNTRY.get(str(country).lower(), country)}"
     if vague(where):
@@ -513,7 +565,7 @@ def place(where, country="", home=""):
     plain = re.sub(r"(?i)(?<=[aou])e", "", plain)
     return ("DE" if GERMANY.search(f"{german} ; {plain}") else "IN" if INDIA.search(indian)
             else "EU" if REMOTE_EU.search(where) or any(WIDE.fullmatch(x) for x in re.split(r"[;|]", where))      # "Europe" alone means remote
-            else "AB" if abroad(where) else None)
+            else "AB" if abroad(where) else "WW" if world(where) else None)
 
 
 def named(p, title, company=""):
@@ -614,10 +666,10 @@ def judge(p, title, text, where, company=""):
     secret = [x for x in told if re.search(r"clearance|citizen|sicherheit", x)]
     if secret:
         block.append(secret[0])
-    elif told and p["permit"] and where not in ("IN", "AB"):
+    elif told and p["permit"] and where not in ("IN", *FAR):
         small.append("no visa sponsorship")
-    if where == "AB":
-        block += ["no visa"] if p["permit"] and visa(text) == "no" else []
+    if where in FAR:
+        block += ["no visa"] if p["permit"] and visa(text, where == "WW") == "no" else []
         block += ["ad not in English"] if len(ENGLISH_WORD.findall(text)) < 0.12 * len(text.split()) else ["another language required"] if language(need) else []
     in_title, in_name = (f" {' '.join(words(x))} " for x in (title, company))
     missing = {n.lower() for t, n in p["tools"].items() if f" {' '.join(t)} " in in_title and f" {' '.join(t)} " not in in_name}

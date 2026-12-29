@@ -33,3 +33,50 @@ NL OneTrust Optiver Oracle Palo_Alto_Networks PayPal PepsiCo Philips Picarro pin
 NL Sandoz Sanofi SAP SBM_Offshore Schaeffler Schneider_Electric SentinelOne ServiceNow Shell Siemens_Healthineers Signify SimCorp Snowflake SoSafe Sphera staffbase State_Street stripe Stryker SumUp SurveyMonkey SUSE
 NL Swiss_Re Syneos_Health Synthesia T-Systems Take-Two_Interactive TD_SYNNEX TE_Connectivity Thales Thomson_Reuters TomTom twilio Uber United_Airlines Veeam Verizon Vestas Viasat Visa Volvo Weaviate WEX Workday Yokogawa
 NL Zebra ZF Zimmer_Biomet zscaler
+# Outside Europe: companies that got or asked for work visas there before, compared on December 29, 2026. This says nothing about one job or about the future.
+# US: h1b.report, employers with applications in 2025 or 2026, made from records of the US Department of Labor, licence CC BY 4.0   https://huggingface.co/datasets/sergyinfo/h1b-lca-open-data
+# CA: employers with a positive Labour Market Impact Assessment for technical occupations, October 2025 to June 2026. Contains information licensed under the Open Government Licence - Canada   https://open.canada.ca
+# AU: accredited sponsors of January 15, 2025, released by the Department of Home Affairs under freedom of information (FA 25/01/01229). No newer list is published
+US ABB Abbott AbbVie Abridge ACI_Worldwide Addepar adidas Adobe ADP Advantest adyen Aera_Technology Aerospike Affirm airbnb Airbus Aircall Airwallex Akamai Alcon Align_Technology Allstate Alstom Altera Alteryx
+US Amadeus Amazon AMD Amdocs American_Express Ameriprise Amgen Analog_Devices anaplan anthropic Anyscale Aon Appian Apple Applied_Intuition Applied_Materials AppLovin AppViewX AppZen Aptean Aptiv Arcesium Ares
+US Arista_Networks Aristocrat Arm Arrow Arthrex asana ASAPP ASML Assent Astellas Astera_Labs AstraZeneca AT&T Athenahealth Atlassian Autodesk Automation_Anywhere Avalara Avnet Axway Baker_Hughes Barclays BASF
+US Baxter Bayer Bentley Birdeye Black_Duck Blackbaud Blackhawk_Network BlackLine BlackRock Blackstone Blink_Health Block Bloomberg Blue_Yonder Bluevine BMC BMW Boehringer_Ingelheim Boeing Booking.com Boomi
+US Bosch Boston_Scientific bp Braze Brex Bridgestone Broadcom Broadridge Brookfield Brose Bugcrowd Bullhorn C3_AI Cadence Cambium_Networks Cambridge_Mobile_Telematics CAMP_Systems Capital_One Cardinal_Health
+US Cargill Carrier Caterpillar Celonis Cerebras Certara ChargePoint Charles_Schwab Chegg Chevron Chime Ciena Cigna Circana Cisco Citco Citi Clarivate Clearwater_Analytics Cloud_Software_Group cloudflare
+US Cockroach_Labs Cohere Cohere_Health Coherent Cohesity coinbase Comcast Commure commvault Conviva CoreWeave Corning Cotiviti Couchbase Coupa Coupang Crocs CrowdStrike Crunchyroll Crusoe Cubist Culture_Amp
+US Cummins Cvent d-Matrix Daimler_Truck Dana Danaher Danfoss databricks datadog Dell Deutsche_Bank Deutsche_Telekom Dexcom DHL Diebold_Nixdorf DigiCert DigitalOcean Discord Disney Docker Dolby DoorDash Dover
+US DriveWealth dropbox druva Duck_Creek Dun_&_Bradstreet Duolingo Dynatrace Eaton eBay Ecolab Edwards_Lifesciences Electrolux Electronic_Arts Elevance_Health Ellucian Elsevier Emerson Energy_Exemplar Entrata
+US Epic_Games Equifax Equinix Ericsson Eurofins Everbridge EVERSANA Expedia Experian Extreme_Networks ExxonMobil F5 FactSet FedEx Festo Fidelity figma FIS Fiserv Five9 fivetran Flexera Flexport FlexTrade
+US Flowserve Ford Forescout Formlabs Fortinet Franklin_Templeton Fresenius Freshworks Gainsight Gap Gartner GE_HealthCare GE_Vernova Gen_Digital General_Mills General_Motors Genesys GFT Gilead Glean
+US GlobalFoundries GoDaddy Goldman_Sachs Google Grab GSK Guidewire Gusto Harmonic Harness HD_Supply HealthEdge HELLA Hexagon HighRadius Hilton Hitachi Hitachi_Energy Honeywell Hopper Houzz HP HPE HSBC Hubbell
+US HubSpot Hyland IBM IBS_Software Icertis iCIMS IFS IMC Infineon Infor ING Ingersoll_Rand InMobi Innovaccer Innovapptive Inovalon Instacart Integral IntegriChain Intel intercom Intuit Intuitive_Surgical
+US Invesco IQVIA Isuzu Itron Ivalua Ivanti Jabil Jane_Street Jefferies JFrog Johnson_&_Johnson Johnson_Controls JPMorganChase Kaseya KAYAK Keysight Kimberly-Clark KLA klaviyo Kohler Kong Kraft_Heinz Kroll
+US Lam_Research Levi_Strauss_&_Co. Light_&_Wonder Lilly Linde LinkedIn Lonza Lookout Lowe's LPL_Financial Lyft Lytx Machinify Magna MANN+HUMMEL Mapbox Mars Marsh Marvell Mastercard Mattel Mavenir MaxLinear
+US McAfee McCormick McDonald's MediaTek Medtronic Mercedes-Benz Meta Micron Microsoft MicroStrategy Milliman Mirantis Mitratech Mixpanel Model_N Modernizing_Medicine Mondelez MoneyGram MongoDB Moody's
+US Morgan_Stanley Morningstar Motive Motorola_Solutions Mouser_Electronics Mozilla MRI_Software MSCI MSD MUFG Munich_Re Nasdaq Nasuni Nationwide Navan NCR_Voyix NEC NetApp Netflix NETGEAR netskope Netsmart
+US New_Relic Nextdoor Nextiva Nextracker NICE Nielsen Nike Nokia Nomura Notion Novartis Novo_Nordisk Nuro Nutanix NVIDIA NXP o9_Solutions Okta Omnissa OpenAI OpenGov Oportun Optiver Optum Oracle PACCAR
+US PagerDuty Palantir Palo_Alto_Networks Panasonic Panduit Parallel_Wireless Parexel Paychex payoneer PayPal Pearson PepsiCo Perplexity Pfizer Philips Picarro Pico Ping_Identity pinterest Pitney_Bowes Plaid
+US Planet Planview Platform9 Plug_Power Plume Point72 Postman PowerSchool Procore Proofpoint Provenir PTC PubMatic Pure_Storage Q2 QAD Qualcomm Qualifacts Qualys Quest_Diagnostics Quora Rakuten Ramp Reckitt
+US Red_Bull Red_Hat reddit Redis RedSeal Regeneron RELX Renesas_Electronics Richemont RingCentral Riot_Games Riskonnect Robinhood roblox Roche Rockstar_Games Rockwell_Automation Rohde_&_Schwarz Roku Rolls-Royce
+US RSA RSM Rubrik S&P_Global SailPoint Salesforce samsara Samsung Sandoz Sanofi Santander SAP SAS Sauce_Labs Saviynt SBM_Offshore Scale_AI Schaeffler Schneider_Electric Scopely Semtech Sensata SentinelOne
+US ServiceNow ServiceTitan Shell SiFive Signify SimCorp SimpliSafe SingleStore SITA smartsheet Snowflake SoFi SolarWinds SonicWall Sophos Southwest_Airlines SPAN Sphera Sportradar Spreetail Sprinklr Squarepoint
+US Squarespace SS&C Standard_Chartered Staples State_Street StoneX Strava stripe Stryker Suki Sun_Life SurveyMonkey SUSE Susquehanna Swiss_Re Synchronoss Syndigo Syneos_Health Synopsys Sysdig T-Systems
+US T._Rowe_Price Take-Two_Interactive Takeda TE_Connectivity Tekion Teladoc Teledyne Temenos Tenstorrent Texas_Instruments Thales The_Trade_Desk Thermo_Fisher Thomson_Reuters toast TomTom Tower_Research
+US TraceLink Trading_Technologies Trane_Technologies Trimble TriNet Tripadvisor Truveta twilio U.S._Bank Uber Ubisoft UiPath UKG UL_Solutions Unilever Uniphore United_Airlines Upscale_AI Valeo Vantiva Varian
+US Veeva Vendavo Verifone Verint Verizon Verkada Vertafore Vertex Vertiv Viasat Visa Vistex Volkswagen Volvo Vonage Wabtec Walmart Warner_Music_Group Waters Waymo Wayve Wells_Fargo Wesco Western_Digital
+US Western_Union WEX Whirlpool Workday WorldQuant Xactly Xero Xsolla Xylem Yahoo Yext Yokogawa YugabyteDB Zebra Zendesk Zeta Zeta_Global ZF Zocdoc Zoetis zscaler Zynga
+CA Affirm airbnb Airbus Alstom Amazon Arista_Networks Atlassian Autodesk Bentley Brex CAE Cerebras Ciena Citco Cohere Cohesity Dassault_Systèmes databricks DoorDash eBay Electronic_Arts Epic_Games Ericsson
+CA Faire Fortinet General_Motors Geotab GFT Hitachi IFS Invesco Ivalua Kinaxis KOHO LotusFlare Marvell Mitel Morgan_Stanley MUFG Nasdaq Neo_Financial Netflix Nokia okta Pigment pinterest reddit
+CA Renesas_Electronics RingCentral roblox Rockwell_Automation RSM Salesforce Samsung SAP Schneider_Electric Sentry SITA Snowflake Sophos SOTI Squarepoint SS&C stripe Synopsys Take-Two_Interactive Teledyne
+CA Tenstorrent Thales Thomson_Reuters Tower_Research Trulioo Ubisoft UiPath Veeva Vistex Wealthsimple Yokogawa Zynga
+AU ABB Abbott AbbVie Access_Group ACI_Worldwide adidas Adobe ADP adyen Air_Liquide airbnb Airbus Airtasker Airwallex Alcon Allianz Alstom Amadeus Amazon Amdocs American_Express Amgen Aon Apple Aristocrat
+AU ASSA_ABLOY Astellas AstraZeneca AT&T Atlas_Copco Atlassian Autodesk Avnet Baker_Hughes Baringa BASF Baxter Bayer Bentley BlackRock Blackstone Bloomberg Blue_Yonder BMC BMW BNY Boehringer_Ingelheim Boeing
+AU Bosch Boston_Scientific bp Braze Bridgestone Broadcom Broadridge Brookfield CAE Cargill Caterpillar Chevron Chubb Ciena Circana Cisco Citi cloudflare CrowdStrike Cubic D2L Daimler_Truck Dana databricks
+AU Dayforce Dell DHL Diebold_Nixdorf Dolby DoorDash dropbox Dynatrace Eaton eBay Ecolab Edwards_Lifesciences Electronic_Arts Ellucian Emerson Equifax Equinix Ericsson Expedia Experian FactSet FedEx FIS Fiserv
+AU Flowserve FNZ Ford Fortinet Franklin_Templeton Fresenius Fresenius_Medical_Care Freshworks Gartner GE_HealthCare General_Mills Genesys Goldman_Sachs Google Grundfos Guidewire H&M Haleon Hitachi
+AU Hitachi_Energy Honeywell HPE HSBC HubSpot IBM IFS IG IMC Infor Informa ING Intuit IQVIA Isuzu John_Deere Johnson_&_Johnson Keysight Kmart_Australia Knorr-Bremse LinkedIn Maersk Mars Marsh Mastercard Mattel
+AU Medtronic Mercedes-Benz Microsoft MicroStrategy MiQ MongoDB Moody's Morgan_Stanley Morningstar Motorola_Solutions MSD MUFG Nasdaq NEC New_Relic Nielsen Nike Nokia Nomura Novartis Novo_Nordisk Novotech
+AU Nutanix Okta Optiver Oracle PACCAR Palantir Panasonic Parexel PayPal Pearson Pfizer Philips Procore Procter_&_Gamble Proofpoint Prospa PUMA Quantexa Rakuten Reckitt Red_Bull Red_Hat Richemont Riot_Games
+AU Roche Rockwell_Automation RSM RWE S&P_Global Samsung Sandoz Sanofi SAP SAS Scania Schneider_Electric ServiceNow Shell Signify SimCorp SiteMinder Snowflake Sonova Sprinklr SS&C Standard_Chartered State_Street
+AU stripe Stryker Susquehanna Swiss_Re Teladoc Temenos Thales The_Trade_Desk Thermo_Fisher Thomson_Reuters TotalEnergies Trimble Tripadvisor Uber Unilever UPS Vanderlande Varian Veeam Verifone Verint Verizon
+AU Vestas Visa Volkswagen Volvo Wabtec Waters Workday Xero Yahoo Zendesk

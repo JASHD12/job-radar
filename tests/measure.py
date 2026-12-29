@@ -22,9 +22,9 @@ if store and store.exists():
     rows = json.loads(store.read_text(encoding="utf-8"))
 else:
     boards, place = collections.defaultdict(list), sources.place
-    sources.place = lambda *a: None if (spot := place(*a)) == "AB" else spot                               # jobs abroad have no part in this order: their ads are not even read
+    sources.place = lambda *a: None if (spot := place(*a)) in core.FAR else spot                               # jobs abroad have no part in this order: their ads are not even read
     for b in sources.companies("data/companies.txt"):
-        if not b.token.startswith("ab-"):
+        if not b.token.startswith(("ab-", "ww-")):
             boards[b.system].append(b)
     pools = [concurrent.futures.ThreadPoolExecutor(8) for _ in boards]
     read = [f.result() for f in [pool.submit(sources.read_board, p, b, {}, set(), since) for pool, x in zip(pools, boards.values()) for b in x]]

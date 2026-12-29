@@ -5,7 +5,7 @@ from .mail import line
 from .match import Match
 from .state import age, stamp
 
-NAME, MORE, FIRMS, FAR, BLOCK = "list.page", "more.page", "companies.page", "abroad.page", 65536                                 # filled up to whole blocks: the size of the public file does not tell the number of jobs
+NAME, MORE, FIRMS, FAR, BLOCK = "list.page", "more.page", "companies.page", {"AB": "abroad.page", "WW": "world.page"}, 65536                                 # filled up to whole blocks: the size of the public file does not tell the number of jobs
 FIT = {"strong": 0, None: 1, "possible": 1, "weak": 2}
 ORDER = {"good fit": 0, "gap": 1, "unsure": 2}
 TITLE = {"title": "the title is no software, data or AI work", "student": "student job", "contract": "contract or part-time job", "other technology": "the title names a technology that is not in your kit",
@@ -21,7 +21,7 @@ SPONSORS = pathlib.Path(__file__).parent.parent / "data/sponsors.txt"
 
 @functools.lru_cache(None)
 def sponsors():
-    """{"UK": {company, ...}, "NL": {...}}"""
+    """{"UK": {company, ...}, "NL": {...}, "US": {...}, ...}"""
     from .run import plain
     out = collections.defaultdict(set)
     for x in open(SPONSORS, encoding="utf-8").read().split("\n") if SPONSORS.exists() else ():
@@ -43,8 +43,8 @@ def rank(rec):
     return FIT.get((rec.get("ai") or {}).get("fit"), 1), -rec["match"], rec["id"]
 
 
-def shown(run, abroad=False):
-    """-> [(key, record)], best first, either the normal list or the jobs in the rest of Europe and the Emirates, one entry per job, also when it is open in several cities or languages"""
+def shown(run, area=""):
+    """-> [(key, record)], best first, either the normal list or the jobs of one place of core.FAR, one entry per job, also when it is open in several cities or languages"""
     if not run.p:
         return []
     from .run import plain                                       # run.py loads this file first
@@ -53,11 +53,11 @@ def shown(run, abroad=False):
         firms.setdefault(plain(run.jobs[k]["c"]), run.jobs[k]["c"])                                        # "Acorn SE" in such a list is "Acorn" on ours
     own = [r for k, r in run.jobs.items() if not copy(k)]
     known = {run.group(r) for r in own if r.get("gone") or listed(run, r)}                                 # a company that left the list knows only which jobs were closed
-    near = [r for r in own if r["w"] != "AB"]
+    near = [r for r in own if r["w"] not in core.FAR]
     market = [r for r in near if r["first"][:10] < stamp()[:10]] or near                                     # the points stay the same all day, and copies do not move them
     m, groups, match, best = run.cfg["mail"], collections.defaultdict(list), Match(run.p, market), {}
     for k, r in run.jobs.items():
-        if (r["w"] == "AB") != abroad:
+        if (r["w"] if r["w"] in core.FAR else "") != area:
             continue
         if copy(k):
             r = {**r, "c": firms[plain(r["c"])]}
@@ -117,7 +117,7 @@ def entry(run, k, rec):
     like, role, firm = rec["near"]
     tools = set(run.p.get("tools", {}).values())                 # technologies first
     return {"key": run.st.vault.code("page " + run.group(rec))[:16], "text": run.st.text_name(k), "file": f"jobs_{letter.slug(rec)}.txt",
-            "title": line(rec["t"], 120), "company": line(rec["c"], 60), "city": line(letter.city(rec), 60), "where": rec["w"], "date": rec["d"], "first": rec["first"],
+            "title": line(rec["t"], 120), "company": line(rec["c"], 60), "city": line(letter.near(rec), 60), "where": rec["w"], "date": rec["d"], "first": rec["first"],
             "verdict": rec["v"], "score": rec["match"], "skills": rec.get("own") or [],
             "known": [rec.get("said", len(has)), rec.get("said", len(has)) + len(miss)], "missing": sorted(miss, key=lambda s: (s not in tools, -run.p["df"][s], s))[:6],
             "cv": run.p.get("cvs", {}).get(letter.MARKET[rec["w"]], {}).get(cv(run.p, rec), ""), "visa": "ad" if rec.get("visa") == "help" else "list" if rec.get("sponsor") else "", "like": line(f"{role}, {firm}", 130) if like >= 0.5 else "",
@@ -139,15 +139,21 @@ def few(rows):
 
 
 def abroad(run, rows, every):
-    """A file of its own. The website loads it only for the filter "Rest of Europe, Dubai"."""
+    """A file of its own. The website loads it only for the filter of these places."""
     return json.dumps({"jobs": [entry(run, k, r) for k, r in rows], "all": every}, ensure_ascii=False, sort_keys=True)
 
 
 def sponsor(rec):
     """Countries of this job on whose public list of visa sponsors the company stands. Not on the list = nobody knows."""
     from .run import plain
-    lands = {m.lastgroup for m in core.ABROAD.finditer(core.flat(rec["where"]))} - {None}
+    lands = set(core.world(rec["where"])) if rec["w"] == "WW" else {m.lastgroup for m in core.ABROAD.finditer(core.flat(rec["where"]))} - {None}
     return sorted(land for land in lands if plain(rec["c"]) in sponsors().get(land, ()))
+
+
+def visa_sign(text, where, company):
+    """Outside Europe and India a job counts only when the ad offers help with a visa or moving, or when the company sponsored visas there before."""
+    said = core.visa(text, True)
+    return said == "help" or not said and bool(sponsor({"w": "WW", "where": where, "c": company}))
 
 
 def text(run, dropped, boards, rows):
@@ -199,7 +205,7 @@ def companies(run, rows, asked=()):
         if key in on_page:
             f["page"] += 1
             continue
-        reason = TITLE.get(r["out"], r["out"]) if r.get("out") else ", ".join(why) or ("found over 30 days ago" if r.get("v") in ORDER and age(r["first"]) > 24 * run.cfg["page"]["days"] else "only the best jobs abroad are shown" if r["w"] == "AB" and (r.get("v") == "good fit" or r.get("v") in ORDER and r["score"] >= run.cfg["mail"]["daily_min_score"]) else "few of your skills")
-        f["hidden"].append((r["w"] == "AB", not r.get("v") or bool(r.get("out")), -(r.get("score") or 0), line(r["t"], 100), line(letter.city(r), 50), letter.link(r), line(reason, 120)))
+        reason = TITLE.get(r["out"], r["out"]) if r.get("out") else ", ".join(why) or ("found over 30 days ago" if r.get("v") in ORDER and age(r["first"]) > 24 * run.cfg["page"]["days"] else "only the best jobs abroad are shown" if r["w"] in core.FAR and (r.get("v") == "good fit" or r.get("v") in ORDER and r["score"] >= run.cfg["mail"]["daily_min_score"]) else "few of your skills")
+        f["hidden"].append((r["w"] in core.FAR, not r.get("v") or bool(r.get("out")), -(r.get("score") or 0), line(r["t"], 100), line(letter.city(r), 50), letter.link(r), line(reason, 120)))
     out = [{**f, "via": sorted(f["via"]), "where": sorted(f["where"]), "hidden": [list(x[3:]) for x in sorted(f["hidden"])[:10]]} for f in firms.values()]
     return json.dumps({"companies": sorted(out, key=lambda f: f["name"].lower())}, ensure_ascii=False, sort_keys=True)

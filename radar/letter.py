@@ -3,8 +3,8 @@ import re
 from . import core
 from .mail import line
 
-PLACE = {"DE": "Germany", "IN": "India", "EU": "remote in Europe", "AB": "rest of Europe or the Emirates"}
-MARKET = {"DE": "germany-fulltime", "IN": "india", "EU": "global", "AB": "global"}
+PLACE = {"DE": "Germany", "IN": "India", "EU": "remote in Europe", "AB": "rest of Europe or the Emirates", "WW": "worldwide"}
+MARKET = {"DE": "germany-fulltime", "IN": "india", "EU": "global", "AB": "global", "WW": "global"}
 PLAIN = str.maketrans("äöüÄÖÜ", "aouAOU")                        # as core.GERMANY is written, same length
 
 
@@ -33,14 +33,22 @@ def city(rec):
     return next((x for x in spots if None in german[x]), None) or next((x for x in spots if german[x]), first)
 
 
-def abroad(where):
-    """Only the places in the rest of Europe and the Emirates: "New York ; London" -> "London". Ashby names all places, then their countries: "Derby ; United Kingdom" -> "Derby, United Kingdom"."""
+def near(rec):
+    """The place for the website: outside Europe always with its country"""
+    x = city(rec)
+    land = core.world(x)[:1] if rec["w"] == "WW" else []
+    name = core.WORLD[land[0]] if land else ""
+    return x if not name or re.search(rf"(?i)\b{name}\b|\bunited states\b" if name == "USA" else rf"(?i)\b{name}\b", x) else f"{x}, {name}"
+
+
+def abroad(where, there=core.abroad):
+    """Only the places in the rest of Europe and the Emirates, or with there=core.world the ones outside Europe: "New York ; London" -> "London". Ashby names all places, then their countries: "Derby ; United Kingdom" -> "Derby, United Kingdom"."""
     spots = [x.strip() for x in re.split(r"[;|]", where)]
     half, out = len(spots) // 2, []
     for i, x in enumerate(spots):
-        if core.abroad(x):
+        if there(x):
             near = spots[i - half] if len(spots) % 2 == 0 and i >= half and x in core.COUNTRY.values() else ""
-            out.append(f"{near}, {x}" if near and not core.abroad(near) and not core.vague(near) else x)
+            out.append(f"{near}, {x}" if near and not there(near) and not core.vague(near) else x)
     return " ; ".join(dict.fromkeys(out)) or where
 
 
@@ -64,7 +72,8 @@ def notes(rec, applied):
     good = (["ad in German"] if "ad in German" in (rec.get("why") or []) else []) + ([f"posted {rec['d']}"] if rec.get("d") else [])
     good += ["remote in Europe: check country and contract"] if rec["w"] == "EU" else []
     good += ["the ad offers help with a visa or moving"] if rec.get("visa") == "help" else []
-    good += [f"on the public list of visa sponsors ({', '.join(rec['sponsor'])})"] if rec.get("sponsor") else []
+    far = rec["w"] == "WW"
+    good += [f"the company has sponsored work visas before ({', '.join(core.WORLD[x] for x in rec['sponsor'])}): ask whether it does for this job" if far else f"on the public list of visa sponsors ({', '.join(rec['sponsor'])})"] if rec.get("sponsor") else []
     good += [f"also in: {', '.join(line(x, 40) for x in rec['also'][:6])}"] if rec.get("also") else []
     good += [f"you applied to this company before: {line(applied, 120)}"] if applied else []
     return out, good

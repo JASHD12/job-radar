@@ -55,7 +55,8 @@ def test_feeds(web):
         sites.FEEDS["iqm"]: '<rss xmlns:tt="https://teamtailor.com/locations"><channel><item><title>Engineer</title><description>x</description><pubDate>Thu, 03 Dec 2026 11:29:59 +0200</pubDate><link>https://example.com/9</link><guid isPermaLink="false">9-a</guid>'
                             "<tt:locations><tt:location><tt:name>HQ</tt:name><tt:city>Munich</tt:city><tt:country>Germany</tt:country></tt:location></tt:locations></item></channel></rss>"}
     web(lambda url, _: files[url].encode())
-    a, b, c = read("xf", "bmw")[0]                               # the job in Indiana is gone
+    a, usa, b, c = read("xf", "bmw")[0]                          # a town in Indiana is not India
+    assert spot(usa) == "WW"
     assert [(j.id, spot(j)) for j in (a, b, c)] == [("1", "DE"), ("3", "IN"), ("4", "DE")] and a.title == "Software Engineer (w/m/x)" and "Wir bauen & testen" in sources.full_text(a)
     g, = read("xf", "google")[0]
     assert (g.title, g.date, spot(g), g.id) == ("Software Engineer, T&I", "2026-12-04", "DE", "7") and core.musts(sources.full_text(g) + "\n5+ years") is not None
@@ -420,7 +421,7 @@ def test_closed_jobs_of_an_index_leave_and_stay_away(folder, monkeypatch, capsys
     r = sources.Reading(None)
     r.ids, r.complete, r.facts = {"open", "closed", "gone"}, True, {"open": ("lever|acorn:9", "2026-12-01"), "unknown": ("", "2026-12-01")}
     run.Run.absorb(me, "fh/in-web", True, r)
-    assert get("closed")["gone"] and "gone" not in get("gone") and (get("open")["ref"], get("open")["seen"]) == ("lever|acorn:9", "2026-12-01") and me.boards["fh/in-web"]["reader"] == sites.READER
+    assert get("closed")["gone"] and "gone" not in get("gone") and (get("open")["ref"], get("open")["seen"]) == ("lever|acorn:9", "2026-12-01") and me.boards["fh/in-web"]["reader"] == sites.READER["fh"]
 
 
 def test_last_sign_of_life():
@@ -433,11 +434,11 @@ def test_last_sign_of_life():
 def test_a_new_reader_reads_all_pages_again(monkeypatch):
     asked, full = {}, lambda h, **more: {"full": state.stamp(state.now() - run.datetime.timedelta(hours=h)), "etags": {"no tag": ""}, **more}
     monkeypatch.setattr(sources, "read_board", lambda p, b, etags, *_: asked.update({b: not etags}) or (None, types.SimpleNamespace(state="ok"))[1])
-    boards = {"fh/new": full(1, reader=sites.READER), "fh/before": full(1), "fh/late": full(13, reader=sites.READER), "or/x": full(7), "or/y": full(5), "ef/x": full(13)}
-    me = types.SimpleNamespace(boards=boards, status={}, p=None, list={n: n for n in boards}, st=types.SimpleNamespace(seen=lambda *_: {}), cfg={"full_hours": {"or": 6, "fh": 12}})
+    boards = {"fh/new": full(1, reader=sites.READER["fh"]), "fh/before": full(1), "fh/late": full(13, reader=sites.READER["fh"]), "or/x": full(7, reader=sites.READER[""]), "or/y": full(5, reader=sites.READER[""]), "ef/x": full(13, reader=sites.READER[""]), "gh/before": full(1)}
+    me = types.SimpleNamespace(boards=boards, status={}, p=None, forget=lambda n: None, list={n: n for n in boards}, st=types.SimpleNamespace(seen=lambda *_: {}), cfg={"full_hours": {"or": 6, "fh": 12}})
     monkeypatch.setattr(sites, "line", lambda system, token: system)
     list(run.Run.read(me, list(boards)))
-    assert asked == {"fh/new": False, "fh/before": True, "fh/late": True, "or/x": True, "or/y": False, "ef/x": False}
+    assert asked == {"fh/new": False, "fh/before": True, "fh/late": True, "or/x": True, "or/y": False, "ef/x": False, "gh/before": True}
 
 
 def test_names_of_the_index():
@@ -484,7 +485,7 @@ def test_portal(web, folder, monkeypatch):
     ago = lambda n: sites.before(n)
     ad = lambda title, date, city="Bengaluru", land="IN": '<script type="application/ld+json">' + json.dumps({"@type": "JobPosting", "title": title, "datePosted": date, "description": f"<p>{AD}</p>",
                                                           "jobLocation": [{"address": {"addressLocality": city, "addressCountry": land}}]}) + "</script>"
-    pages = {"102": ad("Data Engineer", ago(4), "BERLIN", "Germany"), "108": ad("Data Engineer", ago(4), "Oslo", "Norway"), "202-data-engineer-berlin-germany": ad("Data Engineer", ago(4), "Berlin", "DE"), "101": ad("Data Engineer (C++ &amp; Python)", ago(2)), "104": ad("Data Engineer", ago(45)), "105": ad("Data Engineer", ago(1), "Hyderabad", "Pakistan"), "106": "<p>Sorry</p>",
+    pages = {"102": ad("Data Engineer", ago(4), "BERLIN", "Germany"), "108": ad("Data Engineer", ago(4), "Oslo", "Norway"), "202-data-engineer-berlin-germany": ad("Data Engineer", ago(4), "Berlin", "DE"), "101": ad("Data Engineer (C++ &amp; Python)", ago(2)), "104": ad("Data Engineer", ago(45)), "105": ad("Data Engineer", ago(1), "Hyderabad", "Pakistan"), "109": ad("Data Engineer", ago(1), "Tokyo", "Japan"), "106": "<p>Sorry</p>",
              "201-data-engineer-bangalore-india": ad("Data Engineer II", ago(3) + "T06:00:00", land={"@type": "Country", "name": "IN"})}
 
     def answer(url, _):
@@ -499,7 +500,7 @@ def test_portal(web, folder, monkeypatch):
     r = read("acorn")
     a = next(x for x in r.new if x[0].id == "101")
     assert (a[2], a[0].where, a[0].date, a[1], a[4]) == ("Data Engineer (C++ & Python)", "Bengaluru, India", ago(2), "IN", None) and "Python" in a[5]
-    assert r.ids == {"101", "102", "103", "104", "105", "106", "107", "108"} and r.complete and r.old == ["104"] and r.outside == ["105", "107"] and r.failed["106"][1] is None and set(r.failed) == r.late == {"106"}
+    assert r.ids == {"101", "102", "103", "104", "105", "106", "107", "108", "109"} and r.complete and r.old == ["104"] and sorted(r.outside) == ["105", "107", "109"] and r.failed["106"][1] is None and set(r.failed) == r.late == {"106"}
     assert [(x[0].where, x[1]) for i in ("102", "108") for x in r.new if x[0].id == i] == [("Berlin, Germany", "DE"), ("Oslo, Norway", "AB")]
     assert next(x for x in r.new if x[0].id == "103")[4] == "title" and not any("pastry" in u for u in calls)
     n = len(calls)
@@ -537,7 +538,7 @@ def test_titled(web, folder, monkeypatch):
     calls, p = web(answer), core.profile(core.read_kit(folder))
     read = lambda known=(): sources.read_board(p, sources.Board("sm", "acorn", "Acorn", "all", "-"), {}, set(known))
     r = read()
-    assert {j.id: (spot, j.where, title) for j, spot, title, *_ in r.new} == {"R1": ("IN", "Bengaluru, India", "Data Engineer & more"), "R5": ("AB", "Dublin, Ireland", "Data Engineer & more"),
+    assert {j.id: (spot, j.where, title) for j, spot, title, *_ in r.new} == {"R1": ("IN", "Bengaluru, India ; Austin, United States of America", "Data Engineer & more"), "R5": ("AB", "Dublin, Ireland", "Data Engineer & more"),
                                                                              "R8": ("DE", "Hamburg, Germany", "Data Engineer & more")}
     assert sorted(r.outside) == ["R2", "R3", "R7"] and r.old == ["R4"] and r.late == {"R6"} and r.failed["R6"][1] is None and r.complete
     assert "R9" not in r.ids and not any("Pastry" in u or "other.example" in u for u in calls) and all(u.isascii() for u in calls)

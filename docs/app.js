@@ -5,11 +5,12 @@ const $ = id => document.getElementById(id);
 const owner = location.hostname.split(".")[0], repo = location.pathname.split("/")[1];
 const DATA = `https://raw.githubusercontent.com/${owner}/${repo}/state/`;
 const ACTIONS = `https://github.com/${owner}/${repo}/actions/workflows/scan.yml`;
-const PLACES = {DE: "Germany", IN: "India", EU: "Remote Europe", AB: "Rest of Europe, Dubai"};
+const PLACES = {DE: "Germany", IN: "India", EU: "Remote Europe", AB: "Rest of Europe, Dubai", WW: "Worldwide with visa"};
+const FAR = {AB: "abroad.page", WW: "world.page"};               // places with a file of their own
 const VERDICTS = {"good fit": "Good fit", gap: "Small gap", unsure: "Unsure"};
 const SORTS = {best: "Best first", date: "Newest first"};
 const STEP = 50, BEST = 60, HOUR = 3600000;                       // BEST: from this match on a job stands under "Best matches"
-let key = null, list = null, far = null, farBad = false, limit = STEP, timer = 0, since = "", doubts = false;       // doubts: show the jobs that may be closed
+let key = null, list = null, far = {}, farBad = false, limit = STEP, timer = 0, since = "", doubts = false;       // doubts: show the jobs that may be closed
 
 // ---- storage of this browser: marks per job, and the key when "Remember" is on ----
 const store = {
@@ -112,8 +113,8 @@ const VIEWS = {
 };
 
 const place = j => ({strong: 0, weak: 2}[j.ai?.fit] ?? 1), inOrder = (a, b) => place(a) - place(b) || b.score - a.score;
-const abroad = () => picked.where.has("AB");                     // jobs abroad: never without their chip
-const jobs = () => abroad() && far ? [...list.jobs, ...far.jobs].sort(inOrder) : list.jobs;
+const abroad = () => Object.keys(FAR).filter(w => picked.where.has(w));      // jobs abroad: never without their chip
+const jobs = () => { const more = abroad().flatMap(w => far[w]?.jobs ?? []); return more.length ? [...list.jobs, ...more].sort(inOrder) : list.jobs; };
 function roles() {                                               // the kit's ready CVs that fit jobs on the page: a filter only when there are several
   const all = [...new Set(jobs().map(j => j.cv).filter(Boolean))].sort();
   return all.length > 1 ? all : [];
@@ -194,12 +195,12 @@ function chips() {
       if (!picked[id].delete(v)) picked[id].add(v);
       keepPicked();
       limit = STEP; farBad = false; draw();
-      if (v === "AB" && abroad() && !far) loadFar();
+      if (v in FAR && picked.where.has(v) && !far[v]) loadFar(v);
     }, picked[id].has(v))));
   }
-  const active = picked.where.size + picked.verdict.size + roles().filter(r => picked.role.has(r)).length + (abroad() && picked.visa ? 1 : 0);
+  const active = picked.where.size + picked.verdict.size + roles().filter(r => picked.role.has(r)).length + (picked.where.has("AB") && picked.visa ? 1 : 0);
   $("unfold").textContent = `Filters and order${active ? ` (${active})` : ""}`;
-  $("visa").hidden = !abroad();
+  $("visa").hidden = !picked.where.has("AB");               // worldwide every job has a sign of a visa
   $("visa").replaceChildren(button("Visa help", () => { picked.visa = !picked.visa; keepPicked(); limit = STEP; draw(); }, picked.visa));
   $("mark").replaceChildren(...Object.entries(VIEWS).map(([v, [name, test]]) =>
     button(`${name} ${jobs().filter(test).length}`, () => { picked.mark = v; limit = STEP; draw(); }, picked.mark === v)));
@@ -217,13 +218,14 @@ function draw() {
     && words.every(w => [j.title, j.company, j.city, ...j.skills].join(" ").toLowerCase().includes(w)));
   const newest = picked.sort === "date";
   if (newest) hits.sort((a, b) => posted(b).localeCompare(posted(a)));      // the same day: best first
-  const none = abroad() && !far?.jobs.length;                      // nothing from abroad yet
+  const away = abroad(), files = away.map(w => far[w]).filter(f => f?.jobs.length), none = away.length > files.length;      // nothing from there yet
+  const all = files.reduce((n, f) => n + f.all, 0), here = files.reduce((n, f) => n + f.jobs.length, 0);
   const maybe = ["open", "fresh"].includes(picked.mark) ? hits.filter(j => j.old) : [], sure = hits.filter(j => !maybe.includes(j));
   $("count").textContent = [sure.length ? `${sure.length} ${sure.length === 1 ? "job" : "jobs"}, ${newest ? "newest posting" : "best"} first`
     : maybe.length ? "Only jobs that may be closed match."
     : none ? "" : list.jobs.length ? "No job matches these filters." : "No jobs yet. They appear here after the first search.",
-  none ? (far ? "The jobs abroad come with the next search." : farBad ? "The jobs abroad could not be loaded. Switch the filter off and on to try again." : "The jobs abroad are loading…")
-    : abroad() && far.all > far.jobs.length ? `Abroad the best ${far.jobs.length} of ${far.all} are here, at most ten per company` : "",
+  none ? (away.every(w => far[w]) ? "The jobs abroad come with the next search." : farBad ? "The jobs abroad could not be loaded. Switch the filter off and on to try again." : "The jobs abroad are loading…")
+    : all > here ? `Abroad the best ${here} of ${all} are here, at most ten per company` : "",
   sure.length && maybe.length ? `${maybe.length} more may be closed, at the end of the list` : ""].filter(Boolean).join(". ").replace("..", ".");
   const rows = [], now = sure.slice(0, limit), late = doubts ? maybe : [];
   if (newest) rows.push(...now.map(card));
@@ -308,24 +310,24 @@ async function status() {
 }
 
 const absent = e => { if (e instanceof NotThere) return "{\"jobs\":[]}"; throw e; };
-const readFar = async () => JSON.parse(await open("abroad.page").catch(absent));
-async function loadFar() {                                       // a file of its own, loaded only when somebody wants it
-  const now = await readFar().catch(() => null);
+const readFar = async w => JSON.parse(await open(FAR[w]).catch(absent));
+async function loadFar(w) {                                       // a file of its own, loaded only when somebody wants it
+  const now = await readFar(w).catch(() => null);
   if (!key) return;                                              // locked in the meantime
   farBad = !now;
-  far = now ?? far;
+  if (now) far[w] = now;
   draw();
 }
 
 async function refresh() {
   const wanted = abroad();
-  const [text, more, third] = await Promise.all([open("list.page"), open("more.page").catch(absent), wanted ? readFar().catch(() => null) : null]);      // more: from lists with jobs of many companies
+  const [text, more, ...third] = await Promise.all([open("list.page"), open("more.page").catch(absent), ...wanted.map(w => readFar(w).catch(() => null))]);      // more: from lists with jobs of many companies
   if (!key) return;                                              // locked in the meantime
   const now = JSON.parse(text);
   now.jobs = [...now.jobs, ...JSON.parse(more).jobs].sort(inOrder);
-  const change = JSON.stringify(now) !== JSON.stringify(list) || third && JSON.stringify(third) !== JSON.stringify(far);
-  farBad = wanted && !third && !far;
-  list = now; far = third ?? far;
+  const change = JSON.stringify(now) !== JSON.stringify(list) || third.some((x, i) => x && JSON.stringify(x) !== JSON.stringify(far[wanted[i]]));
+  farBad = third.some((x, i) => !x && !far[wanted[i]]);
+  list = now; third.forEach((x, i) => { if (x) far[wanted[i]] = x; });
   if (change) draw();
   await status();
 }
@@ -346,7 +348,7 @@ async function enter(k, remember) {
 }
 
 function lock() {
-  key = list = firms = far = null;
+  key = list = firms = null; far = {};
   clearInterval(timer);
   $("jobs").replaceChildren(); $("held").replaceChildren(); $("count").textContent = $("status").textContent = $("ad-text").textContent = $("ad-title").textContent = "";
   for (const id of ["dropped", "boards"]) $(id).querySelector("ul").replaceChildren();
