@@ -20,7 +20,7 @@ FEEDS = {"google": "https://www.google.com/about/careers/applications/jobs/feed.
 # Only companies whose cluster answers. wd1, wd3, wd5 and wd504 refused four searches in a row (429, December 22, 2026): left alone
 WORKDAY = dict(x.split("=") for x in """salesforce=salesforce.wd12/External_Career_Site expedia=expedia.wd108/search postman=postman.wd108/careers jiostar=jiostar.wd102/JioStar""".split())
 SITEMAPS = {"aboutyou": ("https://corporate.aboutyou.de/__sitemap__/en.xml", "/en/career/jobs/")}
-# Career sites that name every job in their sitemap, with title and place in the address. Only the jobs in India are taken: company -> host, or (host, domain) for the sites of Eightfold
+# Career sites that name every job in their sitemap, with title and place in the address: company -> host, or (host, domain) for the sites of Eightfold
 PORTALS = {"synopsys": "careers.synopsys.com", "citi": "jobs.citi.com", "amgen": "careers.amgen.com", "arm": "careers.arm.com", "optum": "careers.unitedhealthgroup.com",
            "paloaltonetworks": "jobs.paloaltonetworks.com", "cargill": "careers.cargill.com", "barclays": "search.jobs.barclays", "moodys": "careers.moodys.com", "comcast": "jobs.comcast.com",
            "veeam": "careers.veeam.com", "blackrock": "careers.blackrock.com", "chevron": "careers.chevron.com", "parexel": "jobs.parexel.com", "intuit": "jobs.intuit.com", "sanofi": "jobs.sanofi.com",
@@ -28,7 +28,15 @@ PORTALS = {"synopsys": "careers.synopsys.com", "citi": "jobs.citi.com", "amgen":
            "capitalone": "www.capitalonecareers.com", "boeing": "jobs.boeing.com", "schwab": "www.schwabjobs.com", "ikea": "jobs.ikea.com",
            "qualcomm": ("careers.qualcomm.com", "qualcomm.com"), "micron": ("careers.micron.com", "micron.com"), "vodafone": ("jobs.vodafone.com", "vodafone.com"), "slb": ("apply.slb.com", "slb.com"),
            "kraftheinz": ("jobs.kraftheinz.com", "kraftheinz.com"), "trinet": ("jobs.trinet.com", "trinet.com"), "ralliant": ("ralliant.eightfold.ai", "ralliant.com"),
-           "whirlpool": ("jobs.whirlpool.com", "whirlpool.com")}
+           "whirlpool": ("jobs.whirlpool.com", "whirlpool.com"), "icon": "careers.iconplc.com", "att": "www.att.jobs",
+           "unilever": "careers.unilever.com", "munichre": "careers.munichre.com", "ing": "careers.ing.com"}
+# Sites whose addresses name only the title, /global/en/job/R123/Data-Engineer. The place stands on the page, so the page of every fitting title is opened, once
+TITLED = {"mastercard": "careers.mastercard.com", "cisco": "careers.cisco.com", "hpe": "careers.hpe.com", "gehealthcare": "careers.gehealthcare.com", "geaerospace": "careers.geaerospace.com",
+          "philips": "www.careers.philips.com", "abbott": "www.jobs.abbott", "thermofisher": "jobs.thermofisher.com", "danaher": "jobs.danaher.com", "gsk": "jobs.gsk.com", "msd": "jobs.merck.com",
+          "roche": "careers.roche.com", "allianz": "careers.allianz.com", "merckgroup": "careers.emdgroup.com", "dhl": "careers.dhl.com", "statestreet": "careers.statestreet.com",
+          "pg": "www.pgcareers.com", "mars": "careers.mars.com", "wbd": "careers.wbd.com", "adobe": "careers.adobe.com", "fis": "careers.fisglobal.com", "fiserv": "careers.fiserv.com",
+          "trane": "careers.tranetechnologies.com", "ups": "www.jobs-ups.com", "cigna": "jobs.thecignagroup.com", "marsh": "careers.marsh.com", "ecolab": "jobs.ecolab.com", "dupont": "careers.dupont.com",
+          "zimmerbiomet": "careers.zimmerbiomet.com", "ebay": "jobs.ebayinc.com"}
 ORACLE = {"oracle": ("eeho.fa.us2.oraclecloud.com", "CX_45001"), "uber": ("iaziqy.fa.ocs.oraclecloud.com", "UberCareers"),
           "amex": ("egug.fa.us2.oraclecloud.com", "CX_1"), "dell": ("enterpriseplatform.dell.com", "CX_1001"),
           "goldmansachs": ("hdpc.fa.us2.oraclecloud.com", "LateralHiring"), "honeywell": ("ibqbjb.fa.ocs.oraclecloud.com", "Honeywell"), "honeywell-aerospace": ("icfcjb.fa.ocs.oraclecloud.com", "Aerospace"),
@@ -258,8 +266,8 @@ def apple(b):
 
 def sitemap(b):
     """A company site that names every job page in its sitemap. Title and place stand in the address, the text on the page. All dates there are the day of the reading: not used."""
-    if b in PORTALS:
-        return [lambda start: portal(b)]
+    if b in PORTALS or b in TITLED:
+        return [lambda start: (portal if b in PORTALS else titled)(b)]
     url, path = SITEMAPS[b]
 
     def get(start):
@@ -272,8 +280,37 @@ def sitemap(b):
     return [get]
 
 
+def web(link):
+    """A sitemap may contain letters like \u00e9 and \u00ae, an address may not."""
+    return quote(link, safe=":/?=&%+,;@()!'~")
+
+
+def titled(b):
+    """The jobs of a site in TITLED, without a place. Its sitemap often only names the files with the jobs."""
+    top, jobs, some = f"https://{TITLED[b]}/sitemap.xml", {}, 0
+    links = lambda url: [core.html.unescape(x) for x in re.findall(r"<loc>\s*(https://[^<\s]+)", sources.call("sm", web(url), raw=True)[0].decode("utf-8", "replace"))]
+    host = lambda url: urlsplit(url).hostname
+    first = links(top)
+    files = [x for x in first if re.search(r"/sitemap\d*\.xml$", x) and host(x) == host(top)]
+    for link in first + [y for x in files[:30] for y in links(x)]:                                         # one file that fails stops all: a part of the list would close jobs
+        m = re.search(r"^/(?P<land>[a-z]+)/(?P<talk>[a-z]{2})/job/(?P<id>[\w.-]+)/(?P<title>[^/]+)/?$", unquote(urlsplit(link).path))
+        if not m or host(link) != host(top):
+            continue
+        some += 1
+        if m["id"] not in jobs or m["talk"] == "en":
+            jobs[m["id"]] = sources.Job("sm", b, m["id"], b, re.sub(r"[-_\s]+", " ", m["title"]).strip(), "", "", "", web(link), None)
+    if not some:
+        raise LookupError("no jobs in the sitemap")
+    return list(jobs.values()), len(jobs), len(jobs)
+
+
+def on_page(j):
+    """Do place, date and real title of this job stand only on its page?"""
+    return j.system == "sm" and (j.board in PORTALS or j.board in TITLED)
+
+
 def portal(b):
-    """The jobs in India of a site in PORTALS. Addresses: /job/bengaluru/staff-engineer/44408/105003917776 or /careers/job/446722765024-staff-engineer-bangalore-india?domain=..."""
+    """The jobs of a site in PORTALS, in the places we look at. Addresses: /job/bengaluru/staff-engineer/44408/105003917776 or /careers/job/446722765024-staff-engineer-bangalore-india?domain=..."""
     host, domain = PORTALS[b] if isinstance(PORTALS[b], tuple) else (PORTALS[b], "")
     raw = sources.call("sm", f"https://{host}/careers/sitemap.xml?domain={domain}" if domain else f"https://{host}/sitemap.xml", raw=True)[0].decode("utf-8", "replace")
     links = [core.html.unescape(x) for x in re.findall(r"<loc>\s*(https://[^<\s]+)", raw)]
@@ -286,16 +323,16 @@ def portal(b):
         some += 1
         title = re.sub(r"[-_\s]+", " ", m["title"]).strip()
         where = title if domain else m["place"].replace("-", " ")
-        if core.place(where) != "IN" or m["id"] in jobs and "/en/" not in path:
+        if not core.place(where) or m["id"] in jobs and "/en/" not in path:
             continue
-        jobs[m["id"]] = sources.Job("sm", b, m["id"], b, title[:1].upper() + title[1:], where if domain else where.title(), "in", "", quote(link, safe=":/?=&%+,;@()!'~"), None)
+        jobs[m["id"]] = sources.Job("sm", b, m["id"], b, title[:1].upper() + title[1:], where if domain else where.title(), "", "", web(link), None)
     if not some:
         raise LookupError("no jobs in the sitemap")              # another kind of file: never a reason to close all jobs
     return list(jobs.values()), len(jobs), len(jobs)
 
 
 def advert(j):
-    """The page of a job of portal() -> (the job with its real title, place and date, text). None as job: it is closed or not in India."""
+    """The page of a job of portal() or titled() -> (the job with its real title, place and date, text). None as job: it is closed or in no place we look at."""
     try:
         page = sources.call("sm", j.url, raw=True)[0].decode("utf-8", "replace")
     except sources.urllib.error.HTTPError as e:
@@ -313,13 +350,18 @@ def advert(j):
         a = (x.get("address") if isinstance(x, dict) else None) or {}
         land = a.get("addressCountry") if isinstance(a, dict) else ""
         if isinstance(a, dict):
-            spots_.append((str(a.get("addressLocality") or ""), str(land.get("name") or "") if isinstance(land, dict) else str(land or "")))
-    lands = [c for _, c in spots_ if c]
-    if lands and not any(core.place("", c) == "IN" or "india" in c.lower() for c in lands):
+            town = str(a.get("addressLocality") or "").strip()
+            spots_.append((town.title() if town.isupper() and len(town) > 3 else town, str(land.get("name") or "") if isinstance(land, dict) else str(land or "")))
+    here = [x for x in spots_ if not x[1] or core.place("", x[1])]                                        # Hyderabad in Pakistan
+    if spots_ and not here:
         return None, ""
-    where = spots([x for x in spots_ if x[0]], "in")
+    where = spots(here) or j.where
+    spot = core.place(where[:3000])
+    if not spot:
+        return None, ""
+    where = " ; ".join(sorted(where.split(" ; "), key=lambda x: core.place(x) != spot))                   # the page shows the first one
     title = re.sub(r"\s+", " ", core.html.unescape(str(ad.get("title") or ""))).strip()
-    return j._replace(title=title or j.title, where=where if core.place(where) == "IN" else "India", date=day(ad.get("datePosted"))), str(ad["description"])
+    return j._replace(title=title or j.title, where=where, date=day(ad.get("datePosted"))), str(ad["description"])
 
 
 def posting(x):
@@ -367,7 +409,7 @@ def full_text(j):
     if j.system == "ef":
         host, domain = EIGHTFOLD[j.board.rpartition("-")[0]]
         return sources.call("ef", f"https://{host}/api/pcsx/position_details?position_id={j.id}&domain={domain}&hl=en")[0]["data"]["jobDescription"]
-    if j.board in PORTALS and j.system == "sm":
+    if on_page(j):
         return advert(j)[1]
     page = sources.call(j.system, j.url, raw=True)[0].decode("utf-8", "replace")
     if j.system == "sm":

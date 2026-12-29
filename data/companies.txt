@@ -88,3 +88,11 @@ or all - onsemi=onsemi tejas=Tejas_Networks
 xf all - vodafoneidea=Vodafone_Idea tatamotors=Tata_Motors reckitt=Reckitt novonordisk=Novo_Nordisk danfoss=Danfoss knorr-bremse=Knorr-Bremse dolby=Dolby anz=ANZ worldline=Worldline hexagon=Hexagon nec=NEC
 gh all - rockstargames=Rockstar_Games roku=Roku observeai=Observe.AI tenstorrent=Tenstorrent verifone=Verifone flexport=Flexport fourkites=FourKites mixpanel=Mixpanel duolingo=Duolingo
 as all - gen-digital=Gen_Digital cloudbees=CloudBees
+# ---- answered live on 29 December 2026 ----
+sm all - mastercard=Mastercard cisco=Cisco hpe=HPE gehealthcare=GE_HealthCare geaerospace=GE_Aerospace philips=Philips abbott=Abbott thermofisher=Thermo_Fisher danaher=Danaher gsk=GSK msd=MSD roche=Roche allianz=Allianz merckgroup=Merck_KGaA dhl=DHL statestreet=State_Street pg=Procter_&_Gamble mars=Mars wbd=Warner_Bros._Discovery adobe=Adobe fis=FIS fiserv=Fiserv trane=Trane_Technologies ups=UPS cigna=Cigna marsh=Marsh ecolab=Ecolab dupont=DuPont zimmerbiomet=Zimmer_Biomet ebay=eBay
+sm all - icon=ICON att=AT&T unilever=Unilever munichre=Munich_Re ing=ING
+ef all - hp-de=HP
+gh all - airtable=Airtable block=Block carta=Carta cockroachlabs=Cockroach_Labs cultureamp=Culture_Amp d2l=D2L faire=Faire finom=Finom geotab=Geotab hootsuite=Hootsuite hudl=Hudl okx=OKX peloton=Peloton squarespace=Squarespace tailscale=Tailscale thetradedesk=The_Trade_Desk thunes=Thunes tulip=Tulip_Interfaces verkada=Verkada binance=Binance buildkite=Buildkite ledgy=Ledgy xendit=Xendit
+as all - 1password=1Password anyscale=Anyscale atlan=Atlan crusoe=Crusoe lightspeedhq=Lightspeed pleo=Pleo quora=Quora sentry=Sentry trulioo=Trulioo xero=Xero zip=Zip loopio=Loopio plaid=Plaid hopper=Hopper halter=Halter
+as all DE tonies=tonies
+lv all - crypto=Crypto.com fampay=Fam pocketfm=Pocket_FM

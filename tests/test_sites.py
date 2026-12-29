@@ -344,8 +344,8 @@ def test_freehire(web, folder):
                row(5, "Platform Engineer", where="Remote", lands=("de", "pl")), row(6, "Machine Learning Engineer", where="Aurich, DE, 26607", lands=("de", "us")), row(7, "Koch")]
     assert found("de-software") == [(i, "DE", "Acorn") for i in ids(1, 5, 6)]                        # no recruiter, no open link, not Wroclaw
     assert "countries=DE" in calls[0] and "company_slug" not in calls[0] and "category=software_engineering" in calls[0]
-    rows[:] = [row(1, "Backend Engineer", "Adobe", "Noida", ("in",))]
-    assert found("in-cloud") == [(ids(1)[0], "IN", "Adobe")] and "company_slug=" in calls[-1] and "adobe" in calls[-1]
+    rows[:] = [row(1, "Backend Engineer", "Autodesk", "Noida", ("in",))]
+    assert found("in-cloud") == [(ids(1)[0], "IN", "Autodesk")] and "company_slug=" in calls[-1] and "autodesk" in calls[-1]
     rows[:] = [row(1, "Backend Engineer", "Apply-careers-hsbc-com", "Pune", ("in",))]
     assert found("in-cloud") == [(ids(1)[0], "IN", "HSBC")]                                          # our name for it
     rows[:] = [row(1, "Backend Engineer", where="Remote - Europe", lands=("fr", "pl")), row(2, "Backend Engineer", where="Remote - Europe", lands=("fr", "de"))]
@@ -476,15 +476,15 @@ def test_sitemap(web, folder):
 
 
 def test_portal(web, folder, monkeypatch):
-    """Sites with title and place in every address: only India, the date and the real title from the page, and no page for a title that does not fit."""
+    """Sites with title and place in every address: only the places we look at, the date and the real title from the page, and no page for a title that does not fit."""
     monkeypatch.setattr(sites, "PORTALS", {"acorn": "jobs.acorn.example", "birch": ("jobs.birch.example", "birch.example")})
     names = {"acorn": ["job/bengaluru/data-engineer-c/44/101", "job/berlin/data-engineer/44/102", "job/pune/pastry-chef/44/103", "job/pune/old-data-engineer/44/104", "de/job/bengaluru/dateningenieur/44/101",
-                       "job/hyderabad/data-engineer-abroad/44/105", "job/noida/data-engineer-empty/44/106", "job/noida/data-engineer-closed/44/107", "about/india"],
+                       "job/hyderabad/data-engineer-abroad/44/105", "job/oslo-ohio/data-engineer/44/108", "job/tokyo/data-engineer/44/109", "job/noida/data-engineer-empty/44/106", "job/noida/data-engineer-closed/44/107", "about/india"],
              "birch": ["careers/job/201-data-engineer-bangalore-india?domain=birch.example&amp;x=1", "careers/job/202-data-engineer-berlin-germany?domain=birch.example"]}
     ago = lambda n: sites.before(n)
     ad = lambda title, date, city="Bengaluru", land="IN": '<script type="application/ld+json">' + json.dumps({"@type": "JobPosting", "title": title, "datePosted": date, "description": f"<p>{AD}</p>",
                                                           "jobLocation": [{"address": {"addressLocality": city, "addressCountry": land}}]}) + "</script>"
-    pages = {"101": ad("Data Engineer (C++ &amp; Python)", ago(2)), "104": ad("Data Engineer", ago(45)), "105": ad("Data Engineer", ago(1), "Hyderabad", "Pakistan"), "106": "<p>Sorry</p>",
+    pages = {"102": ad("Data Engineer", ago(4), "BERLIN", "Germany"), "108": ad("Data Engineer", ago(4), "Oslo", "Norway"), "202-data-engineer-berlin-germany": ad("Data Engineer", ago(4), "Berlin", "DE"), "101": ad("Data Engineer (C++ &amp; Python)", ago(2)), "104": ad("Data Engineer", ago(45)), "105": ad("Data Engineer", ago(1), "Hyderabad", "Pakistan"), "106": "<p>Sorry</p>",
              "201-data-engineer-bangalore-india": ad("Data Engineer II", ago(3) + "T06:00:00", land={"@type": "Country", "name": "IN"})}
 
     def answer(url, _):
@@ -499,14 +499,51 @@ def test_portal(web, folder, monkeypatch):
     r = read("acorn")
     a = next(x for x in r.new if x[0].id == "101")
     assert (a[2], a[0].where, a[0].date, a[1], a[4]) == ("Data Engineer (C++ & Python)", "Bengaluru, India", ago(2), "IN", None) and "Python" in a[5]
-    assert r.ids == {"101", "103", "104", "105", "106", "107"} and r.complete and r.old == ["104"] and r.outside == ["105", "107"] and r.failed["106"][1] is None and set(r.failed) == r.late == {"106"}      # Berlin comes from another list
+    assert r.ids == {"101", "102", "103", "104", "105", "106", "107", "108"} and r.complete and r.old == ["104"] and r.outside == ["105", "107"] and r.failed["106"][1] is None and set(r.failed) == r.late == {"106"}
+    assert [(x[0].where, x[1]) for i in ("102", "108") for x in r.new if x[0].id == i] == [("Berlin, Germany", "DE"), ("Oslo, Norway", "AB")]
     assert next(x for x in r.new if x[0].id == "103")[4] == "title" and not any("pastry" in u for u in calls)
     n = len(calls)
     assert not read("acorn", r.ids).new and len(calls) == n + 1                                             # known jobs: only the sitemap
     names["acorn"].pop(0)
     names["acorn"].pop(3)
     assert "101" not in read("acorn", r.ids).ids                                                            # gone from the list = closed
-    b, = read("birch").new
+    b, berlin = read("birch").new
+    assert berlin[1] == "DE"
     assert (b[2], b[0].id, b[0].date, b[0].url) == ("Data Engineer II", "201", ago(3), "https://jobs.birch.example/careers/job/201-data-engineer-bangalore-india?domain=birch.example&x=1")
     names["acorn"] = ["about/india"]
     assert read("acorn").state == "error"                                                                   # another kind of file closes nothing
+
+
+def test_titled(web, folder, monkeypatch):
+    """Sites with only the title in the address: the page of a fitting title is opened, once, and says where the job is."""
+    monkeypatch.setattr(sites, "TITLED", {"acorn": "jobs.acorn.example"})
+    top, ago = "https://jobs.acorn.example", sites.before
+    ad = lambda date, *spots: '<script type="application/ld+json">' + json.dumps({"@type": "JobPosting", "title": "Data Engineer &amp; more", "datePosted": date, "description": f"<p>{AD}</p>",
+                              "jobLocation": [{"@type": "Place", "address": {"addressLocality": a, "addressCountry": b}} for a, b in spots]}) + "</script>"
+    files = {"/sitemap.xml": [top + "/global/en/sitemap1.xml", top + "/global/en/sitemap2.xml", "https://other.example/sitemap3.xml"],
+             "/global/en/sitemap1.xml": [f"{top}/global/en/job/R{i}/Data-Engineer" for i in range(1, 8)] + [top + "/global/en/job/R9/Pastry-Chef"],
+             "/global/en/sitemap2.xml": [top + "/global/de/job/R1/Dateningenieur", top + "/global/en/job/R8/Data-Engineer-Caf\u00e9\u00ae", top + "/global/en/about"]}
+    pages = {"R1": ad(ago(2), ("Austin", "United States of America"), ("BENGALURU", "India")), "R2": ad(ago(2), ("Toronto", "Canada")), "R3": ad(ago(2), ("Berlin", "United States of America")), "R4": ad(ago(40), ("Munich", "Germany")),
+             "R5": ad(ago(2), ("Dublin", "Ireland")), "R6": "<p>Sorry</p>", "R8": ad("", ("Hamburg", "DE"))}
+
+    def answer(url, _):
+        path = url.removeprefix(top)
+        if path in files:
+            return ("<x>" + "".join(f"<loc>{x}</loc>" for x in files[path]) + "</x>").encode()
+        i = path.split("/")[4]
+        if i not in pages:
+            raise sources.urllib.error.HTTPError(url, 410, "", {}, None)
+        return pages[i].encode()
+    calls, p = web(answer), core.profile(core.read_kit(folder))
+    read = lambda known=(): sources.read_board(p, sources.Board("sm", "acorn", "Acorn", "all", "-"), {}, set(known))
+    r = read()
+    assert {j.id: (spot, j.where, title) for j, spot, title, *_ in r.new} == {"R1": ("IN", "Bengaluru, India", "Data Engineer & more"), "R5": ("AB", "Dublin, Ireland", "Data Engineer & more"),
+                                                                             "R8": ("DE", "Hamburg, Germany", "Data Engineer & more")}
+    assert sorted(r.outside) == ["R2", "R3", "R7"] and r.old == ["R4"] and r.late == {"R6"} and r.failed["R6"][1] is None and r.complete
+    assert "R9" not in r.ids and not any("Pastry" in u or "other.example" in u for u in calls) and all(u.isascii() for u in calls)
+    n = len(calls)
+    assert not read(r.ids).new and len(calls) == n + 3                                                       # known: only the three files of the sitemap
+    files["/global/en/sitemap2.xml"] = None                                                                 # one file fails: nothing is closed
+    assert read(r.ids).state == "error"
+    files["/sitemap.xml"] = [top + "/about"]
+    assert read().state == "error"

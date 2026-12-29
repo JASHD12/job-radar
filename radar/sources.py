@@ -156,7 +156,8 @@ def read_board(p, board, etags, known, since="", again=(), stop=float("inf")):
             spot, title, firm = None, re.sub(r"[\s_]+", " ", whole(j.title or "")[:300]).strip(), board.name or whole(j.company)
             try:
                 # cut to lengths at which no strange text can slow the patterns down (tested)
-                spot = place(j.where[:3000], j.country, board.home)
+                bare = j.system == "sm" and j.board in sites.TITLED
+                spot = "?" if bare else place(j.where[:3000], j.country, board.home)
                 if not spot and j.date >= since and j.system == "gh" and vague(j.where[:3000]) and not title_out(p, title, firm):
                     spot = place(offices(j)[:3000], "", board.home)
                     if not spot:
@@ -170,30 +171,37 @@ def read_board(p, board, etags, known, since="", again=(), stop=float("inf")):
                     r.old.append(j.id)
                     continue
                 why = title_out(p, title, firm) or ("contract" if NOT_FULL.search(core.FULL.sub(" ", j.kind)) else None)
+                if why and bare:                                 # thousands, and it costs nothing to look at the title again
+                    r.ids.discard(j.id)
+                    continue
                 if why and (index or spot == "AB"):
                     r.outside.append(j.id)                       # thousands of other jobs are not worth keeping
                     continue
                 if not why and time.time() > stop:
                     r.late.add(j.id)
                     continue
-                if not why and j.system == "sm" and j.board in sites.PORTALS:                        # date, real title and place stand only on the page
+                if not why and sites.on_page(j):             # date, real title and place stand only on the page
                     j, text = sites.advert(j)
                     if not j:
                         r.outside.append(known_as)
                         continue
-                    if j.date and j.date < (since or sites.before(30)):
+                    spot = place(j.where[:3000])
+                    if j.date and j.date < (max(since, sites.before(30)) if spot == "AB" else since or sites.before(30)):
                         r.old.append(j.id)
                         continue
                     title = re.sub(r"[\s_]+", " ", whole(j.title)[:300]).strip()
                     why = title_out(p, title, firm)
                     j = j._replace(text=text)
+                    if why and spot == "AB":
+                        r.outside.append(j.id)
+                        continue
                 r.new.append((j._replace(text=None), spot, title, firm, why, None if why else whole(full_text(j)[:40000])))
             except Paused:
                 r.late.add(j.id)
                 r.refused = True
             except Exception:                                    # one broken ad never stops the board
                 r.late.add(j.id)
-                r.failed[j.id] = (j._replace(text=None), None if j.system == "sm" and j.board in sites.PORTALS else spot, title, firm)          # a page without a job: never shown
+                r.failed[j.id] = (j._replace(text=None), None if sites.on_page(j) else spot, title, firm)          # a page without a job: never shown
     except sites.Cut:
         r.state = "cut"
     except Paused:
