@@ -356,7 +356,7 @@ def test_freehire(web, folder):
     asked = lambda url: set(url.partition("company_slug=")[2].partition("&")[0].split(","))
     assert "countries=GB,IE" in calls[-1] and {"oracle", "adobe"} <= asked(calls[-1])
     rows[:] = []
-    assert not found("in-software") and "adobe" in asked(calls[-1]) and "oracle" not in asked(calls[-1])               # "+": its own list is read for India
+    assert not found("in-software") and "autodesk" in asked(calls[-1]) and "oracle" not in asked(calls[-1])               # "+": its own list is read for India
     meta["ignored_params"] = ["category"]
     r = sources.read_board(p, board("de-data"), {}, set())
     assert (r.state, r.error) == ("error", "LookupError")
