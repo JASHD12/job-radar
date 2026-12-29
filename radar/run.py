@@ -218,7 +218,7 @@ class Run:
         groups = collections.defaultdict(list)
         for n in names:
             groups[sources.sites.line(*n.split("/", 1))].append(n)
-        pools = [concurrent.futures.ThreadPoolExecutor({"ef": 1, "wd": 1, "fh": 2}.get(system[:2], 8)) for system in groups]        # Eightfold and Workday are slow: one list after the other, or none gets to its end
+        pools = [concurrent.futures.ThreadPoolExecutor({"ef": 1, "wd": 1, "fh": 2, "sm": 16}.get(system[:2], 8)) for system in groups]        # Eightfold and Workday are slow: one list after the other, or none gets to its end
         try:
             for f in concurrent.futures.as_completed([pool.submit(one, n) for pool, g in zip(pools, groups.values()) for n in g]):
                 if f.result()[1] and f.result()[1][1].state != "cut":          # cut: it counts as not reached and comes first in the next search
@@ -568,7 +568,8 @@ def normal(run, accept=False):
         run.judge_again()
         ready, new = run.due()
         stop, risen, counts = run.begin + 30 + run.cfg["seconds"]["boards"], set(run.fresh), collections.Counter()
-        for name, (full, r) in run.read(ready, stop=stop):
+        share = time.time() + (stop - time.time()) * (0.5 if new else 1)             # a few large sites can fill every search: boards that joined later get half of the time
+        for name, (full, r) in run.read(ready, stop=share):
             run.absorb(name, full, r)
             counts[r.state] += 1
         late = []
